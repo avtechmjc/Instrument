@@ -822,6 +822,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->load_type_dac[i]=3;
 		mem->output_timer[i]=0;
 
+		mem->dead_time[i]=100e-9;
 		mem->current_limit_pulse_mode[i]=220.0;
 		mem->current_limit_dc_mode[i]=120.0;
 		mem->current_limit_full_scale[i]=501.0;

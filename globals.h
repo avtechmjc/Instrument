@@ -105,6 +105,7 @@
 #define CalibrationMinMaxError_burst 91
 #define CalibrationMinMaxError_rise 92
 #define CalibrationMinMaxError_slew 93
+#define Dead_Time_Error 94
 
 #define YES     1
 #define NO      0
@@ -630,8 +631,9 @@ typedef struct {
 	float duty_ampl_mid2[max_channels];          	/* addr 8102 */
 
 	float distort_fully_below_ampl[max_channels];	/* addr 8110 - used with pulse_width_pol_tweak, see S/N 13453 */
-	char spare_char[280]; 				/* 8118 */
+	char spare_char[272]; 				/* 8118 */
 
+	float dead_time[max_channels];			/* 8390 */
 	float current_limit_pulse_mode[max_channels];	/* 8398 */
 	float current_limit_dc_mode[max_channels];	/* 8406 */
 	float current_limit_full_scale[max_channels];	/* 8414 */
