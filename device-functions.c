@@ -2013,6 +2013,7 @@ int Set_Cal_Nom(int channel,int calibration_point_number,int parameter, float *n
 
 		Set_Pol(channel,pol_norm);
 
+		Set_Delay(0,0,0,channel,0.0);
 		status=Set_frequency(0,0,0,globals.Flash.ChanKey_frequency?channel:0,other_setting);
 
 		if (!status) {
@@ -2048,6 +2049,7 @@ int Set_Cal_Nom(int channel,int calibration_point_number,int parameter, float *n
 			other_setting=1.0;    /* reduce pulse width if required */
 		}
 
+		Set_Delay(0,0,0,channel,0.0);
 		status=Set_frequency(0,nominal_wordout,range,channel,1.0/nominal_val);
 
 		if (!status) {
