@@ -115,6 +115,8 @@
 #define pw_rc_limit 97
 #define HVPS_Current_Too_High 98
 #define Jig_Open_Detected 99
+#define NoHardwareRangeFoundError 100
+#define HardwareWordError 101
 
 #define YES     1
 #define NO      0

@@ -422,7 +422,7 @@ void bus_setpin(int pin, int value)
 	if ((pin != out_CLOCK_LINE) &&
 	    (pin != out_STROBE_LINE) &&
 	    (pin != out_DATA_LINE)) {
-		g_print_debug ("GPIO pin %d, val %d (some pins excl)\n\r",pin,value);
+		g_print_debug (": GPIO pin %d, val %d (some pins excl)\n\r",pin,value);
 	}
 }
 
