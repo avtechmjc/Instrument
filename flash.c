@@ -317,7 +317,7 @@ static void initFlashValues(FlashStruct *mem)
 	base_number=11;
 
 	mem->flash_start=1;
-	mem->turn_on_dly=2;
+	mem->turn_on_dly=5
 
 	mem->logic_level_enabled=0;
 	mem->ChanKey_logic_level=0;
