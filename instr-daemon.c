@@ -243,12 +243,7 @@ int main(int argc, char **argv)
 
 	nicinfo info;
 	strcpy(info.ip,"-");
-	if (nicutils_infofordefaultroute(&info)) {
-		message = g_strdup_printf ("TCP/IP address: %s", info.ip);
-		LCD_write(2,0,message);
-		g_free (message);
-	}
-
+	nicutils_infofordefaultroute(&info);
 	message = g_strdup_printf ("GPIB addr %d, Eth addr %s", globals.Flash.gpib_address,info.ip);
         LCD_write(2,0,message);
         g_free (message);
