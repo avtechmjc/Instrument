@@ -933,7 +933,7 @@ int Set_Output_State(int channel,int mode)
 		bus_setpin(PW_ENABLE, 1);	  /* enable PW circuit */
 
 		g_usleep (800e3);		/* wait for extended-off circuit to work */
-		
+
 		globals.Timers.last_activity_at[channel] = sec_timer();
 	} else {
 		bus_setpin(PW_ENABLE, 0);	 /* disable PW circuit */
