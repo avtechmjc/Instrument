@@ -1379,13 +1379,16 @@ int Set_EA(int channel,int mode)
 
 int Set_AdvDel(int channel,int setting)
 {
-	if (setting==to_Advance) {
-		set_shiftreg_bits(SR_0, POS_6, ONE_BIT, BIT_HIGH);	/* turn advance on */
-	} else {
-		set_shiftreg_bits(SR_0, POS_6, ONE_BIT, BIT_LOW);		/* turn delay on */
+	if (channel == 0) {
+		if (setting==to_Advance) {
+			set_shiftreg_bits(SR_0, POS_6, ONE_BIT, BIT_HIGH);	/* turn advance on */
+		} else {
+			set_shiftreg_bits(SR_0, POS_6, ONE_BIT, BIT_LOW);	/* turn delay on */
+		}
+		Set_Update_Chans();
 	}
 
-	Set_Update_Chans();
+	// no equivalent for CH2
 
 	return OK;
 }
