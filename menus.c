@@ -309,6 +309,7 @@ void Show_Main_Menu(void)
 	                (globals.MenuStatus.Error_Screen == YES) ||
 	                (globals.MenuStatus.Nonstd_Display == YES) ) {
 		LCD_clear();
+		LCD_initialize();
 	}
 
 	LCD_entry=-1;
