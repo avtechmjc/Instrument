@@ -2715,6 +2715,18 @@ int Set_VI_Control(int parameter,int channel,float new_ampl,int *point_found,int
 			} else {
 				use_atten = globals.Flash.attenuators[channel][*atten_range];
 			}
+
+			// Limit max voltage in attenuator mode to 93% of full maximum,
+			// to avoid the region in AVPs where PW shifts at high amplitudes
+			float max1 = fabs(globals.Flash.min_ampl[channel]);
+			float max2 = fabs(globals.Flash.max_ampl[channel]);
+			if (max2 > max1) {
+				max1 = max2;
+			}
+			if ((use_ampl * use_atten) > 
+			    (globals.Flash.atten_percent_max_ampl[channel] * max1)) {
+				continue;
+			}
 		}
 
 		for (range_i=starting_range; (range_i<max_ranges) && (!*point_found || top_range_only); ++range_i) {	/* use non-all-zero ranges */

@@ -773,6 +773,8 @@ static void initFlashValues(FlashStruct *mem)
 		for (j=0;j<max_attens;j++) {
 			mem->attenuators[i][j] = 0.0;
 		}
+
+		mem->atten_percent_max_ampl[i] = 0.93;
 	}
 
 	mem->relay_delay_in_sec=0.5;

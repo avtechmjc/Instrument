@@ -707,6 +707,10 @@ typedef struct {
 									//              for 15 dB, use 5.62
 									//		for 10 dB, use 3.16
 
+	float atten_percent_max_ampl[max_channels];			// addr 10134 - normally 0.93
+									// don't use higher ampls in AVPs,
+									// where PW shifts near max ampl
+
 	char spare_end;
 
 	char flash_end;
