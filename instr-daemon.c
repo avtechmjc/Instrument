@@ -261,7 +261,7 @@ int main(int argc, char **argv)
 	//	LCD_write(3,27,message);
 	//	g_free (message);
 	//	sleep (?);
-	}
+	//}
         LCD_write(3,27,"OK");
 
 
