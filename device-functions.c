@@ -1800,16 +1800,7 @@ int Set_Logic_Level(int channel,int mode)
 		}
 	}
 
-	/* second channel uses xtra-rly3 */
-	if (channel==1) {
-		if (mode==logic_ecl) {
-			/* TODO FIXME: is this right? should be SR_2? */
-			set_shiftreg_bits(SR_3, XTR_POS + 3, ONE_BIT, BIT_HIGH);
-		} else {
-			/* TODO FIXME: is this right? should be SR_2? */
-			set_shiftreg_bits(SR_3, XTR_POS + 3, ONE_BIT, BIT_LOW);
-		}
-	}
+	// channel 2 not implemented currently
 
 	globals.ChannelState[channel].logic_level=mode;
 	Set_Update_Chans();
@@ -4922,7 +4913,7 @@ static void set_shiftreg_bits(int shiftreg, int start_at_bit, int numbits, int v
 	long shift_value = (value & used_bits) << start_at_bit;
 	long masked_reg = globals.Registers.shift_reg_out[shiftreg] & mask;
 
-	g_print_debug(": shiftreg %d, start_at_bit %d, numbits %d, value %x\n",shiftreg,start_at_bit,numbits,value);
+	g_print_debug(": shiftreg %d, mask %x, start_at_bit %d, numbits %d, value %x\n", shiftreg, mask, start_at_bit, numbits, value);
 	globals.Registers.shift_reg_out[shiftreg] = masked_reg | shift_value;
 }
 
