@@ -628,6 +628,9 @@ static gchar* filter_input (gchar *raw_in)
 
 void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer, gchar *), gpointer user_data)
 {
+	static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
+	g_static_mutex_lock (&mutex);
+
 	int in_pos;				 /* this identifies the single character of in being processed */
 	int command_depth;		/* how many command words have been parsed */
 	int old_command_depth;	/* save this if in case of a compound message */
@@ -643,22 +646,6 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 	int dont_use_this_header;	/* the old head is saved in case of compound message, unless this is set */
 	int compound_message;		/* this indicates that at least one semicolon has been found, so */
 	/* the message is a compound one */
-
-
-	// Commands cause error if calibration in progress.
-	if (globals.Sys.cal_in_progress) {
-		gchar *error_msg = NULL;
-		queue_error_from_parser(&error_msg, Cal_In_Progress);
-                if (interactive_terminal) {
-                	(*cbfunc)(user_data, error_msg);
-                }
-		g_free (error_msg);
-		return;
-        } 
-
-
-	static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
-	g_static_mutex_lock (&mutex);
 
 	int is_query;
 	int command_type;			/* combination of is_query, parameter_found, and units_found */
