@@ -847,6 +847,7 @@ int Set_Delay(int check_possible_only,int word_override,int range_override,int c
 	if (word_override) {
 		word_out=word_override;
 		relay_range=range_override;
+		Set_AdvDel(channel,to_Advance);
 	} else {
 
 		/* won't work for all values if apparent fixed delay is less than minimum variable delay */
