@@ -1403,7 +1403,7 @@ int Set_zout(int channel,int setting,int really_for_zout)
 }
 
 
-int Set_Use_Vctrl_PW_Range(int channel, gboolean mode)
+void Set_Use_Vctrl_PW_Range(int channel, gboolean mode)
 {
 	// This is a bit hackish.
 	// The Zout hardware/software is used in AVPP and similar units

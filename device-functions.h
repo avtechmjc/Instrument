@@ -27,7 +27,7 @@ int Set_Trig_Source(int channel,int mode);
 int Set_Gate_Sync(int channel,int mode);
 int Set_Gate_Level(int channel,int mode);
 int Set_zout(int channel,int setting,int really_for_zout);
-int Set_Use_Vctrl_PW_Range(int channel, gboolean mode);
+void Set_Use_Vctrl_PW_Range(int channel, gboolean mode);
 int Set_Load(int channel, float value);
 int Set_EA(int channel,int mode);
 int Set_AdvDel(int channel,int setting);
