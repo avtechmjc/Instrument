@@ -91,7 +91,8 @@ void queue_error(int error_num)
 /*----------------------------------------------------------------------------------------------------------*/
 void queue_error_and_get_text(gchar** response, int error_num)
 {
-	*response[0]=0;
+	g_assert (*response == NULL);
+
 	if (error_num == OK) {
 		return;
 	}
@@ -103,7 +104,8 @@ void queue_error_and_get_text(gchar** response, int error_num)
 /*----------------------------------------------------------------------------------------------------------*/
 void queue_error_from_parser(gchar** response, int error_num)
 {
-	*response[0]=0;
+	g_assert (*response == NULL);
+
 	if (error_num == OK) {
 		return;
 	}
