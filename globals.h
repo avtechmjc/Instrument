@@ -195,9 +195,9 @@
 #define ROUTE_PRIMARY 0
 #define ROUTE_SECONDARY 1
 
-#define rs232_parity_none 0
-#define rs232_parity_odd 1
-#define rs232_parity_even 2
+#define rs232_parity_none 0	// no longer used
+#define rs232_parity_odd 1	// no longer used
+#define rs232_parity_even 2	// no longer used
 
 #define smallest_allowed_number 1.0e-18
 #define zero_equiv_timing 	1e-10
@@ -252,8 +252,8 @@
 #define Submenu2_load 1500
 #define Submenu2_rs232 1600
 #define Submenu2_rs232_baud 1700
-#define Submenu2_rs232_databits 1800
-#define Submenu2_rs232_parity 1900
+#define Submenu2_rs232_databits 1800	// no longer used
+#define Submenu2_rs232_parity 1900	// no longer used
 #define Submenu2_rs232_stopbits 2000
 #define Submenu2_rs232_hardhand 2100
 #define Submenu2_rs232_echo 2200
@@ -407,9 +407,9 @@ typedef struct {
 	char warn_even_if_output_off;	/* 129 */
 
 	int baud;                       /* 130 */
-	char parity;
+	char parity;			// no longer used
 	char stopbits;
-	char databits;
+	char databits;			// no longer used
 	char hardhand;
 	char echo;
 

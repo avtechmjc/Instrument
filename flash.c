@@ -358,9 +358,9 @@ static void initFlashValues(FlashStruct *mem)
 	mem->telnet_logon_timeout=30;		/* thirty seconds */
 
 	mem->baud = 1200;
-	mem->parity = rs232_parity_none;
+	mem->parity = rs232_parity_none;	// no longer used
 	mem->stopbits = 1;
-	mem->databits = 8;
+	mem->databits = 8;			// no longer used
 	mem->hardhand = 1;
 	mem->echo = 1;
 

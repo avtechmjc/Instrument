@@ -231,9 +231,7 @@ int main(int argc, char **argv)
 	GPIB_initialize();
 
 	IO_Setup_RS232(	globals.Flash.baud,
-	                globals.Flash.parity,
 	                globals.Flash.stopbits,
-	                globals.Flash.databits,
 	                globals.Flash.hardhand,
 	                globals.Flash.echo,
 	                FALSE);
