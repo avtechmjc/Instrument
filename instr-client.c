@@ -118,7 +118,7 @@ int main(int argc, char** argv)
 		return -1;
 	}
 
-	g_printf("Welcome to InstrumentShell v%.2f\n\n",FW_VERSION);
+	g_printf("Welcome to InstrumentShell v%s\n\n",FW_VERSION);
 	g_print("> ");
 
 
