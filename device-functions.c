@@ -188,9 +188,7 @@ void Main_Rst (void)
 		Set_Gate_Level(i,globals.ChannelState[i].gate_level);
 		Set_EA(i,globals.ChannelState[i].amp_mode);
 		Set_EO(i,globals.ChannelState[i].os_mode);
-		if (globals.Flash.switchable_zout[i]) {
-			Set_zout(i,globals.ChannelState[i].zout,1);
-		}
+		Set_zout(i,globals.ChannelState[i].zout,1);
 
 		Set_Load(i,globals.ChannelState[i].load_type);
 		Set_Logic_Level(i,globals.ChannelState[i].logic_level);
@@ -1355,6 +1353,10 @@ int Set_zout(int channel,int setting,int really_for_zout)
 
 	int update_zout_slowly;
 	update_zout_slowly=NO;
+
+        if (!globals.Flash.switchable_zout[channel] && really_for_zout) {
+                return Unrecognized;
+        }
 
 	/* abandon if high channel selected by user but not enabled by firmware */
 	if (channel && !globals.Flash.ChanKey_zout) {
@@ -4539,11 +4541,7 @@ void Set_Rcl(int setting_num)
 		Set_Gate_Level(i,globals.ChannelState[i].gate_level);
 		Set_EA(i,globals.ChannelState[i].amp_mode);
 		Set_EO(i,globals.ChannelState[i].os_mode);
-
-		if (globals.Flash.switchable_zout[i]) {
-			Set_zout(i,globals.ChannelState[i].zout,1);
-		}
-
+		Set_zout(i,globals.ChannelState[i].zout,1);
 		Set_Load(i,globals.ChannelState[i].load_type);
 		Set_Logic_Level(i,globals.ChannelState[i].logic_level);
 		Set_rise_time(0,0,0,i,globals.ChannelState[i].rise_time);
