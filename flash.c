@@ -861,7 +861,8 @@ static void initFlashValues(FlashStruct *mem)
 		}
 
 		mem->ext2_enabled[i] = 0;
-		mem->toggle_trig_at_boot[i] = 0;
+		mem->toggle_trig_at_boot[i] = 1;
+		mem->sequential_attenuators[i] = 0;
 	}
 
 	mem->relay_delay_in_sec=0.5;
