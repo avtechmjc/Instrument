@@ -229,7 +229,8 @@ int main(int argc, char **argv)
 	                globals.Flash.stopbits,
 	                globals.Flash.databits,
 	                globals.Flash.hardhand,
-	                globals.Flash.echo);
+	                globals.Flash.echo,
+	                FALSE);
 
 	/* start-up delay */
 	LCD_write(3,0,"Warming up, please wait... ");

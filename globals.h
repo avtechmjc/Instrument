@@ -415,7 +415,7 @@ typedef struct {
 
 	char warn_even_if_output_off;	/* 129 */
 
-	int baud;			/* 130 */
+	int baud;                       /* 130 */
 	char parity;
 	char stopbits;
 	char databits;
