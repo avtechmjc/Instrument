@@ -2212,6 +2212,7 @@ static int Go_trig_source46(gchar** response, int channel, char *parameter,char 
 		} else {
 			return SyntaxError;
 		}
+		return OK; 
 		break;
 
 	case query_simple:
