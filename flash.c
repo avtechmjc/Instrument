@@ -344,9 +344,7 @@ static void initFlashValues(FlashStruct *mem)
 	mem->ChanKey_logic_level=0;
 
 	strcpy(mem->model_num,"unprogrammed");
-	strcpy(mem->serial_num,"no S/N");
-	strcpy(mem->password,"default");
-	strcpy(mem->username,"admin");
+	strcpy(mem->serial_num,"00000");
 
 	mem->fully_programmed=Being_Programmed;
 

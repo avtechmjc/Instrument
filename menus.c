@@ -2937,7 +2937,7 @@ static int Submenu_Implement_Changes(void)
 {
 	int error_num;
 	int call_new_submenu;
-	int channel,eprom_loc;
+	int channel;
 
 	call_new_submenu=NO;
 
@@ -3213,11 +3213,7 @@ static int Submenu_Implement_Changes(void)
 		Nonstd_menu_network();
 		break;
 	case mode_password:
-		strcpy(globals.Flash.password,"default");
-		// FIXME - save password to /etc/shadow here
-
-		eprom_loc = (char *) &(globals.Flash.password) - (char *) &(globals.Flash.flash_start);
-		writeUserBlock(&globals.Flash, eprom_loc, strlen(globals.Flash.password)+1);
+		change_password (NULL, "default");
 		break;
 	case mode_selfcal:
 		if (error_num=self_cal()) {

@@ -397,8 +397,8 @@ typedef struct {
 	short spare2;			/* 59 */
 	char ChanKey_route;		/* 61 */
 	char on_off_used;		/* 62 */
-	char password[32];		/* 63 */
-	char username[32];		/* 95 */
+	char password[32];		/* 63 - no longer used */
+	char username[32];		/* 95 - no longer used */
 
 	char pcb116c_mon;		/* 127 */
 

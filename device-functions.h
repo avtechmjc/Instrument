@@ -73,4 +73,6 @@ void Main_update_shift_registers();
 
 int IO_Setup_RS232(int baud, char handshake, gboolean update_flash);
 
+int change_password (gchar *old_password, gchar *new_password);
+
 #endif
