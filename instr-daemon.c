@@ -323,11 +323,12 @@ static gboolean finish_boot (void)
 
 	I2C_Setup_Monitor();
 
-	Show_Main_Menu();
-
 	// FIXME - self-cal here - or in thread beside user sessions?
 
 	globals.Sys.startup_complete = 1;
+
+	Show_Main_Menu();
+
 	return FALSE;	// no more calls to this function are needed
 }
 
