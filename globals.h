@@ -92,6 +92,7 @@
 #define ExternalModeDelayError 78
 #define PRF_limited_by_offset 79
 #define ampl_min_max_obsolete 80
+#define zero_equiv_ampl_too_large 81
 
 
 #define YES     1
