@@ -737,6 +737,7 @@ static void initFlashValues(FlashStruct *mem)
 
 		mem->sep_posneg_mon_ratio[i]=0;
 		mem->volt_ctrl_pw[i]=0;
+		mem->volt_ctrl_delay[i]=0;
 		mem->voltage_enabled[i]=1;
 		mem->voltage_offset_enabled[i]=0;
 		mem->current_enabled[i]=0;

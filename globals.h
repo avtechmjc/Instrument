@@ -531,7 +531,7 @@ typedef struct {
 	char eo_enabled[max_channels];			/* addr 2530 */
 	char ext_amplify_enabled[max_channels];		/* addr 2532 */
 
-	char spare_enab[max_channels];			/* addr 2534 */
+	char volt_ctrl_delay[max_channels];		/* addr 2534 */
 	float rise_time_pwl_time[max_channels][ampl_ranges][ampl_polarities][points_in_range];	/* addr 2536 */
 
 	short ext_amplify_xtra_rly[max_channels];	/* addr 3336 */
