@@ -2774,6 +2774,7 @@ int Set_VI_Control(int parameter,int channel,float new_ampl)
 	decreasing_values_allowed=NO;
 	min_os_in_range=max_os_in_range=0.0;
 	min_ampl_in_range=max_ampl_in_range=0.0;
+	pwl_dacval_aux = 0;
 
 	switch (parameter) {
 	case pwl_ampl_values:
