@@ -132,7 +132,6 @@
 #define pwl_slew_values 9
 
 #define dac_max 8191
-#define dac_min 819
 
 #define All_Programmed 2
 #define Being_Programmed 1
