@@ -12,7 +12,7 @@ add_definitions(${LIBUSER_CFLAGS})
 #add_definitions(${PAM_INCLUDE_DIR})
 
 include_directories(${GLIB_PKG_INCLUDE_DIRS})
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -funsigned-char -Wall -Wno-parentheses")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -funsigned-char -Wall -Wno-parentheses -Wno-deprecated-declarations")
 add_executable(instr-daemon instr-daemon.c 
 				signalobject.c 
 				response.c
