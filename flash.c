@@ -714,7 +714,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->max_vout[i]=100.0;
 		mem->min_freq[i]=1.0;
 		mem->max_freq[i]=8e6;
-		mem->min_pw[i]=25e-9;
+		mem->min_pw[i]=30e-9;
 		mem->max_pw[i]=1.0;
 		mem->min_rise_time[i]=50e-9;
 		mem->max_rise_time[i]=500e-9;
