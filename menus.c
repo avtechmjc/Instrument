@@ -1102,12 +1102,12 @@ static void Display_Number_on_LCD(int Is_Item_Visible,int LCD_row,int LCD_col,ch
 			break;
 
 		case Show_amplitude:
-			Submenu_Value=globals.ChannelState[channel].amplitude;
-
 			if (globals.Flash.ignore_ampl_polarity[channel]) {
 				show_plus_sign=NO;
+				Submenu_Value=fabs(globals.ChannelState[channel].amplitude);
 			} else {
 				show_plus_sign=YES;
+				Submenu_Value=globals.ChannelState[channel].amplitude;
 			}
 
 			if (globals.Flash.voltage_enabled[channel]) {
