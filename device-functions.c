@@ -2983,6 +2983,9 @@ int Set_VI_Control(int parameter,int channel,float new_ampl)
 				continue;
 			} else if (globals.Flags.attenuators_enabled == 0) {
 				continue;
+			} else if (globals.Flash.switchable_zout[channel]
+					&& (globals.ChannelState[channel].zout==globals.Flash.zout_min[channel])) {
+				continue;
 			} else {
 				use_atten = globals.Flash.attenuators[channel][new_atten_range];
 			}
