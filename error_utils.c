@@ -417,12 +417,12 @@ void get_error_text(gchar **response, int error_num)
 		format_error_text(response,-221,"Duty cycle can not be set. Set PW instead.");
 		break;
 
-	case PW_Exceeds_Double_Separation:
-		format_error_text(response,-221,"PW can not exceed double pulse separation.");
+	case Double_Separation_Too_Small:
+		format_error_text(response,-221,"Double pulse separation too small.");
 		break;
 
 	case Double_Separation_Too_Large:
-		format_error_text(response,-221,"Double pulse separation is too high. It must be < 95% of the period.");
+		format_error_text(response,-221,"Double pulse separation too high.");
 		break;
 
 	case Cant_Do_Burst_and_Double:
@@ -947,11 +947,11 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 		}
 
 		if (ChannelStateToTest[i].double_pulse==double_on) {
-			temp=ChannelStateToTest[i].delay;
+			temp = (ChannelStateToTest[i].delay - globals.Flash.double_pulse_extra_deadtime[i]) / (1.0 + globals.Flash.double_pulse_extra_pw_margin[i]);
 			if (temp<globals.Constraints.err_max_pw[i]) {
 				globals.Constraints.err_max_pw[i]=temp;
 				if (ChannelStateToTest[i].pw>(1.001*globals.Constraints.err_max_pw[i])) {
-					report_error=PW_Exceeds_Double_Separation;
+					report_error=Double_Separation_Too_Small;
 				}
 			}
 		}
@@ -1065,12 +1065,21 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 		}
 
 		if (ChannelStateToTest[i].double_pulse==double_on) {
-			temp=ChannelStateToTest[i].pw;
+			temp=globals.Flash.double_pulse_min_sep[i];
 			if (temp>globals.Constraints.err_min_delay[i]) {
 				globals.Constraints.err_min_delay[i]=temp;
 				if ( (globals.Constraints.err_min_delay[i]>=0.0 && ChannelStateToTest[i].delay<(0.999*globals.Constraints.err_min_delay[i]))
 				                || (globals.Constraints.err_min_delay[i]<0.0 && ChannelStateToTest[i].delay<(1.001*globals.Constraints.err_min_delay[i])) ) {
-					report_error=PW_Exceeds_Double_Separation;
+					report_error=Double_Separation_Too_Small;
+				}
+			}
+
+			temp=ChannelStateToTest[i].pw * (1.0 + globals.Flash.double_pulse_extra_pw_margin[i]) + globals.Flash.double_pulse_extra_deadtime[i];
+			if (temp>globals.Constraints.err_min_delay[i]) {
+				globals.Constraints.err_min_delay[i]=temp;
+				if ( (globals.Constraints.err_min_delay[i]>=0.0 && ChannelStateToTest[i].delay<(0.999*globals.Constraints.err_min_delay[i]))
+				                || (globals.Constraints.err_min_delay[i]<0.0 && ChannelStateToTest[i].delay<(1.001*globals.Constraints.err_min_delay[i])) ) {
+					report_error=Double_Separation_Too_Small;
 				}
 			}
 		}

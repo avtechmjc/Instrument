@@ -42,7 +42,7 @@
 #define ampl_plus_os_lower_limit 22
 #define ampl_plus_os_upper_limit 23
 #define DutyTriggerError 24
-#define PW_Exceeds_Double_Separation 25
+#define Double_Separation_Too_Small 25
 #define queue_overflow 26
 #define query_error_interrupted 27
 #define IllegalParameter 28
@@ -765,6 +765,10 @@ typedef struct {
 	short distort_dacval[max_channels][ampl_ranges][ampl_polarities][points_in_range];
 	char distort_dac[max_channels];			/* addr 10656 */
 	char distort_enabled[max_channels];		/* addr 10658 */
+
+	float double_pulse_extra_pw_margin[max_channels];	// addr 10660 - double pulse sep must be > (1.0 + this) * PW
+	float double_pulse_extra_deadtime[max_channels];	// addr 10668                              + this
+	float double_pulse_min_sep[max_channels];		// addr 10676
 
 	char flash_end;
 
