@@ -1,2 +1,4 @@
-int I2C_Write(int address, int value);
-int I2C_Read(int address);
+#include <glib.h>
+
+int I2C_Write(gulong address, guchar value);
+guchar I2C_Read(gulong address);
