@@ -4239,7 +4239,7 @@ int go_cal(CalStruct *caldata)
 				++caldata->error;
 			} else {
 				++caldata->count;
-				if (fabs(change)>caldata->max_change) {
+				if (fabs(change) > fabs(caldata->max_change)) {
 					caldata->max_change = change;
 				}
 				caldata->avg_change = ((caldata->avg_change * (((float) caldata->count) - 1.0)) + change) / caldata->count;
