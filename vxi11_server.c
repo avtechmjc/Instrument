@@ -175,7 +175,7 @@ static bool waitforio(long timeout)
 		}
 		usleep(250);
 		timeout -= 250;
-	} while (timeout < 0);
+	} while (timeout > 0);
 #ifdef DEBUG
 	printf("timeout waiting for command to finish\n");
 #endif
