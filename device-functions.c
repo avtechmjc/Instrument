@@ -1067,11 +1067,16 @@ int Set_Trig_Source(int channel,int mode)
 	int use_pw_ctrl_mode;
 	int reset_freq;
 	float use_freq;
+	int xtr5_val;
 
 	/* abandon if high channel selected by user but not enabled by firmware */
 	if (channel && !globals.Flash.ChanKey_trigger_source) {
 		return InvalidChannel;
 	}
+
+        if (!(globals.Flash.ext2_enabled[channel]) && (mode==source_external2) ) {
+                return SyntaxError;
+        }
 
 	use_pw_ctrl_mode = globals.ChannelState[channel].pw_ctrl_mode;
 	use_freq = globals.ChannelState[channel].frequency;
@@ -1116,6 +1121,8 @@ int Set_Trig_Source(int channel,int mode)
 	}
 
 	gate_mode = 0;
+	xtr5_val = BIT_LOW;
+
 	if (mode==source_internal) {
 		/* frequency is automatically lowered if pw or delay have been changed to conflicting */
 		/* settings while in a non-internal mode */
@@ -1123,6 +1130,9 @@ int Set_Trig_Source(int channel,int mode)
 	} else if (mode==source_external) {
 		globals.ChannelState[channel].hold_setting=hold_width;
 		set_shiftreg_bits(SR_0, POS_2, THREE_BITS, 0x3);
+        } else if (mode==source_external2) {
+		globals.ChannelState[channel].hold_setting=hold_width;
+		xtr5_val = BIT_HIGH;
 	} else if (mode==source_manual) {
 		globals.ChannelState[channel].hold_setting=hold_width;
 		set_shiftreg_bits(SR_0, POS_2, THREE_BITS, 0x1);
@@ -1132,6 +1142,10 @@ int Set_Trig_Source(int channel,int mode)
 		set_shiftreg_bits(SR_0, POS_2, THREE_BITS, 0x4);
 		Main_update_shift_registers();
 		set_shiftreg_bits(SR_0, POS_2, THREE_BITS, 0x7);
+	}
+
+	if (globals.Flash.ext2_enabled[channel]) {
+		set_shiftreg_bits(SR_2, XTR_POS + 5, ONE_BIT, xtr5_val);
 	}
 
 	Main_update_shift_registers();

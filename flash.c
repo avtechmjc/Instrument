@@ -822,6 +822,8 @@ static void initFlashValues(FlashStruct *mem)
 		for (j=0; j<max_fixed_ampl_points; j++) {
 			mem->fixed_ampl_points[i][j] = 0.0;
 		}
+
+		mem->ext2_enabled[i] = 0;
 	}
 
 	mem->relay_delay_in_sec=0.5;
