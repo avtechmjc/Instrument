@@ -792,7 +792,8 @@ int Set_Delay(int check_possible_only,int word_override,int range_override,int c
 
 	/* won't work for all values if apparent fixed delay is less than minimum variable delay */
 	min_one_shot_delay = globals.Flash.delay_pwl_time[channel][0][0][0];
-	if (   (globals.Flash.delay_shrink[channel] > 0.0) &&
+	if (	!globals.Flash.volt_ctrl_delay[channel] &&
+		(globals.Flash.delay_shrink[channel] > 0.0) &&
 		(globals.Flash.delay_shrink[channel] < min_one_shot_delay)) {
 		return DelayRangeError;
 	}
@@ -819,26 +820,29 @@ int Set_Delay(int check_possible_only,int word_override,int range_override,int c
 		return ExternalModeDelayError;
 	}
 
+	setting = set_delay;
 	
-	/* tweak depending on polarity */
-	adj_setting = set_delay;
-	if (globals.ChannelState[channel].amplitude<0.0) {
-		adj_setting -= globals.Flash.delay_pol_tweak[channel][1];
-	} else {
-		adj_setting -= globals.Flash.delay_pol_tweak[channel][0];
-	}
+	if (!globals.Flash.volt_ctrl_delay[channel]) {
+		/* tweak depending on polarity */
+		adj_setting = set_delay;
+		if (globals.ChannelState[channel].amplitude<0.0) {
+			adj_setting -= globals.Flash.delay_pol_tweak[channel][1];
+		} else {
+			adj_setting -= globals.Flash.delay_pol_tweak[channel][0];
+		}
 
-	setting = adj_setting + globals.Flash.delay_shrink[channel] - globals.Flash.propagation_delay[channel];
+		setting = adj_setting + globals.Flash.delay_shrink[channel] - globals.Flash.propagation_delay[channel];
 
-	if (setting >= min_one_shot_delay) {
-                Set_AdvDel(channel,to_Advance);
-        } else {
-		setting = globals.Flash.delay_shrink[channel] + globals.Flash.propagation_delay[channel] - adj_setting;
-		Set_AdvDel(channel,to_Delay);
+		if (setting >= min_one_shot_delay) {
+			Set_AdvDel(channel,to_Advance);
+	        } else {
+			setting = globals.Flash.delay_shrink[channel] + globals.Flash.propagation_delay[channel] - adj_setting;
+			Set_AdvDel(channel,to_Delay);
+		}
 	}
 
 	/* protect against impossible settings during first turn-on */
-	if (setting<zero_equiv_timing) {
+	if ((setting<zero_equiv_timing) && (globals.Flash.min_delay[channel] >= 0.0) ) {
 		return HardwareError;
 	}
 
@@ -2812,6 +2816,13 @@ int Set_VI_Control(int parameter,int channel,float new_ampl,int *point_found,int
 					/* check for linear voltage-controlled PW */
 					if (	(parameter==pwl_pw_values)
 					                && globals.Flash.volt_ctrl_pw[channel]
+					                && (pwl_vc[index] < pwl_vc[index+1])) {
+						reciprocal_relationship=NO;
+					}
+
+					/* check for linear voltage-controlled delay */
+					if (	(parameter==pwl_delay_values)
+					                && globals.Flash.volt_ctrl_delay[channel]
 					                && (pwl_vc[index] < pwl_vc[index+1])) {
 						reciprocal_relationship=NO;
 					}
