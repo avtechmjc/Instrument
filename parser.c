@@ -1581,7 +1581,7 @@ static int process_int_param (char *parameter, int *value, int item_count, int *
 	min_val = valid_nums[0];
 	max_val = valid_nums[item_count - 1];
 
-	if (String_is_it_numeric(parameter)) {
+	if (String_is_it_pos_int(parameter)) {
 		*value = atoi(parameter);
 		int i;
 		for (i = 0; (i < item_count) && (is_valid == 0); i++) {
@@ -1612,7 +1612,7 @@ static int process_int_range (char *parameter, int *value, int min_val, int max_
 	int status;
 	status = OK;
 
-	if (String_is_it_numeric(parameter)) {
+	if (String_is_it_pos_int(parameter)) {
 		*value = atoi(parameter);
 		if ((*value<min_val) || (*value>max_val)) {
 			status = OutOfRange;
