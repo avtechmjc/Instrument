@@ -198,6 +198,11 @@ int Set_Amplitude(int check_possible_only,int pol_override,int override_on,int w
 	int entry;
 	int actual_pol;
 
+	// for CH2 of AVR-D3-B-MS1
+	if (globals.Flash.ignore_ampl_polarity[channel]) {
+		new_ampl = fabs(new_ampl);
+	}
+
 	if (globals.Flash.enable_avrq_extra_ampls && channel) {
 		return Set_avrq_ampl(check_possible_only,word_override,range_override,channel,new_ampl);
 	}
