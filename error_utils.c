@@ -64,6 +64,7 @@ void set_gpib_error_flags (int error_num)
 	case SelfCalError:
 	case NetworkNotFound:
 	case Startup_Not_Finished:
+	case GPIB_missing:
 		GPIB_Set_Device_Dependent_Error();
 		break;
 	default:
@@ -474,6 +475,10 @@ void get_error_text(gchar **response, int error_num)
 	case HardwareError:
 		format_error_text(response,-240,"Not possible with the current calibration settings.");
 		break;
+
+        case GPIB_missing:
+                format_error_text(response,-240,"GPIB chip not detected. Defective hardware?");
+                break;
 
 	case CalibrationTimingProblem:
 		format_error_text(response,-221,"Set timing to allow operation at minimum and maximum amplitudes.");

@@ -349,6 +349,11 @@ static gboolean finish_boot (void)
 
 	Show_Main_Menu();
 
+	// report error if GPIB chip not found
+	if (!globals.HWDetect.gpib) {
+		queue_error_and_display_on_LCD(GPIB_missing);
+	}
+
 	return FALSE;	// no more calls to this function are needed
 }
 

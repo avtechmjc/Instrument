@@ -93,6 +93,7 @@
 #define PRF_limited_by_offset 79
 #define obsolete_feature 80
 #define zero_equiv_ampl_too_large 81
+#define GPIB_missing 82
 
 
 #define YES     1
