@@ -268,14 +268,23 @@ int main(int argc, char **argv)
 
 	for (i=0; i<max_channels; i++) {
 		if (globals.Flash.toggle_trig_at_boot[i]) {
-			// trigger IL710 twice to initialize it
-			Set_Output_State(i,output_on);
-			Set_Trig_Source(i,source_immediate);
-			Set_Trig_Source(i,source_immediate);
-			Set_Trig_Source(i,source_internal);
-			Set_Output_State(i,output_off);
+			int j;
+			for (j=0;j<ampl_polarities;j++) {
+
+				// do each polarity
+				Set_Amplitude(0,j,1,0,0,0,i,0.0,0);
+				Set_Trig_Source(i,source_hold);
+
+				// trigger IL710 twice to initialize it
+				Set_Output_State(i,output_on);
+				Set_Trig_Source(i,source_immediate);
+				Set_Trig_Source(i,source_immediate);
+				Set_Output_State(i,output_off);
+			}
 		}
 	}
+
+	Main_Rst();
 
 	//register stdin channel
 	stdinChannel = g_io_channel_unix_new(0);
