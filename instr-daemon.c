@@ -355,7 +355,17 @@ static gboolean finish_boot (void)
 
 static gboolean periodic_poll (void)
 {
-	if (globals.HWDetect.beaglebone && bus_getpin (POWER_FAIL)) {
+	gboolean power_fail;
+
+	power_fail = (globals.HWDetect.beaglebone && bus_getpin (POWER_FAIL));
+
+	if (power_fail) {
+		// verify after a short delay (25 ms), to ignore short power glitches
+		g_usleep (25e3);
+		power_fail = (globals.HWDetect.beaglebone && bus_getpin (POWER_FAIL));
+	}
+
+	if (power_fail) {
 
 		globals.Sys.shutdown_started = TRUE;
 
