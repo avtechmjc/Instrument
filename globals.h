@@ -281,7 +281,7 @@ unsigned long long ms_timer (void);
 typedef struct {
 	int parallel_DAC_reg[8];
 	long shift_reg_out[num_out_SRs];
-	long last_relay_driver_settings[3];
+	long last_relay_driver_settings[4];
 	int oper_enable_register;       /* for stat:enable command */
 	int ques_enable_register;       /* for stat:enable command */
 	int avrq_reg;
