@@ -337,8 +337,6 @@ static void initFlashValues(FlashStruct *mem)
 	mem->telnet_session_timeout=600;	/* ten minutes */
 	mem->telnet_logon_timeout=30;		/* thirty seconds */
 
-	mem->overwrite_flash_loc=0;
-
 	mem->rcl_rs232=52;
 
 	mem->on_off_used=1;
