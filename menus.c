@@ -1978,14 +1978,14 @@ static void Submenu_Display(int change_selection)
 
 			case mode_route1:
 				mode_name = g_strdup("1");
-				if (globals.Flash.route_primary == 1) {
+				if (globals.ChannelState[channel].route_primary == 1) {
 					current_operating_mode=i;
 				}
 				break;
 
 			case mode_route2:
 				mode_name = g_strdup("2");
-				if (globals.Flash.route_primary == 2) {
+				if (globals.ChannelState[channel].route_primary == 2) {
 					current_operating_mode=i;
 				}
 				break;
