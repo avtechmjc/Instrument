@@ -432,6 +432,7 @@ void Show_Main_Menu(void)
 		                && (globals.ChannelState[chan].pw_ctrl_mode!=pw_in_out)
 		                && ((globals.ChannelState[chan].func_mode==pulse_mode_on)
 		                    || (globals.ChannelState[chan].func_mode==dc_mode_on))
+				&& (globals.Flash.max_delay[chan]>0.0)
 		   ) {
 			++LCD_entry;
 			Main_Menu_Structure[LCD_entry]=Submenu1_delay+chan;
