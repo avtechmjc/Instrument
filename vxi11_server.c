@@ -123,6 +123,12 @@ static bool waitForLock(Device_Flags flags, long timeout) {
 static void freelink(ActiveLink* link) {
 	links[link->lid] = NULL;
 	globals.Remote.vxi_connections--;
+
+	if (globals.Remote.vxi_connections == 0) {
+		// cancel any remaining panel locks
+		globals.Remote.vxi_panel_lock = 0;	
+	}
+
 #ifdef DEBUG
 	printf("link %d destroyed, %d active links\n", link->lid, globals.Remote.vxi_connections);
 #endif
