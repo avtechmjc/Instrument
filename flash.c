@@ -747,6 +747,8 @@ static void initFlashValues(FlashStruct *mem)
 		mem->duty_highRL_above_v[i]=110.0;
 		mem->duty_highRL_below_v[i]=110.0;
 
+		mem->switchable_zout_max_duty[i]=0.0;
+
 		mem->mon_pw_threshold[i]=-1.0;
 		mem->monitor_step[i]=1.0;
 
