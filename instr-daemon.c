@@ -343,7 +343,7 @@ static gboolean periodic_poll (void)
 		}
 
 		LCD_clear();
-			       0123456789012345678901234567890123456789
+		//	       0123456789012345678901234567890123456789
                 LCD_write(0,0,"PWR: Wait 10s. If still frozen, turn");
                 LCD_write(1,0,"off 1min & retry.");
 
