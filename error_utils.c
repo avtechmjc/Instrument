@@ -657,9 +657,11 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 	// handle AVR-D3-B-MS1, where the two channels must have opposite polarities
 	if (	(globals.Flash.channels==2) && globals.Flash.chans_opposite_polarities && globals.Flash.ChanKey_amplitude) {
 		if (ChannelStateToTest[0].amplitude > 0.0) {
+			real_min_ampl[0] = 0.0;
 			real_max_ampl[1] = 0.0;
 		} else {
-			real_min_ampl[1]= 0.0;
+			real_max_ampl[0] = 0.0;
+			real_min_ampl[1] = 0.0;
 		}	
 	}
 
