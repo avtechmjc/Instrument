@@ -761,9 +761,9 @@ typedef struct {
 
 
 							/* addr 10256, add ampl-dependent distort output, 10V full-scale */
-	float distort_pwl[max_channels][ampl_ranges][ampl_polarities][points_in_range];
-	char distort_dac[max_channels];			/* addr 11056 */
-	char distort_enabled[max_channels];		/* addr 11058 */
+	short distort_dacval[max_channels][ampl_ranges][ampl_polarities][points_in_range];
+	char distort_dac[max_channels];			/* addr 10656 */
+	char distort_enabled[max_channels];		/* addr 10658 */
 
 	char flash_end;
 

@@ -639,7 +639,7 @@ static void initFlashValues(FlashStruct *mem)
 				for (m=0; m<2; m++) {
 					mem->ampl_dacval[i][k][m][j]=0;
 					mem->ampl_pwl[i][k][m][j]=0.0;
-					mem->distort_pwl[i][k][m][j]=0.0;
+					mem->distort_dacval[i][k][m][j]=0;
 				}
 
 		mem->ampl_dacval[i][0][0][1]=dac_max;
