@@ -484,6 +484,14 @@ void get_error_text(gchar **response, int error_num)
 		format_error_text(response,-240,"Not possible with the current PW distortion settings.");
 		break;
 
+        case DelayRangeError:
+                format_error_text(response,-240,"Gap in possible delay values.");
+                break;
+
+        case ExternalModeDelayError:
+                format_error_text(response,-240,"TRIG-OUT delay not monotonic, boost fixed delay or sync delay.");
+                break;
+
 	case burst_duty_error:
 		format_error_text(response,-222,"Duty cycle inside burst is too high.");
 		break;

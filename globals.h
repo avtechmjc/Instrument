@@ -88,6 +88,8 @@
 #define NetworkNotFound 74
 #define ThisShouldntHappen 75
 #define Startup_Not_Finished 76
+#define DelayRangeError 77
+#define ExternalModeDelayError 78
 
 #define YES     1
 #define NO      0
@@ -719,6 +721,9 @@ typedef struct {
 	char ignore_ampl_polarity[max_channels];	/* addr 10148, for AVR-D3-B-MS1 CH2 */
 
 	char I2C_port_for_CH2_delay;			/* addr 10150, for AVIR-2-B-PN-DP-KMPC-VXI */
+	char sparex4;
+
+	char force_monotonic_ext_trig_delay[max_channels];	/* addr 10152 - maybe for AVL-5-B-PN-TR-DP-KMPD */
 
 	char flash_end;
 
