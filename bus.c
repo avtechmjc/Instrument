@@ -356,10 +356,9 @@ void bus_init()
 	globals.HWDetect.beaglebone = util_is_beaglebone();
 	globals.HWDetect.olimex = util_is_olimex();
 
-	// TODO update once Olimex carrier board is ready
 	globals.HWDetect.has_i2c = globals.HWDetect.beaglebone || globals.HWDetect.olimex;
-	globals.HWDetect.has_gpmc = globals.HWDetect.beaglebone;
-	globals.HWDetect.has_gpio = globals.HWDetect.beaglebone;
+	globals.HWDetect.has_gpmc = globals.HWDetect.beaglebone || globals.HWDetect.olimex;
+	globals.HWDetect.has_gpio = globals.HWDetect.beaglebone || globals.HWDetect.olimex;
 
 	printf("Beaglebone: %d. Olimex: %d.\n", 
 		globals.HWDetect.beaglebone, globals.HWDetect.olimex);

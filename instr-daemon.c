@@ -380,7 +380,8 @@ static gboolean periodic_poll (void)
 {
 	gboolean power_fail;
 
-	power_fail = (globals.HWDetect.has_gpio && bus_getpin (POWER_FAIL));
+	// TODO - remove Olimex qualification once ethernet-enabled carrier board is available
+	power_fail = globals.HWDetect.has_gpio && bus_getpin (POWER_FAIL) && !globals.HWDetect.olimex;
 
 	if (power_fail) {
 		// verify after a short delay (25 ms), to ignore short power glitches
