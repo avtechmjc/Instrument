@@ -90,6 +90,7 @@
 #define Startup_Not_Finished 76
 #define DelayRangeError 77
 #define ExternalModeDelayError 78
+#define PRF_limited_by_offset 79
 
 #define YES     1
 #define NO      0
@@ -724,6 +725,9 @@ typedef struct {
 	char sparex4;
 
 	char force_monotonic_ext_trig_delay[max_channels];	/* addr 10152 - maybe for AVL-5-B-PN-TR-DP-KMPD */
+
+        float max_freq_for_high_ot[max_channels];       /* addr 10154, for 1011-OT */
+        float high_ot[max_channels];                    /* addr 10162, for 1011-OT */
 
 	char flash_end;
 
