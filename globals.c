@@ -18,7 +18,9 @@ GlobalStruct globals = {
 	.Registers.gpib_input_buffer[0] = 0,
 	.Registers.pending_output_message = NULL,
 
-	.VxiLocks.locked_network_server = NO_SERVER_LOCKED
+	.VxiLocks.locked_network_server = NO_SERVER_LOCKED,
+	
+	.MenuStatus.Nonstd_Display = YES
 };
 
 
