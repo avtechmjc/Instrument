@@ -2466,10 +2466,11 @@ int Set_VI_Control(int parameter,int channel,float new_ampl,int *point_found,int
 			}
 
 			starting_range = curr_pw_range;
-
 			if (starting_range > globals.Flash.couple_first_N_pw_ranges_to_ampl_ranges[channel]) {
 				starting_range = globals.Flash.couple_first_N_pw_ranges_to_ampl_ranges[channel];
 			}
+
+			top_range_only = 0;
 		}
 
 		break;
