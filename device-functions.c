@@ -3513,11 +3513,9 @@ int Set_rise_time(int check_possible_only,int word_override,int range_override,i
 		}
 
 		if (fabs(new_rise_time - globals.Flash.min_rise_time[channel]) < smallest_allowed_number) {
-			/* todo */
-			(void)0;
+			set_shiftreg_bits(SR_2, XTR_POS + 5, ONE_BIT, BIT_LOW);
 		} else {
-			/* todo */
-			(void)0;
+			set_shiftreg_bits(SR_2, XTR_POS + 5, ONE_BIT, BIT_HIGH);
 		}
 
 	} else {
