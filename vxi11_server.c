@@ -333,7 +333,7 @@ device_trigger_1_svc(Device_GenericParms *argp, struct svc_req *rqstp) {
 		result.error = ERR_DEVICELOCKEDBYANOTHERLINK;
 	else {
 		touchlink(argp->lid);
-		result.error = 0;
+		result.error = ERR_OPERATIONNOTSUPPORTED;
 	}
 	return &result;
 }
