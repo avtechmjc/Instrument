@@ -776,6 +776,12 @@ typedef struct {
 
 
 typedef struct {
+	int beaglebone;
+	int gpib;
+} HWDetectStruct;
+
+
+typedef struct {
 	ConstraintsStruct Constraints;
 	ChannelStruct ChannelState[max_channels];
 	FlashStruct Flash;
@@ -787,6 +793,7 @@ typedef struct {
 	TimeStruct Timers;
 	MenuStatusStruct MenuStatus;
 	RemoteStruct Remote;
+	HWDetectStruct HWDetect;
 } GlobalStruct;
 
 
