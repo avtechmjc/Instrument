@@ -42,8 +42,8 @@ void set_gpib_error_flags (int error_num)
 	case InvalidChannel:
 	case ThisShouldntHappen:
 	case obsolete_feature:
-	case zero_equiv_ampl_too_large:
-	case zero_equiv_ampl_negative:
+	case config_too_large:
+	case config_cant_be_negative:
 		GPIB_Set_Command_Error();
 		break;
 	case query_error_interrupted:
@@ -612,12 +612,12 @@ void get_error_text(gchar **response, int error_num)
                 format_error_text(response,-200,"Obsolete feature enabled. Re-program.");
                 break;
 
-	case zero_equiv_ampl_too_large:
-                format_error_text(response,-200,"Ampl zero equivalent is too high. Reprogram it.");
+	case config_too_large:
+                format_error_text(response,-200,"This constant is too large. Reprogram it.");
                 break;
 
-	case zero_equiv_ampl_negative:
-		format_error_text(response,-200,"This constant can't be negative.");
+	case config_cant_be_negative:
+		format_error_text(response,-200,"This constant can't be negative. Reprogram it.");
                 break;
 
 	default:
@@ -776,18 +776,18 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 		}
 
 		if (fabs(globals.Flash.ampl_zero_equiv[i] > 2000.0)) {
-			report_error = zero_equiv_ampl_too_large;
+			report_error = config_too_large;
 		}
 
                 if (fabs(globals.Flash.os_zero_equiv[i] > 2000.0)) {
-                        report_error = zero_equiv_ampl_too_large;
+                        report_error = config_too_large;
                 }
 
 		if (	(globals.Flash.ampl_zero_equiv[i] < 0.0) ||
 			(globals.Flash.os_zero_equiv[i] < 0.0) ||
 			(globals.Flash.hvps_avg_curr_limit[i] < 0.0) ||
 			(globals.Flash.max_avg_power[i] < 0.0) ) {
-			report_error = zero_equiv_ampl_negative;
+			report_error = config_cant_be_negative;
 		}
 
 		/* calculate maximum duty cycle based on amplitude and load, for later use */
