@@ -26,7 +26,7 @@ void Float_To_Text(int decimal_digits,float number_in, gchar ** text_out)
 gboolean String_is_it_numeric(char *parameter)
 {
 
-	GRegex *numeric_regex = g_regex_new (	"\\s*[+-]?(\\d*\\.\\d+|\\d+(\\.\\d*)?)\\s*(e\\s*[+-]?\\d+)?\\s*",
+	GRegex *numeric_regex = g_regex_new (	"^\\s*[+-]?(\\d*\\.\\d+|\\d+(\\.\\d*)?)\\s*(e\\s*[+-]?\\d+)?\\s*$",
 	                                        G_REGEX_CASELESS,
 	                                        0,
 	                                        NULL);
