@@ -130,7 +130,7 @@ void String_Parameter_To_Text(float Float_To_Convert, int significant_digits,
 		
 		/* -- CHECK FOR TERMINATING DECIMAL POINT -- */
 		int len = strlen(out_gstr->str);
-		if (LCD_string[len-1]=='.') {
+		if (out_gstr->str[len-1]=='.') {
 			out_gstr = g_string_erase (out_gstr, len-1, 1);
 		}
 
