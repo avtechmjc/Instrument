@@ -20,6 +20,7 @@ END DESCRIPTION **********************************************************/
 #include "lcd.h"
 #include "error_utils.h"
 #include "menus.h"
+#include "gpib.h"
 
 /*** EndHeader */
 

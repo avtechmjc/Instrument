@@ -9,6 +9,7 @@
 #include "flash.h"
 #include "nicutils.h"
 #include "menus.h"
+#include "gpib.h"
 #include <glib.h>
 #include <math.h>
 

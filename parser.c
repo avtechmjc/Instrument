@@ -18,6 +18,7 @@ END DESCRIPTION **********************************************************/
 #include "i2c.h"
 #include "lcd.h"
 #include "menus.h"
+#include "gpib.h"
 
 #include <glib/gprintf.h>
 
