@@ -20,7 +20,7 @@ int Set_Double(int channel,int new_setting);
 void Ctrl_PRF_Limiter(int enable);
 void Set_Mux(int channel);
 int Set_Func(int channel,int mode);
-int Set_Pol(int channel,int mode);
+int Set_Inverted(int channel,int mode);
 int Set_Hold(int channel,int mode);
 int Set_Output_State(int channel,int mode);
 int Set_Trig_Source(int channel,int mode);
