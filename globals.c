@@ -14,6 +14,7 @@ GlobalStruct globals = {
 	.Registers.last_relay_driver_settings[2] = -1,
 
 	.Registers.gpib_input_buffer[0] = 0,
+	.Registers.pending_output_message = NULL,
 
 	.VxiLocks.locked_network_server = NO_SERVER_LOCKED
 };
