@@ -727,7 +727,6 @@ static void initFlashValues(FlashStruct *mem)
 		mem->ext_amplify_xtra_rly[i]=4;
 		mem->ea_xtra_rly[i]=5;
 		mem->ew_xtra_rly[i]=5;
-		mem->ignore_ampl_polarity[i]=0;
 		mem->curr_slew[i]=0;
 
 		mem->distort_X[i]=0.0;
