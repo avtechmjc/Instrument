@@ -887,6 +887,8 @@ static void initFlashValues(FlashStruct *mem)
 
 		mem->cap_for_pw_rc_limit[i] = 0.0;
 		mem->hvps_avg_curr_limit[i] = 0.0;
+
+		mem->max_mon_steps_before_reset_average[i] = DEFAULT_MAX_STEP_DEV_FROM_AVG;
 	}
 
 	mem->relay_delay_in_sec=0.5;

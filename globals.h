@@ -351,7 +351,7 @@ typedef struct {
 
 
 #define CURR_MON_MAX_OLD_COUNTS 50	// monitor readings are around 50/sec, average over one second
-#define MAX_STEP_DEV_FROM_AVG 5		// reset monitor average if more than N steps difference
+#define DEFAULT_MAX_STEP_DEV_FROM_AVG 5		// reset monitor average if more than N steps difference
 
 typedef struct {
 	float frequency;                /* the global frequency variable */
@@ -830,7 +830,9 @@ typedef struct {
 	float cap_for_pw_rc_limit[max_channels];	// size 8, addr 37396 - for AVR-8F-B
 	float hvps_avg_curr_limit[max_channels];	// size 8, addr 37404 - for AVR-8F-B
 
-	char flash_end;		// addr 37412
+	float max_mon_steps_before_reset_average[max_channels];		// size 8, addr 37412 - 5 steps for AVO-8E3, maybe more for 156A?
+
+	char flash_end;		// addr 37420
 
 } FlashStruct;
 #pragma pack(pop)
