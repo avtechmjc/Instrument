@@ -540,7 +540,7 @@ void get_error_text(gchar **response, int error_num)
 		break;
 
         case DelayRangeError:
-                format_error_text(response,-240,"Gap in possible delay values.");
+                format_error_text(response,-240,"Gap in possible delay values. Set delay_shrink to zero to override.");
                 break;
 
         case ExternalModeDelayError:
