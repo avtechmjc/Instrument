@@ -983,7 +983,7 @@ void fixFlash(FlashStruct *mem)
 			}
 
 			if ((safe_val != 0.0) && (mem->rcl_amplitude[i][j] == 0.0)) {
-				// AVR-D4-B
+				// AVR-D4-B, AVR-CD2-B CH2
 				mem->rcl_amplitude[i][j] = safe_val;
 				++fix_initial_constants;
 			}

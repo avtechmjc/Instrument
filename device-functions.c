@@ -4498,6 +4498,9 @@ float rst_ampl_value (int channel)
 		if ((globals.Flash.min_ampl[channel] > 0.0) && (globals.Flash.max_ampl[channel] > 0.0)) {
 			// both min and max ampls are positive, range does not include zero. AVR-D4-B.
 			return globals.Flash.min_ampl[channel];
+		} else if ((globals.Flash.min_ampl[channel] < 0.0) && (globals.Flash.max_ampl[channel] < 0.0)) {
+			// both min and max ampls are negative, range does not include zero. AVR-CD2-B CH2.
+			return globals.Flash.max_ampl[channel];
 		} else {
 			// normal unit
 			return 0.0;
