@@ -330,6 +330,10 @@ void get_error_text(gchar **response, int error_num)
 		format_error_text(response,-222,"PW too high.");
 		break;
 
+	case pw_rc_limit:
+		format_error_text(response,-222,"PW exceeds RC limit.");
+		break;
+
 	case max_rise_time_error:
 		format_error_text(response,-222,"Rise time too high.");
 		break;
@@ -960,6 +964,15 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			report_error=pw_upper_limit;
 		}
 
+		// RC limit, as per AVR-8F-B
+		temp = globals.Flash.cap_for_pw_rc_limit[i] * ChannelStateToTest[i].load_type;
+		if ((temp > 0.0) && (temp<globals.Constraints.err_max_pw[i])) {
+			globals.Constraints.err_max_pw[i]=temp;
+			if (ChannelStateToTest[i].pw>(1.001*globals.Constraints.err_max_pw[i])) {
+				report_error=pw_rc_limit;
+			}
+		}
+
 		if (ChannelStateToTest[i].double_pulse==double_on) {
 			temp = (ChannelStateToTest[i].delay - globals.Flash.double_pulse_extra_deadtime[i]) / (1.0 + globals.Flash.double_pulse_extra_pw_margin[i]);
 			if (temp<globals.Constraints.err_max_pw[i]) {
@@ -1504,6 +1517,16 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			}
 			if (ChannelStateToTest[i].load_type<(0.999*globals.Constraints.err_min_load_type[i])) {
 				report_error=min_load_type_error;
+			}
+		}
+
+		if (globals.Flash.cap_for_pw_rc_limit[i] > 0.0) {
+			temp = ChannelStateToTest[i].pw / globals.Flash.cap_for_pw_rc_limit[i];
+			if (temp > globals.Constraints.err_min_load_type[i]) {
+				globals.Constraints.err_min_load_type[i] = temp;
+				if (ChannelStateToTest[i].load_type<(0.999*globals.Constraints.err_min_load_type[i])) {
+					report_error=pw_rc_limit;
+				}
 			}
 		}
 
