@@ -275,6 +275,10 @@ int main(int argc, char **argv)
 				Set_Amplitude(0,j,1,0,0,0,0,i,0.0,0);
 				Set_Trig_Source(i,source_hold);
 
+				if (globals.Flash.volt_ctrl_pw[i]) {
+					Set_Use_Vctrl_PW_Range(i,FALSE);
+				}
+
 				// trigger IL710 twice to initialize it
 				Set_Output_State(i,output_on);
 				Set_Trig_Source(i,source_immediate);
