@@ -887,7 +887,8 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 				}
 
 				if (ChannelStateToTest[i].double_pulse==double_on) {
-					temp=0.95/(ChannelStateToTest[i].pw+fabs(ChannelStateToTest[i].delay));
+					// pulse sep must be less than one half-period
+					temp = 0.5 / ChannelStateToTest[i].delay;
 					if (temp<globals.Constraints.err_max_freq[i]) {
 						globals.Constraints.err_max_freq[i]=temp;
 						if (ChannelStateToTest[i].frequency>(1.001*globals.Constraints.err_max_freq[i])) {
@@ -954,6 +955,10 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 					report_error=Double_Separation_Too_Small;
 				}
 			}
+
+			if (ChannelStateToTest[i].burst_count>1) {
+				report_error=Cant_Do_Burst_and_Double;
+			}
 		}
 
 		if (ChannelStateToTest[i].trigger_source==source_internal) {
@@ -991,20 +996,6 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 				globals.Constraints.err_max_pw[i]=temp;
 				if (ChannelStateToTest[i].pw>(1.001*globals.Constraints.err_max_pw[i])) {
 					report_error=duty_cycle_upper_limit;
-				}
-			}
-
-			if (ChannelStateToTest[i].double_pulse==double_on) {
-				temp=(0.95/ChannelStateToTest[i].frequency)-ChannelStateToTest[i].delay;
-				if (temp<globals.Constraints.err_max_pw[i]) {
-					globals.Constraints.err_max_pw[i]=temp;
-					if (ChannelStateToTest[i].pw>(1.001*globals.Constraints.err_max_pw[i])) {
-						report_error=Double_Separation_Too_Large;
-					}
-				}
-
-				if (ChannelStateToTest[i].burst_count>1) {
-					report_error=Cant_Do_Burst_and_Double;
 				}
 			}
 
@@ -1104,7 +1095,8 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			}
 
 			if (ChannelStateToTest[i].double_pulse==double_on) {
-				temp=(0.95/ChannelStateToTest[i].frequency)-ChannelStateToTest[i].pw;
+				// one half-period
+				temp = 0.5 / ChannelStateToTest[i].frequency;
 				if (temp<globals.Constraints.err_max_delay[i]) {
 					globals.Constraints.err_max_delay[i]=temp;
 					if ( (globals.Constraints.err_max_delay[i]>=0.0 && ChannelStateToTest[i].delay>(1.001*globals.Constraints.err_max_delay[i]))
