@@ -731,6 +731,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->propagation_delay[i]=10.0e-9;
 		mem->delay_shrink[i]=40.0e-9;
 		mem->ampl_zero_equiv[i]=0.1;
+		mem->os_zero_equiv[i]=0.01;
 
 		mem->max_duty_low[i]=110.0;
 		mem->max_duty_high[i]=110.0;

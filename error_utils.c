@@ -770,6 +770,14 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			report_error = zero_equiv_ampl_negative;
 		}
 
+                if (fabs(globals.Flash.os_zero_equiv[i] > 2000.0)) {
+                        report_error = zero_equiv_ampl_too_large;
+                }
+
+                if (globals.Flash.os_zero_equiv[i] < 0.0) {
+                        report_error = zero_equiv_ampl_negative;
+                }
+
 		/* calculate maximum duty cycle based on amplitude and load, for later use */
 
 		max_duty_high_ampl=globals.Flash.max_duty_high[i];

@@ -1796,7 +1796,7 @@ int Set_OS_Calib(int channel,float meas_ampl)
 	float change_ratio;
 	int i,status,eprom_loc;
 
-	if (fabs(globals.ChannelState[channel].offset)<globals.Flash.ampl_zero_equiv[channel]) {
+	if (fabs(globals.ChannelState[channel].offset)<globals.Flash.os_zero_equiv[channel]) {
 		return NeedNonZeroAmpl;
 	}
 

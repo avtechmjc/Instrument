@@ -770,6 +770,8 @@ typedef struct {
 	float double_pulse_extra_deadtime[max_channels];	// addr 10668                              + this
 	float double_pulse_min_sep[max_channels];		// addr 10676
 
+	float os_zero_equiv[max_channels];			// addr 10684
+
 	char flash_end;
 
 } FlashStruct;
