@@ -742,15 +742,21 @@ typedef struct {
 
 // note flags with non-zero default/reset values in globals.c
 // for example, do_check_settings=1 by default
+// These flags are reset by Main_Rst
 typedef struct {
 	int extended_ampl_min_max;
 	int do_check_settings;
 	int flash_writes_suspended;
 	int force_output_fully_off;
-	int shutdown_started;
-	int flash_write_in_progress;
-	int startup_complete;
 } FlagStruct;
+
+
+// These flags are NOT reset by Main_Rst, and default to 0
+typedef struct {
+        int shutdown_started;
+        int flash_write_in_progress;
+        int startup_complete;
+} SysFlagStruct;
 
 
 typedef struct {
@@ -782,6 +788,7 @@ typedef struct {
 	ErrorStruct Errors;
 	FlagStruct Flags;
 	FlagStruct DefaultFlags;
+	SysFlagStruct Sys;
 	TimeStruct Timers;
 	MenuStatusStruct MenuStatus;
 	RemoteStruct Remote;

@@ -783,7 +783,7 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 
 		units_found = Parser_get_unit(&parameter,&units);
 
-		if (!globals.Flags.startup_complete) {
+		if (!globals.Sys.startup_complete) {
 			error_num=Startup_Not_Finished;
 		}
 

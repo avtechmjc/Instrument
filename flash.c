@@ -272,10 +272,10 @@ static int readUserBlock(FlashStruct *mem)
 		// hopefully we can use the backup..
 		if (persistence_unfreeze(BACKUPFILE, mem, sizeof(*mem), 0)) {
 			// if the backup was good overwrite the main file
-			if (!globals.Flags.shutdown_started) {
-				globals.Flags.flash_write_in_progress = TRUE;
+			if (!globals.Sys.shutdown_started) {
+				globals.Sys.flash_write_in_progress = TRUE;
 				persistence_copyfile(BACKUPFILE, MAINFILE);
-				globals.Flags.flash_write_in_progress = FALSE;
+				globals.Sys.flash_write_in_progress = FALSE;
 			}
 			return sizeof(*mem);
 		}
@@ -301,14 +301,14 @@ void writeUserBlock(FlashStruct *mem, int addr, int numbytes)
 	if (!globals.Flags.flash_writes_suspended) {
 
 		// backup the main copy of the file
-		if (!globals.Flags.shutdown_started) {
+		if (!globals.Sys.shutdown_started) {
 
-			globals.Flags.flash_write_in_progress = TRUE;
+			globals.Sys.flash_write_in_progress = TRUE;
 			bool backup_ok = persistence_copyfile(MAINFILE, BACKUPFILE);
-			globals.Flags.flash_write_in_progress = FALSE;
+			globals.Sys.flash_write_in_progress = FALSE;
 
-			if (backup_ok && !globals.Flags.shutdown_started) {
-				globals.Flags.flash_write_in_progress = TRUE;
+			if (backup_ok && !globals.Sys.shutdown_started) {
+				globals.Sys.flash_write_in_progress = TRUE;
 
 				if (!persistence_freeze(MAINFILE, mem, addr, numbytes, sizeof(*mem), 0)) {
 					if (errno != PERSIST_ERR_COULDNTWRITE) {
@@ -317,7 +317,7 @@ void writeUserBlock(FlashStruct *mem, int addr, int numbytes)
 						printf("Error while writing data to disk. **File is potentially corrupt!**\n");
 					}
 				}
-				globals.Flags.flash_write_in_progress = FALSE;
+				globals.Sys.flash_write_in_progress = FALSE;
 			} else {
 				printf("Could not backup current file. **Write did not happen!!!**\n");
 			}
