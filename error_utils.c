@@ -446,11 +446,11 @@ void get_error_text(gchar **response, int error_num)
 		break;
 
 	case Overtemp_Detected:
-		format_error_text(response,-300,"Overheating or interlock problem. Output disabled.");
+		format_error_text(response,-300,globals.Flash.ot_error_message);
 		break;
 
 	case Overvolt_Detected:
-		format_error_text(response,-300,"Over-voltage or over-current. Output disabled.");
+		format_error_text(response,-300,globals.Flash.ov_error_message);
 		break;
 
 	case Soft_Limit_Exceeded:
