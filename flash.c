@@ -517,6 +517,8 @@ static void initFlashValues(FlashStruct *mem)
 
 	mem->prf_limiter=1;
 
+	mem->self_cal_ref_freq = SELF_CAL_REF_FREQ;
+
 	mem->pcb116c_mon=1;	/* more recent ADC, different reading code */
 	mem->warn_even_if_output_off=0;
 

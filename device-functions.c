@@ -4222,7 +4222,8 @@ int I2C_Self_Cal(int channel, int meas_mode, float *meas, float target_time)
 			continue;
 		}
 
-		this = count * 100e-9;
+		this = count / get_bounded_float (globals.Flash.self_cal_ref_freq, SELF_CAL_REF_FREQ);
+
 		max_error = 0.001;
 		avg = 0.0;
 
