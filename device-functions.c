@@ -341,6 +341,7 @@ int Set_Amplitude(int check_possible_only,int pol_override,int override_on,int w
 		pwl_struct[parameter][channel].range=range_override;
 		pwl_struct[parameter][channel].actual_pol=pol_override;
 		pwl_struct[parameter][channel].word_out_aux=aux_override;
+		pwl_struct[parameter][channel].atten_range=-1;
 	} else {
 		/* set the amplitude controls now. */
 		int status;
