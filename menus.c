@@ -1354,7 +1354,7 @@ static void Submenu_Display(int change_selection)
 			int fixed_count;
 			Submenu_max_entry = number_of_fixed_ampl_points(channel) - 1;
 			for (fixed_count = 0; fixed_count < number_of_fixed_ampl_points(channel); ++fixed_count) {
-				Submenu_Structure[i] = mode_ampl_fixed_points + fixed_count;
+				Submenu_Structure[fixed_count] = mode_ampl_fixed_points + fixed_count;
 			}
 		} else if (globals.ChannelState[channel].amp_mode==amp_mode_normal) {
 			Submenu_Numeric_Parameter=Show_amplitude+channel;
