@@ -106,8 +106,10 @@ void responseCb(gpointer instance, GObject *arg1, gpointer user_data)
 	// remove leading and trailing whitespace
 	g_strstrip (str);
 
-	I2C_Write (0x3b, 0xff);
-	guchar status = I2C_Read (0x3b);
+	guchar status = 0;  // delete me, later
+	//I2C test code - FIXME
+	//I2C_Write (0x3b, 0xff);
+	//status = I2C_Read (0x3b);
 
 	// dummy response function
         gchar* upper = g_ascii_strup(str, len);
