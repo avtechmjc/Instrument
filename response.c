@@ -27,13 +27,10 @@ gboolean cbClientOutput(gpointer data, gpointer additional)
 	}
 
 	gpointer elem;
-	g_print_debug("Try pop\n");
 	//try to pop an element from the queue
 	elem=g_async_queue_try_pop(queue);
-	g_print_debug("after pop\n");
 	if(elem) {
 		char* buf = (char*)elem;
-		g_print_debug("Extracted %s\n", buf);
 		gssize size = strlen(buf);
 		gssize written = 0;
 

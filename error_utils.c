@@ -143,8 +143,9 @@ void queue_error_and_display_on_LCD(int error_num)
 	g_free (response);
 }
 
+extern void send_message(gchar* message);
 
-void queue_and_broadcast_sensor_alarm(int error_num) // FIXME - implement
+void queue_and_broadcast_sensor_alarm(int error_num)
 {
 	if (error_num == OK) {
 		return;
@@ -153,6 +154,11 @@ void queue_and_broadcast_sensor_alarm(int error_num) // FIXME - implement
 	gchar* response = NULL;
 	queue_error_and_get_text(&response, error_num);
 	LCD_display_extended_message (response, TRUE, TRUE);
+
+	gchar *broadcast_str = g_strdup_printf ("%s\r\n> ", response);
+	send_message(broadcast_str);
+	g_free (broadcast_str);
+
 	g_free (response);
 }
 
