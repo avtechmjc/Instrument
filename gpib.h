@@ -1,5 +1,7 @@
 /* define macros */
 
+#include <glib.h>
+
 void GPIB_Set_Execution_Error(void);
 void GPIB_Set_Command_Error(void);
 void GPIB_Set_Query_Error(void);
@@ -10,7 +12,7 @@ int GPIB_check_for_device_clear_signal(void);
 int GPIB_check_for_device_clear_signal(void);
 int GPIB_check_for_messages(char *gpib_buf);
 int GPIB_handle_new_input(char *gpib_buf);
-int GPIB_send_query_response(char *out_buffer);
+int GPIB_send_query_response(gpointer *ignore_this, char *in_string);
 void GPIB_check_remote_status (int *is_remote, int *is_lockout);
 unsigned char GPIB_response_already_pending ();
 void GPIB_go_to_local ();

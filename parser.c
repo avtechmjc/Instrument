@@ -1064,10 +1064,8 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 			if (interactive_terminal) {
 				(*cbfunc)(user_data, error_response);
 			}
-		} else {
-			if (interactive_terminal) {
-				(*cbfunc)(user_data, response);
-			}
+		} else if (response != NULL) {
+			(*cbfunc)(user_data, response);
 		}
 
 		g_free (units);
