@@ -303,6 +303,8 @@ void LCD_display_extended_message(char *response, gboolean show_change_message, 
 	char *row1 = NULL;
 	char *row2 = NULL;
 
+	g_assert (response);
+
 	if (is_error_screen) {
 		globals.MenuStatus.Error_Screen = is_error_screen;
 	}
