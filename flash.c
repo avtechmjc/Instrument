@@ -591,8 +591,8 @@ static void initFlashValues(FlashStruct *mem)
 
 					mem->pw_pwl_Vc_norm4095[i][j][k][m]=temp_int;
 					mem->delay_pwl_Vc_norm4095[i][j][k][m]=temp_int;
-					mem->burst_pwl_Vc_norm4095[i][j][k][m]=temp_int_burst;
 					mem->period_pwl_Vc_norm4095[i][j][k][m]=temp_int;
+					mem->burst_pwl_Vc_norm4095[i][j][k][m]=temp_int_burst;
 				}
 			}
 			power_of_ten*=10.0;
