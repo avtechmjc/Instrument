@@ -343,8 +343,6 @@ static gboolean periodic_poll (void)
 
 	// FIXME - gpib input - should have it's own thread?
 	//
-	// FIXME - comment out everything up to "return TRUE" if this section
-	// is crashing due to non-functional bus
 	GPIB_check_for_device_clear_signal();
 	if (GPIB_check_for_messages(globals.Registers.gpib_buffer)) {
 		if (GPIB_handle_new_input(globals.Registers.gpib_buffer)) {
