@@ -181,23 +181,58 @@ int String_trim_excess_digits(char *parameter)
 	return OK;
 }
 
+
 /*----------------------------------------------------------------------------------------------------------*/
 int String_is_it_numeric(char *parameter)
 {
 	/* this function takes a parameter like "1e+6" or "on" and determines if it is numeric or not */
 	/* it is similar to the Parser_get_unit function */
 
-	// FIXME - replace in calling code with strtof
+	int i;
+	int j;
+	int is_number;
 
-	gchar *testme = g_strdup (parameter);
-	g_strstrip (parameter);
-	
-	char * p;
-	strtof (testme, &p);
-	
-	g_free (testme);
+	is_number=0;
+	i=0;
 
-	return *p == '\0';
+
+	if (isdigit(parameter[0]) || parameter[0]=='+' || parameter[0] == '-' || parameter[0] == '.') {
+		for (i=1; (i < strlen(parameter)) && isdigit(parameter[i]); ++i) {}
+
+		if (i < strlen(parameter))
+			if ( parameter[i]=='.' )
+				for (++i; (i < strlen(parameter)) && isdigit(parameter[i]); ++i) {}
+
+		/* suck out spaces */
+		while ( (i<strlen(parameter)) && (isspace(parameter[i])) ) {
+			for(j=i; j<strlen(parameter); ++j) {
+				parameter[j]=parameter[j+1];
+			}
+			parameter[j]=0;
+		}
+
+		if (i < strlen(parameter))
+			if (	  (parameter[i]=='e' && parameter[i+1]=='-')
+			                || (parameter[i]=='e' && parameter[i+1]=='+') )
+				for (i+=2; (i < strlen(parameter)) && isdigit(parameter[i]); ++i) {}
+			else if (parameter[i]=='e' && isdigit(parameter[i+1]) )
+				for (i+=2; (i < strlen(parameter)) && isdigit(parameter[i]); ++i) {}
+
+		/* suck out spaces */
+		while ( (i<strlen(parameter)) && (isspace(parameter[i])) ) {
+			for(j=i; j<strlen(parameter); ++j) {
+				parameter[j]=parameter[j+1];
+			}
+			parameter[j]=0;
+		}
+
+		if (i = strlen(parameter)) {
+			is_number=1;
+			parameter[i]=0;
+		}
+	}
+
+	return is_number;
 }
 
 

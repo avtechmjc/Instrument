@@ -744,6 +744,7 @@ void Parser_main (char *in, gchar** response, int allow_unrequested_responses)
 			// FIXME	
  			if (error_num) {
 				g_free (*response);
+				*response = NULL;
 				queue_error_from_parser(response, error_num);
 				if (allow_unrequested_responses) {
 					; // SEND ERROR RESPONSE TO CLIENT NOW!
