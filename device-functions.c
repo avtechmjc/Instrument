@@ -224,7 +224,7 @@ void Main_Rst (void)
 	// reset all transient flags
 	globals.Flags = globals.DefaultFlags;
 
-	Menu_Clear_Buttons();
+	Menu_Clear_Buttons(YES);
 }
 
 
@@ -4184,7 +4184,7 @@ int do_full_self_cal(CalStruct *caldata)
 
 	caldata->response = g_string_new ("");
 
-	Menu_Clear_Buttons();
+	Menu_Clear_Buttons(YES);
 
 	string = g_strdup_printf ("Self-calibration in progress - typical run time: %d min, %d sec. To skip, power off 60 sec, then power back on.",
 		globals.Flash.self_cal_typical_time_min,
@@ -4507,7 +4507,7 @@ void Set_Rcl(int setting_num)
 
 	}
 
-	Menu_Clear_Buttons();
+	Menu_Clear_Buttons(YES);
 
 	globals.Flags.do_check_settings=YES;	/* check for conflicting settings */
 

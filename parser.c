@@ -3767,7 +3767,7 @@ static int Go_eprom_sus_93(gchar** response, int channel, char *parameter,int co
 			return SyntaxError;
 		}
 
-		Menu_Clear_Buttons();
+		Menu_Clear_Buttons(YES);
 		return OK;
 		break;
 
