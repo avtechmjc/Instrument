@@ -41,6 +41,7 @@ void set_gpib_error_flags (int error_num)
 	case UnknownUnits:
 	case InvalidChannel:
 	case ThisShouldntHappen:
+	case ampl_min_max_obsolete:
 		GPIB_Set_Command_Error();
 		break;
 	case query_error_interrupted:
@@ -537,6 +538,10 @@ void get_error_text(gchar **response, int error_num)
 		format_error_text(response,-300,"Not ready for commands yet. Still booting up.");
 		break;
 
+	case ampl_min_max_obsolete:
+                format_error_text(response,-200,"Ampl min/max mode is obsolete. Use fixed ampl points instead.");
+                break;
+
 	default:
 		format_error_text(response,-200,"Specific problem unknown.");
 	}
@@ -688,6 +693,12 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			early_quit = TRUE;
 			report_error = pw_lower_limit;
 			break;
+		}
+
+
+		// check for obsolete configurations - but allow further checks
+		if (globals.Flash.ampl_min_max_only[i]) {
+			report_error = ampl_min_max_obsolete;
 		}
 
 		/* calculate maximum duty cycle based on amplitude and load, for later use */

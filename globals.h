@@ -91,6 +91,8 @@
 #define DelayRangeError 77
 #define ExternalModeDelayError 78
 #define PRF_limited_by_offset 79
+#define ampl_min_max_obsolete 80
+
 
 #define YES     1
 #define NO      0
