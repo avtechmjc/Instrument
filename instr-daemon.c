@@ -347,6 +347,8 @@ static gboolean finish_boot (void)
 
 	globals.Sys.startup_complete = 1;
 
+	LCD_initialize();	// to fix flaky LCD startup on BBB?
+
 	Show_Main_Menu();
 
 	// report error if GPIB chip not found
