@@ -742,7 +742,7 @@ void initFlash(FlashStruct *mem, int starting_location)
 		g_print_debug ("initializing flash memory\n");
 		LCD_write(0,0,"Initialize Flash Memory ...");
 
-		gchar *message = g_strdup_printf ("Initialize Flash Memory, %d - %ld", starting_location, sizeof(*mem));
+		gchar *message = g_strdup_printf ("Initialize Flash Memory, %d - %d", starting_location, (int) sizeof(*mem));
 	        LCD_write(0,0,message);
 		g_free (message);
 
