@@ -786,10 +786,6 @@ void GPIB_and_VXI_start_query_response(gpointer ignore_this, gchar *in_string)
 	g_assert (ignore_this == NULL);
 	g_assert (in_string != NULL);
 
-	//if (!globals.HWDetect.gpib) {
-	//	return;
-	//}
-
 	if (globals.Registers.pending_output_message != NULL) {
 		queue_error_for_gpib_only(query_error_interrupted);
 		g_free (globals.Registers.pending_output_message);
@@ -797,7 +793,7 @@ void GPIB_and_VXI_start_query_response(gpointer ignore_this, gchar *in_string)
 	}
 
 	globals.Registers.pending_output_message = g_strdup_printf ("%s\n", in_string);
-	//TNT_4882_Status(STB,0x10,SET);		// Set MAV bit
+	TNT_4882_Status(STB,0x10,SET);		// Set MAV bit
 }
 
 
