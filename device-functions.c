@@ -1555,7 +1555,6 @@ int Set_EA(int channel,int mode)
 
 	if (globals.ChannelState[channel].amp_mode!=mode) {
 		globals.Changes.update_amp = YES;
-		globals.Flags.need_ampl_settling_time = YES;
 	}
 
 	globals.ChannelState[channel].amp_mode=mode;
