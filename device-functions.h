@@ -77,5 +77,6 @@ int number_of_fixed_ampl_points(int channel);
 float rst_ampl_value (int channel);
 gboolean fixed_ampl_ok (int channel, float use_ampl);
 void get_min_max_fixed_ampls (int channel, float *min_ampl, float *max_ampl);
+gboolean non_zero_first_ampl_point (int channel);
 
 #endif

@@ -96,6 +96,8 @@
 #define zero_equiv_ampl_too_large 81
 #define GPIB_missing 82
 #define rise_time_confined_values 83
+#define zero_equiv_ampl_negative 84
+#define amplitude_gap 85
 
 
 #define YES     1
@@ -499,7 +501,7 @@ typedef struct {
 	float max_delay[max_channels];		/* addr 1800 - see also min_delay (new) */
 	float propagation_delay[max_channels];	/* addr 1808 */
 	float delay_shrink[max_channels];	/* addr 1816 */
-	float ampl_zero_equiv[max_channels];	/* addr 1824 */
+	float ampl_zero_equiv[max_channels];	/* addr 1824 - also sets min ampl magnitude in AVRQ -AHV, -XHV */
 	float max_duty_low[max_channels]; 	/* addr 1832 */
 	float max_duty_high[max_channels];	/* addr 1840 */
 	float duty_ampl[max_channels];          /* addr 1848 */
