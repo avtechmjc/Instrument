@@ -29,6 +29,6 @@
 #define USE_ON_OFF 0
 #define NO_ON_OFF 1
 
-void Parser_main (char *in, gchar** response, int allow_unrequested_responses, int* errors);
+void Parser_main (char *in, gchar** response, int allow_unrequested_responses);
 
 #endif

@@ -114,7 +114,6 @@ void responseCb(gpointer instance, GObject *arg1, gpointer user_data)
 	gchar* str = data->data;
 
 	gssize written = 0;
-	int errors=OK;
 
 	gchar* out = NULL;
 	
@@ -126,11 +125,8 @@ void responseCb(gpointer instance, GObject *arg1, gpointer user_data)
 	LCD_display_error_message(lcd_str);
 	// I2C/LCD test functions - stop
 
-	Parser_main(str, &out, 1, &errors);
-
-	if(errors) {
-		
-	}
+	// FIXME - Parser_main may generate multiple responses
+	Parser_main(str, &out, 1);
 
 	if(out==NULL) out=g_strdup(" ");
 
