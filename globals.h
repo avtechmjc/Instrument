@@ -231,6 +231,7 @@
 // hardware default values
 #define DEFAULT_OUTPUT_ON_DELAY 0.8	// needs at least 800 ms, due to soft-on circuit
 #define SELF_CAL_REF_FREQ	1e7	// 10 MHz
+#define SELF_CAL_MIN_COUNT	400	// 1 in 400
 
 // menu stuff
 #define Main_Menu_On 0
@@ -465,8 +466,9 @@ typedef struct {
 	char prf_limiter;		/* 243 */
 
 	float self_cal_ref_freq;	/* 244 */
+	short self_cal_min_count;	/* 248 */
 
-	char spare_padding[8];		/* 248 - padding between common and per-channel sections of the */
+	char spare_padding[6];		/* 250 - padding between common and per-channel sections of the */
 	/* flash eeprom. Adjust size if variables added to common section, */
 	/* so that per-channel section starts at 256 */
 
