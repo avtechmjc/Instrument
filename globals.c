@@ -11,8 +11,9 @@ GlobalStruct globals = {
 
 	.Registers.last_relay_driver_settings[0] = -1,
 	.Registers.last_relay_driver_settings[1] = -1,
-	.Registers.last_relay_driver_settings[2] = -1
+	.Registers.last_relay_driver_settings[2] = -1,
 
+	.Registers.gpib_buffer[0] = 0
 };
 
 
