@@ -258,20 +258,6 @@ void Show_Main_Menu(void)
 	int show_item;
 	int old_cursor_pos;
 
-	if (    (globals.MenuStatus.Type_Of_Menu != Main_Menu_On) ||
-	                (globals.MenuStatus.Error_Screen == YES) ||
-	                (globals.MenuStatus.Nonstd_Display == YES) ) {
-		LCD_clear();
-	}
-
-	LCD_entry=-1;
-	sig_dig = 4;
-	Submenu_extra_fine=NO;
-
-	globals.MenuStatus.Type_Of_Menu=Main_Menu_On;
-	globals.MenuStatus.Error_Screen=NO;
-	globals.MenuStatus.Nonstd_Display=NO;
-
 
 	// update remote/local info before starting screen writes, to avoid
 	// odd-looking pauses
@@ -316,6 +302,21 @@ void Show_Main_Menu(void)
 	// finish
 	gchar *ctrl_str = g_strdup (step6);
 	g_free (step6);
+
+
+	if (    (globals.MenuStatus.Type_Of_Menu != Main_Menu_On) ||
+	                (globals.MenuStatus.Error_Screen == YES) ||
+	                (globals.MenuStatus.Nonstd_Display == YES) ) {
+		LCD_clear();
+	}
+
+	LCD_entry=-1;
+	sig_dig = 4;
+	Submenu_extra_fine=NO;
+
+	globals.MenuStatus.Type_Of_Menu=Main_Menu_On;
+	globals.MenuStatus.Error_Screen=NO;
+	globals.MenuStatus.Nonstd_Display=NO;
 
 
 	/* fill in unused cursor columns */
