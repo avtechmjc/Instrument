@@ -1041,7 +1041,6 @@ static void Menu_Move_Pointer(int move_amount)
 
 static void Display_Number_on_LCD(int Is_Item_Visible,int LCD_row,int LCD_col,char *start_string,int Show_What, int significant_digits, int width_of_column)
 {
-
 	if (!Is_Item_Visible) {
 		return;
 	}
@@ -1195,6 +1194,8 @@ static void Display_Number_on_LCD(int Is_Item_Visible,int LCD_row,int LCD_col,ch
 	} else {
 		strcpy(LCD_string,start_string);
 	}
+
+	LCD_write_padded_spaces(LCD_row, LCD_col, LCD_string, width_of_column);
 
 	g_free (units);
 }
