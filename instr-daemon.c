@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "bus.h"
 #include "device-functions.h"
+#include "nicutils.h"
 #include <stdlib.h>
 #include <ctype.h>
 #include <glib.h>
@@ -239,6 +240,25 @@ int main(int argc, char **argv)
 	gchar *message = g_strdup_printf ("%s, S/N %s", globals.Flash.model_num, globals.Flash.serial_num);
 	LCD_display_extended_message (message, 0);
 	g_free (message);
+
+	message = g_strdup_printf ("Starting comm ports... GPIB Address: %d", globals.Flash.gpib_address);
+	LCD_write(1,0,message);
+	g_free (message);
+
+	nicinfo info;
+	if (nicutils_infofordefaultroute(&info)) {
+		message = g_strdup_printf ("TCP/IP address: %s", info.ip);
+		LCD_write(2,0,message);
+		g_free (message);
+	}
+
+
+        /* start-up delay */
+	LCD_write(3,0,"Warming up, please wait... ");
+	int max_timer = (long) globals.Flash.turn_on_dly;
+	/* FIXME - start-up delay here */
+        LCD_write(3,27,"OK");
+
 
 	// FIXME - copy init stuff from FW411.C
 
