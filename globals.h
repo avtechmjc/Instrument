@@ -892,6 +892,7 @@ typedef struct {
 	int shutdown_started;
 	int flash_write_in_progress;
 	int startup_complete;
+	int disable_timing_cal_percent_check;
 } SysFlagStruct;
 
 
