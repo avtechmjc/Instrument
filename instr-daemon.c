@@ -345,6 +345,7 @@ static gboolean periodic_poll (void)
 
 		// poweroff
 		system ("/usr/bin/systemctl poweroff -f");
+		exit(0);
 	}
 
 	int i, output_on_time_so_far;
