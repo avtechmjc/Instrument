@@ -1,5 +1,6 @@
 #include "response.h"
 #include "socket-common.h"
+#include "lcd.h"
 #include "i2c.h"
 #include <string.h>
 #include <stdlib.h>
@@ -105,6 +106,9 @@ void responseCb(gpointer instance, GObject *arg1, gpointer user_data)
 
 	// remove leading and trailing whitespace
 	g_strstrip (str);
+
+	// I2C/LCD test function
+	LCD_display_error_message(str);
 
 	guchar status = 0;  // delete me, later - FIXME
 	// I2C test code

@@ -1,5 +1,6 @@
 #include "socket-common.h"
 #include "response.h"
+#include "lcd.h"
 #include <stdlib.h>
 #include <ctype.h>
 
@@ -218,6 +219,8 @@ int main(int argc, char **argv)
 	GSocketService *service = NULL;
 	GError *error = NULL;
 	GIOChannel* stdinChannel = NULL;
+
+	LCD_initialize();
 
 	g_type_init ();
 
