@@ -9,8 +9,6 @@ typedef struct _streamStruct {
 	GPollableOutputStream* out;
 } streamStruct;
 
-void responseCb(gpointer instance, GObject *arg1, gpointer user_data);
-
 gboolean cbClientInput(gpointer data, gpointer additional);
 gboolean cbClientOutput(gpointer data, gpointer additional);
 void initSignals(guint *signal);
