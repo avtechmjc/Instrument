@@ -4636,7 +4636,7 @@ int IO_Setup_RS232(int baud, char parity, char stopbits, char databits, char har
 	// FIXME implement serial port changes here
 
 	FILE* configfile = fopen("/tmp/instgettyopts", "w");
-	if(configfile){
+	if(configfile) {
 		fprintf(configfile, "OPTS=-L %s\n", hardhand ? "-h" : "");
 		fprintf(configfile, "BAUD=%d\n", baud);
 		fclose(configfile);
