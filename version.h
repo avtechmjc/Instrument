@@ -1,2 +1,2 @@
-#define FW_VERSION "6.2.15"
+#define FW_VERSION "6.2.16"
 #define SCPI_version "1996.0"
