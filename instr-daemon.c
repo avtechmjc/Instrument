@@ -245,8 +245,8 @@ int main(int argc, char **argv)
 	strcpy(info.ip,"-");
 	nicutils_infofordefaultroute(&info);
 	message = g_strdup_printf ("GPIB addr %d, Eth addr %s", globals.Flash.gpib_address,info.ip);
-        LCD_write(2,0,message);
-        g_free (message);
+	LCD_write(2,0,message);
+	g_free (message);
 
 	/* start-up delay */
 	LCD_write(3,0,"Warming up, please wait... ");
