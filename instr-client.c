@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <strings.h>
 #include <sys/time.h>
+#include <glib.h>
+#include <glib/gprintf.h>
 
 #include "response.h"
 #include "version.h"

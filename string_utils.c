@@ -5,8 +5,6 @@
 #include "globals.h"
 #include "string_utils.h"
 
-#include "lcd.h"  // FIXME
-
 
 void Float_To_Text(int decimal_digits,float number_in, gchar ** text_out)
 {
