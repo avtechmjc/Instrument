@@ -4649,6 +4649,9 @@ int change_password (gchar *old_password, gchar *new_password) {
 
 	gboolean old_valid = TRUE;
 
+	// user = admin
+	// (always)
+
 	// Skip password check if the supplied old_password is NULL. This
 	// only happens when resetting the password to the default.
 	if (old_password != NULL) {
