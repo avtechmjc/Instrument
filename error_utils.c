@@ -334,6 +334,10 @@ void get_error_text(gchar **response, int error_num)
 		format_error_text(response,-222,"PW exceeds RC limit.");
 		break;
 
+	case HVPS_Current_Too_High:
+		format_error_text(response,-222,"HVPS current too high.");
+		break;
+
 	case max_rise_time_error:
 		format_error_text(response,-222,"Rise time too high.");
 		break;
@@ -613,7 +617,7 @@ void get_error_text(gchar **response, int error_num)
                 break;
 
 	case zero_equiv_ampl_negative:
-		format_error_text(response,-200,"Ampl zero equivalent can't be negative.");
+		format_error_text(response,-200,"This constant can't be negative.");
                 break;
 
 	default:
@@ -775,17 +779,16 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			report_error = zero_equiv_ampl_too_large;
 		}
 
-		if (globals.Flash.ampl_zero_equiv[i] < 0.0) {
-			report_error = zero_equiv_ampl_negative;
-		}
-
                 if (fabs(globals.Flash.os_zero_equiv[i] > 2000.0)) {
                         report_error = zero_equiv_ampl_too_large;
                 }
 
-                if (globals.Flash.os_zero_equiv[i] < 0.0) {
-                        report_error = zero_equiv_ampl_negative;
-                }
+		if (	(globals.Flash.ampl_zero_equiv[i] < 0.0) ||
+			(globals.Flash.os_zero_equiv[i] < 0.0) ||
+			(globals.Flash.hvps_avg_curr_limit[i] < 0.0) ||
+			(globals.Flash.max_avg_power[i] < 0.0) ) {
+			report_error = zero_equiv_ampl_negative;
+		}
 
 		/* calculate maximum duty cycle based on amplitude and load, for later use */
 
@@ -925,6 +928,17 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 					}
 				}
 
+				if ((globals.Flash.hvps_avg_curr_limit[i] > 0.0) && (fabs(ChannelStateToTest[i].amplitude) > 0.0) && (ChannelStateToTest[i].pw > 0.0)) {
+					temp=(100.0 / duty_scale) * globals.Flash.hvps_avg_curr_limit[i] * ChannelStateToTest[i].load_type /
+					     (fabs(ChannelStateToTest[i].amplitude) * ChannelStateToTest[i].pw);
+					if (temp<globals.Constraints.err_max_freq[i]) {
+						globals.Constraints.err_max_freq[i]=temp;
+						if (ChannelStateToTest[i].frequency>(1.001*globals.Constraints.err_max_freq[i])) {
+							report_error=HVPS_Current_Too_High;
+						}
+					}
+				}
+
 				if (globals.Flash.max_avg_power[i] > 0.0) {
 					temp = (globals.Flash.max_avg_power[i] * ChannelStateToTest[i].load_type) / (ChannelStateToTest[i].amplitude * ChannelStateToTest[i].amplitude * ChannelStateToTest[i].pw);
 					if (temp < globals.Constraints.err_max_freq[i]) {
@@ -1035,6 +1049,18 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 					}
 				}
 			}
+
+			if ((globals.Flash.hvps_avg_curr_limit[i] > 0.0) && (fabs(ChannelStateToTest[i].amplitude) > 0.0) && (ChannelStateToTest[i].frequency > 0.0)) {
+				temp=(100.0 / duty_scale) * globals.Flash.hvps_avg_curr_limit[i] * ChannelStateToTest[i].load_type /
+				     (fabs(ChannelStateToTest[i].amplitude) * ChannelStateToTest[i].frequency);
+				if (temp<globals.Constraints.err_max_pw[i]) {
+					globals.Constraints.err_max_pw[i]=temp;
+					if (ChannelStateToTest[i].pw>(1.001*globals.Constraints.err_max_pw[i])) {
+						report_error=HVPS_Current_Too_High;
+					}
+				}
+			}
+
 
 			if (globals.Flash.max_avg_power[i] > 0.0) {
 				temp = globals.Flash.max_avg_power[i] * ChannelStateToTest[i].load_type / (ChannelStateToTest[i].amplitude * ChannelStateToTest[i].amplitude * ChannelStateToTest[i].frequency);
@@ -1217,15 +1243,21 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			}
 
 			if (ChannelStateToTest[i].trigger_source==source_internal) {
-				temp = sqrt(globals.Flash.max_avg_power[i] * ChannelStateToTest[i].load_type / (ChannelStateToTest[i].pw  * ChannelStateToTest[i].frequency));
-				if ((temp > 0.0) && (temp < globals.Constraints.err_max_ampl[i])) {
-					globals.Constraints.err_max_ampl[i] = temp;
-					if (-temp > globals.Constraints.err_min_ampl[i]) {
-						globals.Constraints.err_min_ampl[i] = -temp;
+				if (globals.Flash.max_avg_power[i] > 0.0) {
+					temp = sqrt(globals.Flash.max_avg_power[i] * ChannelStateToTest[i].load_type / (ChannelStateToTest[i].pw  * ChannelStateToTest[i].frequency));
+					// temp is positive at this point
+					if (temp < globals.Constraints.err_max_ampl[i]) {
+						globals.Constraints.err_max_ampl[i]=temp;
+						if (ChannelStateToTest[i].amplitude>(1.001*globals.Constraints.err_max_ampl[i])) {
+							report_error=average_power_limit;
+						}
 					}
-
-					if ((1.001*globals.Constraints.err_max_ampl[i]) < fabs(ChannelStateToTest[i].amplitude)) {
-						report_error=average_power_limit;
+					temp = temp * -1.0;	// check negative possibility
+					if (temp > globals.Constraints.err_min_ampl[i]) {
+						globals.Constraints.err_min_ampl[i]=temp;
+						if (ChannelStateToTest[i].amplitude<(1.001*globals.Constraints.err_min_ampl[i])) {
+							report_error=average_power_limit;
+						}
 					}
 				}
 			}
@@ -1248,6 +1280,25 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 						if ( (globals.Constraints.err_max_ampl[i]>=0.0 && ChannelStateToTest[i].amplitude>(1.001*globals.Constraints.err_max_ampl[i]))
 						                || (globals.Constraints.err_max_ampl[i]<0.0 && ChannelStateToTest[i].amplitude>(0.999*globals.Constraints.err_max_ampl[i])) ) {
 							report_error=Average_Amplitude_Too_High;
+						}
+					}
+				}
+
+				if ((globals.Flash.hvps_avg_curr_limit[i] > 0.0) && (fabs(ChannelStateToTest[i].frequency) > 0.0) && (ChannelStateToTest[i].pw > 0.0)) {
+					temp=(100.0 / duty_scale) * globals.Flash.hvps_avg_curr_limit[i] * ChannelStateToTest[i].load_type /
+					     (ChannelStateToTest[i].frequency * ChannelStateToTest[i].pw);
+					// temp is positive at this point
+					if (temp < globals.Constraints.err_max_ampl[i]) {
+						globals.Constraints.err_max_ampl[i]=temp;
+						if (ChannelStateToTest[i].amplitude>(1.001*globals.Constraints.err_max_ampl[i])) {
+							report_error=HVPS_Current_Too_High;
+						}
+					}
+					temp = temp * -1.0;	// check negative possibility
+					if (temp > globals.Constraints.err_min_ampl[i]) {
+						globals.Constraints.err_min_ampl[i]=temp;
+						if (ChannelStateToTest[i].amplitude<(1.001*globals.Constraints.err_min_ampl[i])) {
+							report_error=HVPS_Current_Too_High;
 						}
 					}
 				}
@@ -1526,6 +1577,16 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 				globals.Constraints.err_min_load_type[i] = temp;
 				if (ChannelStateToTest[i].load_type<(0.999*globals.Constraints.err_min_load_type[i])) {
 					report_error=pw_rc_limit;
+				}
+			}
+		}
+
+		if (globals.Flash.hvps_avg_curr_limit[i] > 0.0) {
+			temp=	(duty_scale / 100.0) * fabs(ChannelStateToTest[i].amplitude) * ChannelStateToTest[i].pw * ChannelStateToTest[i].frequency / globals.Flash.hvps_avg_curr_limit[i];
+			if (temp > globals.Constraints.err_min_load_type[i]) {
+				globals.Constraints.err_min_load_type[i]=temp;
+				if (ChannelStateToTest[i].load_type<(0.999*globals.Constraints.err_min_load_type[i])) {
+					report_error=HVPS_Current_Too_High;
 				}
 			}
 		}

@@ -886,6 +886,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->double_pulse_min_sep[i] = 1.0e-6;
 
 		mem->cap_for_pw_rc_limit[i] = 0.0;
+		mem->hvps_avg_curr_limit[i] = 0.0;
 	}
 
 	mem->relay_delay_in_sec=0.5;
