@@ -671,8 +671,7 @@ typedef struct {
 	float pw_shift_below_this_ampl[max_channels];	/* addr 8684 */
 	float pw_shift_below_ampl_by[max_channels];	/* addr 8692 */
 
-	/* AVRQ special configs */
-	char spare_config1[max_channels];		/* addr 8700 */
+	char zout_relay_high_for_max[max_channels];	/* addr 8700 */
 	char load_type_dac[max_channels];		/* addr 8702 */
 	float sparex1[max_channels];        		/* addr 8704 */
 	float sparex2[max_channels];			/* addr 8712 */

@@ -838,6 +838,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->max_avg_ampl[i]=0.0;
 
 		mem->pol_relay_high_for_pos[i]=1;
+		mem->zout_relay_high_for_max[i]=0;
 
 		mem->special_pw_range_minimum[i]=0.0;
 
