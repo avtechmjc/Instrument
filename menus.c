@@ -2729,22 +2729,12 @@ static void Nonstd_menu_default_rs232(void)
 
 static void Nonstd_menu_model_info(void)
 {
-	gchar *response;
-
-	LCD_clear();
-
-	/*0123456789012345678901234567890123456789*/
-	LCD_write(0,0,"Avtech Electrosystems Ltd. - since 1975");
-	LCD_write(1,0,"Visit us at www.avtechpulse.com!");
-
-	LCD_write(2,0,"Model: ");
-	LCD_write(2,7,globals.Flash.model_num);
-
-	response = g_strdup_printf ("SN:%s,v%s", globals.Flash.serial_num, FW_VERSION);
-	LCD_write(3,0,response);
-	g_free (response);
-
-	LCD_write(3,27,"Press CHANGE.");
+        gchar *message = g_strdup_printf ("Avtech Electrosystems Ltd., since 1975. Model %s, S/N %s, FW v%s.",
+                globals.Flash.model_num,
+                globals.Flash.serial_num,
+		FW_VERSION);
+        LCD_display_extended_message (message, TRUE, FALSE);
+        g_free (message);
 
 	globals.MenuStatus.Nonstd_Display=YES;
 }
