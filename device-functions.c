@@ -463,21 +463,24 @@ int Set_Pw(int check_possible_only,int word_override,int range_override,int chan
 				// but triggers following stages.
 				word_out=globals.Flash.fix_pw_dac_val[channel];
 
-				// Also, boost the internal PW range so that PRF calibration works at
+				// Also, boost the internal PW range during calibration
+				// so that PRF calibration works at
 				// low PRFs (i.e., reasonable duty cycle for scope to see).
 				// Bit of a hack based on the period.
-				int rough_range = ((int) log10 (1.0/globals.ChannelState[channel].frequency)) + 6;
-				if (rough_range < 0) {
-					rough_range = 0;
+				if (globals.Flash.fully_programmed==Being_Programmed) {
+					int rough_range = ((int) log10 (1.0/globals.ChannelState[channel].frequency)) + 6;
+					if (rough_range < 0) {
+						rough_range = 0;
+					}
+					if (rough_range >= timing_ranges) {
+						rough_range = timing_ranges-1;
+					}
+			        	if (rough_range==0) {
+				                cap_range_control=0;
+				        } else {
+				                cap_range_control = 1 << (rough_range-1);
+				        }
 				}
-				if (rough_range >= timing_ranges) {
-					rough_range = timing_ranges-1;
-				}
-			        if (rough_range==0) {
-			                cap_range_control=0;
-			        } else {
-			                cap_range_control = 1 << (rough_range-1);
-			        }
 
 				/* Zout hardware/software is used in AVPP to control PW ranges in the
  * 				   external circuitry, not Zout */
