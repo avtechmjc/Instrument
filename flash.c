@@ -1,5 +1,6 @@
 #include "globals.h"
 #include "lcd.h"
+#include "i2c.h"
 #include "version.h"
 #include "flash.h"
 #include <stdint.h>
