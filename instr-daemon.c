@@ -254,7 +254,7 @@ int main(int argc, char **argv)
 
 	// FIXME - need auto-timer output-off somewhere - launch event from set_output?
 
-	// FIXME - need main loops, checks monitors too
+	// FIXME - when do update_ vars get reset
 
 	//register stdin channel
 	stdinChannel = g_io_channel_unix_new(0);
@@ -339,6 +339,13 @@ static gboolean periodic_poll (void)
 	}
 
 	Menu_Check_Buttons ();
+
+	int i;	
+	for (i=0; i<max_channels; i++) {
+		if (globals.Flash.monitor_enabled[i]) {
+			I2C_Check_Monitors();
+		}
+	}
 
 	GPIB_check_for_device_clear_signal();
 	if (GPIB_check_for_messages(globals.Registers.gpib_buffer)) {
