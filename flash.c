@@ -714,7 +714,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->switchable_load[i]=1;
 		mem->monitor_enabled[i]=0;
 		mem->use_pos_ampl_data_only[i]=0;
-		mem->ampl_min_max_only[i]=0;
+		mem->rise_time_min_max_only[i]=0;
 		mem->eo_enabled[i]=1;
 		mem->ext_amplify_enabled[i]=1;
 

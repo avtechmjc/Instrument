@@ -147,6 +147,9 @@
 #define mode_route1 9100
 #define mode_route2 9200
 
+#define mode_rise_time_min 9300
+#define mode_rise_time_max 9400
+
 #define Submenu_maximum_entries 10
 
 /* what parameter to adjust */
@@ -1386,9 +1389,16 @@ static void Submenu_Display(int change_selection)
 		break;
 
 	case Submenu1_rise_time:
-		title = title_with_channel("Rise time (10%-90%)",globals.Flash.ChanKey_rise_time,channel);
-		Submenu_Numeric_Parameter=Show_rise_time+channel;
-		Submenu_max_entry=0;
+		title = title_with_channel("Rise time",globals.Flash.ChanKey_rise_time,channel);
+
+		if (globals.Flash.rise_time_min_max_only[channel]) {
+			Submenu_max_entry=1;
+			Submenu_Structure[0]=mode_rise_time_min;
+			Submenu_Structure[1]=mode_rise_time_max;
+		} else {
+			Submenu_Numeric_Parameter=Show_rise_time+channel;
+                        Submenu_max_entry=0;
+		}
 		break;
 
 	case Submenu1_slew:
@@ -2051,6 +2061,21 @@ static void Submenu_Display(int change_selection)
 					current_operating_mode=i;
 				}
 				break;
+
+			case mode_rise_time_min:
+				String_Parameter_To_Text(globals.Flash.min_rise_time[channel],2,"","s",&mode_name,NO,LCD_col_width);
+				if (fabs(globals.ChannelState[channel].rise_time-globals.Flash.min_rise_time[channel]) < smallest_allowed_number) {
+					current_operating_mode=i;
+				}
+				break;
+				
+                        case mode_rise_time_max:
+                                String_Parameter_To_Text(globals.Flash.max_rise_time[channel],2,"","s",&mode_name,NO,LCD_col_width);
+                                if (fabs(globals.ChannelState[channel].rise_time-globals.Flash.max_rise_time[channel]) < smallest_allowed_number) {
+                                        current_operating_mode=i;
+                                }
+				break;
+
 			default:
 				mode_name = g_strdup("??");
 				break;
@@ -3171,6 +3196,18 @@ static int Submenu_Implement_Changes(void)
 			return error_num;
 		}
 		break;
+
+	case mode_rise_time_min:
+		if (error_num=Set_rise_time(0,0,0,channel,globals.Flash.min_rise_time[channel])) {
+			return error_num;
+		}
+		break;
+
+        case mode_rise_time_max:
+                if (error_num=Set_rise_time(0,0,0,channel,globals.Flash.max_rise_time[channel])) {
+                        return error_num;
+                }
+                break;
 
 	// hard-coded count of 10 - not ideal!
 	case (mode_ampl_fixed_point0):
