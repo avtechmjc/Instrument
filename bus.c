@@ -201,6 +201,12 @@ static void gpmc_setup(void)
 	int WRACCESSTIME = DATA_READY;
 	int config6 = WRACCESSTIME << 24;
 
+	//uart5 stuff
+	pinmux_configurepin("lcd_data9", BIDIR | PULL_UP | MODE_4);
+	pinmux_configurepin("lcd_data8", MODE_4);
+	pinmux_configurepin("lcd_data14", BIDIR | PULL_UP | MODE_6);
+	pinmux_configurepin("lcd_data15", MODE_6);
+	//
 
 	pinmux_configurepin("gpmc_csn0", 	PULL_UP | MODE_0);
 	pinmux_configurepin("gpmc_oen_ren", 	PULL_UP | MODE_0);
