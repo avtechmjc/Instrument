@@ -581,8 +581,8 @@ static void initFlashValues(FlashStruct *mem)
 						mem->delay_pwl_time[i][j][k][m]=0.0;
 						mem->burst_pwl_time[i][j][k][m]=(220e-9*power_of_ten)+10e-9;
 					} else {
-						temp_int_pw_dly=0;
-						temp_int_prf=0;
+						temp_int = 0;
+						temp_int_burst = 0;
 						mem->pw_pwl_time[i][j][k][m]=0.0;
 						mem->delay_pwl_time[i][j][k][m]=0.0;
 						mem->period_pwl_time[i][j][k][m]=0.0;
