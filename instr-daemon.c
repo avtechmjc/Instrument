@@ -195,6 +195,8 @@ int main(int argc, char **argv)
 
 	g_type_init ();
 
+	bus_init();
+
 	LCD_initialize();
 	LCD_write(0,0,"Starting...");
 
@@ -246,8 +248,6 @@ int main(int argc, char **argv)
 		g_free (message);
 	}
 	LCD_write(3,27,"OK");
-
-	bus_init();
 
 	I2C_Setup_Monitor();
 
