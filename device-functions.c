@@ -4647,11 +4647,26 @@ void Main_update_shift_registers()
 	bus_setpin(out_STROBE_LINE, 0);		// release latch
 
 	for (i=0; i<std_dacs; ++i) {
+		// OP1B on-board DACs
+
 		/* load the upper-nibble latch */
 		bus_writebyte ((uint8_t) (Octal_DACportCS_high), (uint8_t) (globals.Registers.parallel_DAC_reg[i]  >> 8));
 
 		/* write lower byte (with address data), and force transfer of latched nibble */
 		bus_writebyte ((uint8_t) (Octal_DACportCS_low + i), (uint8_t) (globals.Registers.parallel_DAC_reg[i] & 255));
+	}
+
+	for (i=std_dacs; i<max_dacs; ++i){
+		// expansion DACs on PCB 313A
+		int addr;
+		addr = i-std_dacs;	// shift down by 8
+
+		I2C_Write(PCF8574+Extra_DACs_Addr_Port, addr + 8);	// load address, AD7839 WR high
+		I2C_Write(PCF8574+Extra_DACs_Data_Port, globals.Registers.parallel_DAC_reg[i]  >> 8); 	// load upper byte data
+		I2C_Write(PCF8574+Extra_DACs_Addr_Port, addr + 16 + 8);	// latch into HC574
+		I2C_Write(PCF8574+Extra_DACs_Data_Port, globals.Registers.parallel_DAC_reg[i] & 255);	// load lower byte data
+		I2C_Write(PCF8574+Extra_DACs_Addr_Port, addr);     	// latch into AD7839
+		I2C_Write(PCF8574+Extra_DACs_Addr_Port, addr + 8);	// latch into AD7839
 	}
 
 	/* keep trigger suppressed for a time (normally 5ms) after a relay update */

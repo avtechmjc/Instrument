@@ -243,8 +243,11 @@ int main(int argc, char **argv)
 	g_free (message);
 
 	int i;
-	for (i=0; i<8; i++) {
+	for (i=0; i<std_dacs; i++) {
 		set_dac(i,globals.Flash.initial_dac_settings[i]);
+	}
+	for (i=std_dacs; i<max_dacs; i++) {
+		set_dac(i,dac_max/8);
 	}
 
 	fixFlash(&globals.Flash);
