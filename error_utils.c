@@ -425,6 +425,10 @@ void get_error_text(gchar **response, int error_num)
 		format_error_text(response,-221,"Double pulse separation is too high. It must be < 95% of the period.");
 		break;
 
+	case Cant_Do_Burst_and_Double:
+		format_error_text(response,-221,"Can't use burst mode and double pulse mode at the same time.");
+                break;
+
 	case queue_overflow:
 		format_error_text(response,-350,"Clear with *cls or syst:err.");
 		break;
@@ -997,6 +1001,10 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 					if (ChannelStateToTest[i].pw>(1.001*globals.Constraints.err_max_pw[i])) {
 						report_error=Double_Separation_Too_Large;
 					}
+				}
+
+				if (ChannelStateToTest[i].burst_count>1) {
+					report_error=Cant_Do_Burst_and_Double;
 				}
 			}
 
