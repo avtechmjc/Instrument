@@ -5,7 +5,9 @@
 
 GlobalStruct globals = {
 	.Flags.do_check_settings = 1,
+	.Flags.attenuators_enabled = 1,
 	.DefaultFlags.do_check_settings = 1,
+	.DefaultFlags.attenuators_enabled = 1,
 
 	.Registers.last_rise_time_relay_setting = 99,
 
