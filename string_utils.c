@@ -155,12 +155,12 @@ gchar* conditional_regex_replace (gboolean do_it, gchar* in_string, gchar* regex
 	gchar *out;
 
 	if (do_it) {
-	        GRegex *regex = g_regex_new (regex_string, 0, 0, NULL);
-        	out = g_regex_replace_literal (regex, in_string, -1, 0, replace_with, 0, NULL);
-	        g_regex_unref (regex);
+		GRegex *regex = g_regex_new (regex_string, 0, 0, NULL);
+		out = g_regex_replace_literal (regex, in_string, -1, 0, replace_with, 0, NULL);
+		g_regex_unref (regex);
 	} else {
 		out = g_strdup (in_string);
 	}
 
-        return out;
+	return out;
 }

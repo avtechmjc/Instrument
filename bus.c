@@ -357,7 +357,7 @@ static unsigned gpio_pins[] = {	GPIO0_X + 22,	// i.e., GPIO0_22
                                 GPIO1_X + 14,
                                 GPIO0_X + 27,
                                 GPIO1_X + 12,
-				GPIO2_X + 1
+                                GPIO2_X + 1
                               };
 
 
@@ -391,7 +391,7 @@ void bus_init()
 		gpio_changedirection(gpio_pins[POWER_FAIL], false);
 
 		// reset the TNT4882 chip
-        	bus_setpin(RST_GPIB, 0);
+		bus_setpin(RST_GPIB, 0);
 		g_usleep(10);
 		bus_setpin(RST_GPIB, 1);
 		g_usleep(10);

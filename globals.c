@@ -19,7 +19,7 @@ GlobalStruct globals = {
 	.Registers.pending_output_message = NULL,
 
 	.VxiLocks.locked_network_server = NO_SERVER_LOCKED,
-	
+
 	.MenuStatus.Nonstd_Display = YES
 };
 
