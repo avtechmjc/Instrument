@@ -221,6 +221,8 @@ int main(int argc, char **argv)
 	GError *error = NULL;
 	GIOChannel* stdinChannel = NULL;
 
+	float use_pw;
+
 	g_type_init ();
 	g_thread_init (NULL);
 
@@ -271,13 +273,20 @@ int main(int argc, char **argv)
 			int j;
 			for (j=0;j<ampl_polarities;j++) {
 
-				// do each polarity
-				Set_Amplitude(0,j,1,0,0,0,0,i,0.0,0);
-				Set_Trig_Source(i,source_hold);
+				// Set to PW to 500 ns, if possible.
+				// Wide enough to use PGC in AVR-E3-W3.
+				use_pw = MAX(globals.Flash.min_pw[i], 500e-9);
+				use_pw = MIN(globals.Flash.max_pw[i], use_pw);
+				Set_Pw(0,0,0,i,use_pw,0);
 
-				if (globals.Flash.volt_ctrl_pw[i]) {
-					Set_Use_Vctrl_PW_Range(i,FALSE);
+				// do each polarity
+				if (j == 0) {
+					Set_Amplitude(0,0,0,0,0,0,0,i,smallest_allowed_number,0);
+				} else {
+					Set_Amplitude(0,0,0,0,0,0,0,i,-smallest_allowed_number,0);
 				}
+
+				Set_Trig_Source(i,source_hold);
 
 				// trigger IL710 twice to initialize it
 				Set_Output_State(i,output_on);
