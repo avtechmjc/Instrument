@@ -238,8 +238,7 @@ int main(int argc, char **argv)
 	GPIB_initialize();
 
 	IO_Setup_RS232(	globals.Flash.baud,
-	                globals.Flash.hardhand,
-	                FALSE);
+	                globals.Flash.hardhand);
 
 	/* start-up delay */
 	LCD_write(3,0,"Warming up, please wait... ");

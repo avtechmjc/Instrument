@@ -2744,7 +2744,7 @@ static int Go_ser_baud_60(gchar** response, int channel, char *parameter,char *u
 		if (status = process_int_param (parameter, &new_baud, 8, valid_choices, NO_ON_OFF)) {
 			return status;
 		}
-		return IO_Setup_RS232(new_baud, globals.Flash.hardhand, TRUE);
+		return IO_Setup_RS232(new_baud, globals.Flash.hardhand);
 		break;
 
 	case query_simple:
@@ -2780,7 +2780,7 @@ static int Go_ser_rts_64(gchar** response, int channel, char *parameter,char *un
 			return IllegalParameter;
 		}
 
-		return IO_Setup_RS232(globals.Flash.baud, new_hardhand, TRUE);
+		return IO_Setup_RS232(globals.Flash.baud, new_hardhand);
 		break;
 
 	case query_simple:
