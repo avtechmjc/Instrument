@@ -312,8 +312,7 @@ int main(int argc, char **argv)
 static gboolean periodic_poll (void)
 {
 	if (bus_getpin (POWER_FAIL)) {
-		// FIXME: system shutdown
-		printf ("power fail detected\n");
+		system ("/usr/bin/systemctl poweroff");
 	}
 
 	Menu_Check_Buttons ();
