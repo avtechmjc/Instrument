@@ -355,6 +355,7 @@ device_clear_1_svc(Device_GenericParms *argp, struct svc_req *rqstp) {
 	else {
 		touchlink(argp->lid);
 		result.error = 0;
+		GPIB_and_VXI_device_clear();
 	}
 	return &result;
 }
