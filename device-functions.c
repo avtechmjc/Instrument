@@ -2766,7 +2766,6 @@ int Set_VI_Control(int parameter,int channel,float new_ampl,int *point_found,int
 		}
 	}
 
-if (parameter==pwl_ampl_values) {printf ("selected %d\n",*relay_range);}
 	if (*word_out<0) {
 		*word_out=0;
 		return HardwareError;
