@@ -2873,9 +2873,7 @@ static void Read_Keypad(int *button_port_val, int *upper_encoder_val, int *lower
 	Over_Temp_Alarm = !(*upper_encoder_val & Over_Temp);
 	Over_Volt_Alarm = !(*upper_encoder_val & Over_Volt);
 	Over_Other_Alarm = !(*upper_encoder_val & Over_Other);
-
-	// only on newer keypad boards
-	Jig_Alarm = !(*upper_encoder_val & Jig_Input) && !globals.Flash.older_keypad_3_alarm_pins;
+	Jig_Alarm = !(*upper_encoder_val & Jig_Input);
 
 	/* alarm condition */
 	/* valid for both local and remote modes */
