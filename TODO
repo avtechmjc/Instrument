@@ -1,0 +1,4 @@
+Feb 5, 2016 - check where globals.HWDetect.beaglebone is called,
+and add globals.HWDetect.olimex, once a carrier board is developed.
+
+For example, powerfail support.
