@@ -716,6 +716,8 @@ typedef struct {
         char ew_enabled[max_channels];                  /* addr 10142 */
 	short ew_xtra_rly[max_channels];		/* addr 10144 */
 
+	char ignore_ampl_polarity[max_channels];	/* addr 10148, for AVR-D3-B-MS1 CH2 */
+
 	char spare_end;
 
 	char flash_end;
