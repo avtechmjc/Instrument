@@ -2922,7 +2922,7 @@ void Menu_Check_Buttons(void)
 	int encoder_change;
 
 	// abort if not running on the target board with the I2C bus
-	if (!globals.HWDetect.beaglebone) {
+	if (!globals.HWDetect.has_i2c) {
 		return;
 	}
 

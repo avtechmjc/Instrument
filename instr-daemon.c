@@ -369,7 +369,7 @@ static gboolean finish_boot (void)
 	Show_Main_Menu();
 
 	// report error if GPIB chip not found
-	if (!globals.HWDetect.gpib) {
+	if (!globals.HWDetect.has_gpib) {
 		queue_error_and_display_on_LCD(GPIB_missing);
 	}
 
@@ -380,12 +380,12 @@ static gboolean periodic_poll (void)
 {
 	gboolean power_fail;
 
-	power_fail = (globals.HWDetect.beaglebone && bus_getpin (POWER_FAIL));
+	power_fail = (globals.HWDetect.has_gpio && bus_getpin (POWER_FAIL));
 
 	if (power_fail) {
 		// verify after a short delay (25 ms), to ignore short power glitches
 		g_usleep (25e3);
-		power_fail = (globals.HWDetect.beaglebone && bus_getpin (POWER_FAIL));
+		power_fail = (globals.HWDetect.has_gpio && bus_getpin (POWER_FAIL));
 	}
 
 	if (power_fail) {
