@@ -1045,6 +1045,9 @@ void fixFlash(FlashStruct *mem)
 
 		eprom_loc = (char *) &(mem->model_num) - (char *) &(mem->flash_start);
                 writeUserBlock(&globals.Flash, eprom_loc, sizeof(mem->model_num));
+
+		eprom_loc = (char *) &(mem->fix_pw_dac_val) - (char *) &(mem->flash_start);
+		writeUserBlock(&globals.Flash, eprom_loc, sizeof(mem->fix_pw_dac_val));
 	}
 
 }
