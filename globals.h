@@ -228,6 +228,10 @@
 #define COUNTER_BYTE_3 0x60
 
 
+// hardware default values
+#define DEFAULT_OUTPUT_ON_DELAY 0.8	// needs at least 800 ms, due to soft-on circuit
+
+
 // menu stuff
 #define Main_Menu_On 0
 #define Submenu_On 1
@@ -403,7 +407,7 @@ typedef struct {
 	short telnet_logon_timeout;	/* 164 - timeout in seconds */
 
 	short spare6;			/* 166 */
-	float spare5;			/* 168 */
+	float output_on_delay;		/* 168 */
 
 	short channels;			/* 172 */
 	char ChanKey_frequency;		/* 174 */

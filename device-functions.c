@@ -1142,7 +1142,8 @@ int Set_Output_State(int channel,int mode)
 		bus_setpin(OUTPUT_RELAY, 1);	 /* turn output on */
 		bus_setpin(PW_ENABLE, 1);	  /* enable PW circuit */
 
-		g_usleep (800e3);		/* wait for extended-off circuit to work */
+		gulong sleep_us = get_float_with_min (globals.Flash.output_on_delay, DEFAULT_OUTPUT_ON_DELAY) * 1e6;
+		g_usleep (sleep_us);		/* wait for extended-off circuit to work */
 
 		globals.Timers.last_activity_at[channel] = sec_timer();
 	} else {

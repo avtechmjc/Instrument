@@ -477,6 +477,8 @@ static void initFlashValues(FlashStruct *mem)
 
 	mem->ampl_ranges_for_ch2_only=0;
 
+	mem->output_on_delay=DEFAULT_OUTPUT_ON_DELAY;	// 0.8 seconds
+
 	mem->ChanKey_frequency=0;
 	mem->ChanKey_delay=0;
 	mem->ChanKey_pw=0;
