@@ -16,6 +16,10 @@
 #endif
 
 
+/* comms */
+#define STDBUFSIZE 1024
+
+
 /* error codes */
 #define OK 0
 #define Unrecognized 1
