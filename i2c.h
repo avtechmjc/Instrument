@@ -17,5 +17,5 @@
 
 /* 6 and 7 reserved for dual-channel current monitor */
 
-int I2C_Write(gulong address, guchar value);
+void I2C_Write(gulong address, guchar value);
 guchar I2C_Read(gulong address);

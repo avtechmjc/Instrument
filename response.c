@@ -2,6 +2,7 @@
 #include "socket-common.h"
 #include "lcd.h"
 #include "i2c.h"
+#include "signalobject.h"
 #include "parser.h"
 #include <string.h>
 #include <stdlib.h>
