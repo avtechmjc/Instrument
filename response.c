@@ -98,6 +98,7 @@ static void writeOutput(GPollableOutputStream* stream, gchar* data)
 	if (data==NULL) {
 		terminated = g_strdup("");
 	} else if (!strlen(data)) {
+		// prompt generation
 		terminated = g_strdup("\r\n> ");
 	} else {
 		terminated = g_strdup_printf ("%s\r\n", data);
