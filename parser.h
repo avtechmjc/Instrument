@@ -9,7 +9,6 @@
 
 #include "globals.h"
 #include "string_utils.h"
-#include "dummy_functions.h"
 #include "device-functions.h"
 
 /* types of input commands that can be parsed */

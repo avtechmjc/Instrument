@@ -16,7 +16,6 @@ END DESCRIPTION **********************************************************/
 #include <glib.h>
 #include <math.h>
 #include "globals.h"
-#include "dummy_functions.h"
 #include "lcd.h"
 #include "error_utils.h"
 #include "menus.h"

@@ -1,5 +1,4 @@
 #include "device-functions.h"
-#include "dummy_functions.h"
 #include "globals.h"
 #include "version.h"
 #include "error_utils.h"

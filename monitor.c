@@ -4,7 +4,6 @@
 #include "lcd.h"
 #include "monitor.h"
 #include "error_utils.h"
-#include "dummy_functions.h"
 #include "menus.h"
 
 #include <glib.h>

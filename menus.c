@@ -4,7 +4,6 @@
 #include "error_utils.h"
 #include "string_utils.h"
 #include "device-functions.h"
-#include "dummy_functions.h"
 #include "version.h"
 #include "flash.h"
 #include "nicutils.h"

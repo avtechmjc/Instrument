@@ -14,7 +14,6 @@ END DESCRIPTION **********************************************************/
 #include "flash.h"
 #include "nicutils.h"
 #include "version.h"
-#include "dummy_functions.h"
 #include "i2c.h"
 #include "lcd.h"
 #include "menus.h"
