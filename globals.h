@@ -614,7 +614,8 @@ typedef struct {
 	float max_duty_mid2[max_channels];		/* addr 8094 */
 	float duty_ampl_mid2[max_channels];          	/* addr 8102 */
 
-	char spare_char[288]; 				/* 8110 */
+	float distort_fully_below_ampl[max_channels];	/* addr 8110 - used with pulse_width_pol_tweak, see S/N 13453 */
+	char spare_char[280]; 				/* 8118 */
 
 	float current_limit_pulse_mode[max_channels];	/* 8398 */
 	float current_limit_dc_mode[max_channels];	/* 8406 */
