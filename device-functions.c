@@ -422,7 +422,6 @@ int Set_Pw(int check_possible_only,int word_override,int range_override,int chan
 		                        globals.Registers.shift_reg_out[2] |= (long)0x80000;
 				} else {
 					cap_range_control = 1 << (relay_range-2);
-					globals.Registers.shift_reg_out[2] &= (long)0x7ffff;
 				}
 			}
 		}
