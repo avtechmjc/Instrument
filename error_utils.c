@@ -73,6 +73,7 @@ void set_gpib_error_flags (int error_num)
 	case NetworkNotFound:
 	case Startup_Not_Finished:
 	case GPIB_missing:
+	case Between_0_and_10_Volts:
 		GPIB_Set_Device_Dependent_Error();
 		break;
 	default:
@@ -463,6 +464,10 @@ void get_error_text(gchar **response, int error_num)
 
 	case CalibrationPercentError:
 		format_error_text(response,-340,"Percent change is too large.");
+		break;
+
+	case Between_0_and_10_Volts:
+		format_error_text(response,-340,"Must be between 0.0 and 10.0.");
 		break;
 
 	case CalibrationPolarityError:

@@ -107,6 +107,7 @@
 #define CalibrationMinMaxError_slew 93
 #define Dead_Time_Error 94
 #define Cant_Do_Burst_and_Double 95
+#define Between_0_and_10_Volts 96
 
 #define YES     1
 #define NO      0
@@ -140,6 +141,7 @@
 #define pwl_burst_values 6
 #define pwl_rise_time_values 7
 #define pwl_slew_values 9
+#define pwl_distort_values 10
 
 #define dac_max 8191
 
