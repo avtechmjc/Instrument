@@ -1,7 +1,6 @@
 #include "globals.h"
 #include "lcd.h"
 #include "i2c.h"
-#include "version.h"
 #include "flash.h"
 #include "device-functions.h"
 #include <stdint.h>
@@ -518,9 +517,6 @@ static void initFlashValues(FlashStruct *mem)
 
 	mem->pcb116c_mon=1;	/* more recent ADC, different reading code */
 	mem->warn_even_if_output_off=0;
-
-	strcpy(mem->spec_func_lib,"Not used");
-	strcpy(mem->firmware,FW_VERSION);
 
 	mem->enable_avrq_extra_ampls=0;
 

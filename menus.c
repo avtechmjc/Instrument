@@ -4,7 +4,6 @@
 #include "error_utils.h"
 #include "string_utils.h"
 #include "device-functions.h"
-#include "version.h"
 #include "flash.h"
 #include "nicutils.h"
 #include "menus.h"
@@ -2813,7 +2812,7 @@ static void Nonstd_menu_model_info(void)
         gchar *message = g_strdup_printf ("Avtech Electrosystems Ltd., since 1975. Model %s, S/N %s, FW v%s.",
                 globals.Flash.model_num,
                 globals.Flash.serial_num,
-		FW_VERSION);
+		globals.HWDetect.firmware);
         LCD_display_extended_message (message, TRUE, FALSE);
         g_free (message);
 
