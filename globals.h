@@ -827,6 +827,7 @@ typedef struct {
 	bool beaglebone;
 	bool olimex;
 	bool gpib;
+	char remount_point[32];
 } HWDetectStruct;
 
 
