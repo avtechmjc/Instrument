@@ -152,8 +152,6 @@ int I2C_Get_Monitor_Word(int channel)
 }
 
 
-
-int I2C_Check_Monitors(void);
 int I2C_Check_Monitors(void)
 {
 	int monitor_word;
