@@ -230,6 +230,11 @@ void set_dac(int dac, int word)
 {
 	/* allows dacs to be disabled (using dac=-1, for example) */
 	if ((dac >= 0) && (dac < max_dacs)) {
+
+		// TODO: is this one of the ampl DACs?
+		// If so, calculate |%change| in DAC and multiply by settling time max.
+		// Then, see if it is larger than any previously calculated settling times (other chans).
+		// Reset settling time at end of main update.
 		globals.Registers.parallel_DAC_reg[dac]=word;
 		g_print_debug(": set dac %d to %d\n\r",dac,word);
 	}
