@@ -442,19 +442,19 @@ void get_error_text(gchar **response, int error_num)
 		break;
 
 	case Overload_Detected:
-		format_error_text(response,-300,"Power supply overload detected. The output has been turned off.");
+		format_error_text(response,-300,"Power supply overload detected. Output disabled.");
 		break;
 
 	case Overtemp_Detected:
-		format_error_text(response,-300,"Overheating problem. The output has been turned off.");
+		format_error_text(response,-300,"Overheating or interlock problem. Output disabled.");
 		break;
 
 	case Overvolt_Detected:
-		format_error_text(response,-300,"Over-voltage or over-current! The output has been turned off.");
+		format_error_text(response,-300,"Over-voltage or over-current. Output disabled.");
 		break;
 
 	case Soft_Limit_Exceeded:
-		format_error_text(response,-300,"Monitor current limit exceeded! The output has been turned off.");
+		format_error_text(response,-300,"Monitor current limit exceeded. Output disabled.");
 		break;
 
 	case Device_Specific_Aux_Error_Detected:
