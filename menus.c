@@ -2798,7 +2798,7 @@ static void Nonstd_menu_default_rs232(void)
 
 static void Nonstd_menu_model_info(void)
 {
-	// FIXME - test this menu
+	// FIXME - test this menu, and confirm output is same as old firmware
 
 	gchar *response;
 

@@ -7,6 +7,7 @@
 #include "device-functions.h"
 #include "nicutils.h"
 #include "monitor.h"
+#include "menus.h"
 #include <stdlib.h>
 #include <ctype.h>
 #include <glib.h>
