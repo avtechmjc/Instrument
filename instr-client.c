@@ -132,7 +132,7 @@ int main(int argc, char** argv)
 		g_object_unref(client);
 		return -1;
 	}
-	g_printf("Welcome to InstrumentShell v%s\n\n",FW_VERSION);
+	g_printf("\nWelcome to InstrumentShell v%s\n\n",FW_VERSION);
 	g_print("> ");
 
 	//register Pollable sources
