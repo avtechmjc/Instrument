@@ -2122,7 +2122,7 @@ int Set_Cal_Nom(int channel,int calibration_point_number,int parameter, float *n
 	case pwl_rise_time_values:
 		nominal_val=globals.Flash.rise_time_pwl[channel][range][polarity][entry];
 		nominal_wordout=globals.Flash.rise_time_dacval[channel][range][polarity][entry];
-		reset_state=disable_errors=1;
+		disable_errors=1;
 		break;
 	case pwl_slew_values:
 		nominal_val=globals.Flash.slew_pwl[channel][range][polarity][entry];
