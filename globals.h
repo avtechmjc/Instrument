@@ -153,8 +153,6 @@
 #define pw_ew_ext 2
 #define double_on 1
 #define double_off 0
-#define pol_norm 0
-#define pol_complement 1
 #define hold_width 0
 #define hold_duty 1
 #define output_off 0

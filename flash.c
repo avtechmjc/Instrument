@@ -830,7 +830,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->hard_current_limit_enabled[i]=0;
 		mem->soft_current_limit_enabled[i]=0;
 
-		mem->invert_by_default[i]=pol_norm;
+		mem->invert_by_default[i]=NO;
 
 		mem->max_avg_ampl[i]=0.0;
 
