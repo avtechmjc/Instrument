@@ -1350,14 +1350,26 @@ static void stop_gate_override ()
 
 int Set_zout(int channel,int setting,int really_for_zout)
 {
+	int error_num;
+	int i;
+
 	int update_zout_slowly;
+	update_zout_slowly=NO;
 
 	/* abandon if high channel selected by user but not enabled by firmware */
 	if (channel && !globals.Flash.ChanKey_zout) {
 		return InvalidChannel;
 	}
 
-	update_zout_slowly=NO;
+	if (really_for_zout) {
+		for (i=0; i<max_channels; ++i) {
+			TestState[i]=globals.ChannelState[i];
+		}
+		TestState[channel].zout=setting;
+		if ((error_num=Error_check(TestState))) {
+			return error_num;
+		}
+	}
 
 	/* The Zout hardware and software is controlled by PW commands in the AVPP. */
 	/* This mode is signalled by really_for_zout=0 */
