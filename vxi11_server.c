@@ -205,7 +205,12 @@ device_write_1_svc(Device_WriteParms *argp, struct svc_req *rqstp) {
 	else {
 		touchlink(argp->lid);
 #ifdef DEBUG
-		printf("got %s on link %d\n", argp->data.data_val, (int) argp->lid);
+		int n;
+		char *str = argp->data.data_val;
+		for(n=0; str[n] != '\0'; n++)
+			printf("%02x ",(unsigned char)str[n]);
+		printf("\n");
+		printf("got <<%s>> on link %d.\n", argp->data.data_val, (int) argp->lid);
 #endif
 		Parser_main(argp->data.data_val, 0, GPIB_and_VXI_start_query_response, NULL);
 		result.size = argp->data.data_len;
