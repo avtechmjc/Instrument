@@ -144,7 +144,9 @@ static int Parser_id_word(char *id_me, int *channel, int *with_id_code)
 	}
 
 
-	if (!strcmp(id_me,"*cls") ) {
+        if (!strcmp(id_me,"") ) {
+                id_code = 0;
+        } else if (!strcmp(id_me,"*cls") ) {
 		id_code = 1;
 	} else if (!strcmp(id_me,"*ese") ) {
 		id_code = 2;
