@@ -783,6 +783,7 @@ typedef struct {
 	int vxi_service_request;
 	int gpib_remote;
 	int gpib_lock;
+	int vxi_panel_lock;
 } RemoteStruct;
 
 
