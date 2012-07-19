@@ -95,26 +95,27 @@ void initSignals(guint *signal)
 	g_signal_connect (signalObject, "runEchoService", G_CALLBACK (echoCb), NULL);
 }
 
-//echo 3 times and send to client one time
+//send to client 3 times
 void echoCb(gpointer instance, GObject *arg1, gpointer user_data)
 {
-	static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
-	g_static_mutex_lock (&mutex);
-	SignalObjectClass *data = (SignalObjectClass*)arg1;
-	GPollableOutputStream* stream = (GPollableOutputStream*)data->outStream;
-	gchar* str = data->data;
-	gssize len = data->size;
-	gssize written = 0;
+        static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
+        g_static_mutex_lock (&mutex);
+        SignalObjectClass *data = (SignalObjectClass*)arg1;
+        GPollableOutputStream* stream = (GPollableOutputStream*)data->outStream;
+        gchar* str = data->data;
+        gssize len = data->size;
+        gssize written = 0;
 
-	gchar* upper = g_ascii_strup(str, len);
-	int i;
-	for(i=0; i<3; i++) {
-		g_print("%s\n", upper);
-	}
-	//send response back to client
+        gchar* upper = g_ascii_strup(str, len);
+        int i;
 
-	written = data->cb(stream, upper, len);
-
-	g_free(upper);
-	g_static_mutex_unlock (&mutex);
+        for(i=0; i<3; i++) {
+                //send response back to client
+                written = data->cb(stream, upper, len);
+                if(written == -1) {
+                        g_print_debug("Could not send message to client\n");
+                }
+        }
+        g_free(upper);
+        g_static_mutex_unlock (&mutex);
 }
