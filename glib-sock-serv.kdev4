@@ -1,4 +1,4 @@
 [Project]
-Name=glib-sock-serv
 Manager=KDevCMakeManager
+Name=Instrument
 VersionControl=

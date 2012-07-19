@@ -1,6 +1,7 @@
 #include "response.h"
 #include "socket-common.h"
 #include <string.h>
+#include <stdlib.h>
 
 //RESPONSE related functions from the server
 
