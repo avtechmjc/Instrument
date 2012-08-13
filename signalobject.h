@@ -22,7 +22,7 @@ typedef struct _SignalObjectClass   SignalObjectClass;
 struct _SignalObject {
 	GObject parentInstance;
 	gpointer instance;
-	gssize (*cb)(GPollableOutputStream* stream, gchar* data, gssize size);
+	gssize (*cb)(GPollableOutputStream* stream, gchar* data);
 	GPollableInputStream* inStream;
 	GPollableOutputStream* outStream;
 	gchar* data;
@@ -32,7 +32,7 @@ struct _SignalObject {
 struct _SignalObjectClass {
 	GObjectClass parent_class;
 	gpointer instance;
-	gssize (*cb)(GPollableOutputStream* stream, gchar* data, gssize size);
+	gssize (*cb)(GPollableOutputStream* stream, gchar* data);
 	GPollableInputStream* inStream;
 	GPollableOutputStream* outStream;
 	gchar* data;
