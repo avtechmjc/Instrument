@@ -136,9 +136,6 @@ void responseCb(gpointer instance, GObject *arg1, gpointer user_data)
 	GPollableOutputStream* stream = (GPollableOutputStream*)data->outStream;
 	gchar* str = data->data;
 
-
-	gchar* out = NULL;
-	
 	g_strstrip(str);
 
 	// I2C/LCD test functions - start
@@ -148,10 +145,7 @@ void responseCb(gpointer instance, GObject *arg1, gpointer user_data)
 	// I2C/LCD test functions - stop
 
 	// FIXME - Parser_main may generate multiple responses
-	Parser_main(str, &out, 1);
+	Parser_main(str, 1, data->cb, stream);
 
-	data->cb(stream, out);
-
-	g_free(out);	
 	g_static_mutex_unlock (&mutex);
 }
