@@ -41,6 +41,11 @@ stdinAvailable  (GIOChannel *source, GIOCondition condition, gpointer data)
 	if(!strncmp(tmp, "..", size-1)) {
 		//final reallocation of the buffer to accomodate the whole string
 		buffer=realloc(buffer,allocated+1);
+		if(buffer==NULL)
+		{
+			g_printerr("realloc FAILED! Exiting!");	
+			exit(-1);
+		}
 		buffer[allocated] = '\0';
 
 		g_print_debug("Got the buffer: \"%s\", tid: %p\n", buffer, g_thread_self());
@@ -70,6 +75,11 @@ stdinAvailable  (GIOChannel *source, GIOCondition condition, gpointer data)
 
 	//allocate on the heap. buffer is NULL the first time
 	buffer=realloc(buffer, allocated+size);
+	if(buffer==NULL)
+	{
+		g_printerr("realloc FAILED! Exiting!");	
+		exit(-1);
+	}
 	memcpy(buffer+allocated, tmp, size);
 	allocated += size; //keep track of allocation
 
