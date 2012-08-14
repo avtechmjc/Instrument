@@ -190,5 +190,7 @@ gboolean String_is_it_numeric(char *parameter) {
 					     	0,
 						NULL);
 
-	return g_regex_match (numeric_regex, parameter, 0, NULL);
+	gboolean match = g_regex_match (numeric_regex, parameter, 0, NULL);
+	g_regex_unref (numeric_regex);
+	return match;
 }
