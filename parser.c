@@ -503,7 +503,6 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 	int space_found;		  /* if true, a space was found. parameter may follow */
 	int parameter_found;	 /* if true, there is a parameter at the end of the command string */
 	char 	parameter[max_input_word_length];		 /* identified parameter */
-	char *units = NULL;
 	int semicolon_found;								 /* to break up lines */
 	int units_found;		  /* text found after parameter must be units */
 	int i;													/* counter */
@@ -539,6 +538,10 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 
 	/* examine each letter in the string until EOS */
 	while (in[in_pos] != 0) {
+
+		gchar *units = NULL;
+		gchar *response = NULL;
+		gchar *error_response = NULL;
 
 		channel=-1;
 		with_id_code=0;
@@ -644,8 +647,6 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 		/* add end of tokens marker (0) */
 
 		int error_num=OK;
-		gchar *response = NULL;
-		gchar *error_response = NULL;
 
 		if (parameter_found) {
 			units_found = Parser_get_unit(parameter,&units);
