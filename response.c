@@ -94,20 +94,14 @@ static void writeOutput(GPollableOutputStream* stream, gchar* data)
 	gssize written_bytes = 0;
 
 	gchar *terminated;
-	if(data==NULL) {
+	if (data==NULL) {
 		terminated = g_strdup("\r\n");
+	} else if (!strlen(data)) {
+		terminated = g_strdup("> ");
 	} else {
 		terminated = g_strdup_printf ("%s\r\n", data);
 	}
 
-//	if(!strlen(out)) {
-//		strcpy(out, " ");
-//	}
-//		
-//	if(out[strlen(out)-1] != '\n' && out[strlen(out)-1] != '\r') {
-//		strcat(out, "\n");
-//	}
-	
 	written_bytes = g_pollable_output_stream_write_nonblocking(stream, terminated, strlen(terminated), NULL, NULL);
 	if (written_bytes == -1) {
 		g_print("Could not send message to client\n");

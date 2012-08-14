@@ -105,7 +105,6 @@ static gboolean cbServerInput(gpointer data, gpointer additional)
 	if(buffer[0] != ' ') {
 		g_print("%s", buffer);
 	}
-	g_print("> ");
 	return TRUE;
 }
 

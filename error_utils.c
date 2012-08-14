@@ -211,7 +211,7 @@ void format_error_text (gchar **response, int error_type, char *in)
 	}
 	
 
-	*response = g_strdup_printf("%d, \"%s; %s\"\n", error_type, prefix, in);
+	*response = g_strdup_printf("%d, \"%s; %s\"", error_type, prefix, in);
 	g_free(prefix);
 }
 
