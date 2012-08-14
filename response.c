@@ -71,7 +71,7 @@ gboolean cbClientInput(gpointer data, gpointer additional)
 	}
 	
 	if(size <= 0) {
-		g_print_debug("Got: %d\n", size);
+		g_print_debug("Got: %d\n", (int) size);
 		return FALSE;
 	}
 

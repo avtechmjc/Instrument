@@ -686,8 +686,6 @@ void Parser_main (char *in, int interactive_terminal, void(*cbfunc)(gpointer, gc
 
 			if (parameter_found) {
 				units_found = Parser_get_unit(parameter,units);
-				error_num=String_trim_excess_digits(parameter);
-				error_num=String_trim_excess_digits(units);
 			}
 
 			if (!error_num) {
