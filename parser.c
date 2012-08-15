@@ -69,91 +69,91 @@ static int Parser_id_word(char *id_me, int *channel, int *with_id_code)
 		id_code = 11;
 	} else if (!strcmp(id_me,"*wai") ) {
 		id_code = 12;
-	} else if (!strcmp(id_me,"system")		 || !strcmp(id_me,"syst")) {
+	} else if (!strcmp(id_me,"system") || !strcmp(id_me,"syst")) {
 		id_code = 13;
-	} else if (!strcmp(id_me,"error")		  || !strcmp(id_me,"err"))	{
+	} else if (!strcmp(id_me,"error") || !strcmp(id_me,"err"))	{
 		id_code = 14;
-	} else if (!strcmp(id_me,"version")		|| !strcmp(id_me,"vers")) {
+	} else if (!strcmp(id_me,"version") || !strcmp(id_me,"vers")) {
 		id_code = 15;
-	} else if (!strcmp(id_me,"status")		 || !strcmp(id_me,"stat")	|| !strcmp(id_me,"state")) {
+	} else if (!strcmp(id_me,"status") || !strcmp(id_me,"stat") || !strcmp(id_me,"state")) {
 		id_code = 16;
-	} else if (!strcmp(id_me,"operation")	 || !strcmp(id_me,"oper")) {
+	} else if (!strcmp(id_me,"operation") || !strcmp(id_me,"oper")) {
 		id_code = 17;
-	} else if (!strcmp(id_me,"event")		  || !strcmp(id_me,"even")) {
+	} else if (!strcmp(id_me,"event") || !strcmp(id_me,"even")) {
 		id_code = 18;
-	} else if (!strcmp(id_me,"condition")	 || !strcmp(id_me,"cond")) {
+	} else if (!strcmp(id_me,"condition") || !strcmp(id_me,"cond")) {
 		id_code = 19;
-	} else if (!strcmp(id_me,"enable")		 || !strcmp(id_me,"enab")) {
+	} else if (!strcmp(id_me,"enable") || !strcmp(id_me,"enab")) {
 		id_code = 20;
 	} else if (!strcmp(id_me,"questionable") || !strcmp(id_me,"ques")) {
 		id_code = 21;
-	} else if (!strcmp(id_me,"preset")		 || !strcmp(id_me,"pres")) {
+	} else if (!strcmp(id_me,"preset") || !strcmp(id_me,"pres")) {
 		id_code = 22;
-	} else if (!strcmp(id_me,"diagnostic")	|| !strcmp(id_me,"diag")) {
+	} else if (!strcmp(id_me,"diagnostic") || !strcmp(id_me,"diag")) {
 		id_code = 23;
-	} else if (!strcmp(id_me,"output")		 || !strcmp(id_me,"outp")) {
+	} else if (!strcmp(id_me,"output") || !strcmp(id_me,"outp")) {
 		id_code = 24;
-	} else if (!strcmp(id_me,"impedance")	 || !strcmp(id_me,"imp"))	{
+	} else if (!strcmp(id_me,"impedance") || !strcmp(id_me,"imp"))	{
 		id_code = 25;
-	} else if (!strcmp(id_me,"protection")	|| !strcmp(id_me,"prot")) {
+	} else if (!strcmp(id_me,"protection") || !strcmp(id_me,"prot")) {
 		id_code = 26;
-	} else if (!strcmp(id_me,"tripped")		|| !strcmp(id_me,"trip")) {
+	} else if (!strcmp(id_me,"tripped") || !strcmp(id_me,"trip")) {
 		id_code = 27;
-	} else if (!strcmp(id_me,"source")		 || !strcmp(id_me,"sour")) {
+	} else if (!strcmp(id_me,"source") || !strcmp(id_me,"sour")) {
 		id_code = 28;
-	} else if (!strcmp(id_me,"current")		|| !strcmp(id_me,"curr")) {
+	} else if (!strcmp(id_me,"current") || !strcmp(id_me,"curr")) {
 		id_code = 29;
-	} else if (!strcmp(id_me,"level")		  || !strcmp(id_me,"lev"))	{
+	} else if (!strcmp(id_me,"level") || !strcmp(id_me,"lev"))	{
 		id_code = 30;
-	} else if (!strcmp(id_me,"immediate")	 || !strcmp(id_me,"imm"))	{
+	} else if (!strcmp(id_me,"immediate") || !strcmp(id_me,"imm"))	{
 		id_code = 31;
-	} else if (!strcmp(id_me,"amplitude")	 || !strcmp(id_me,"ampl")) {
+	} else if (!strcmp(id_me,"amplitude") || !strcmp(id_me,"ampl")) {
 		id_code = 32;
-	} else if (!strcmp(id_me,"offset")		 || !strcmp(id_me,"offs")) {
+	} else if (!strcmp(id_me,"offset") || !strcmp(id_me,"offs")) {
 		id_code = 33;
 	} else if (!strcmp(id_me,"high") ) {
 		id_code = 34;
 	} else if (!strcmp(id_me,"low") ) {
 		id_code = 35;
-	} else if (!strcmp(id_me,"voltage")		|| !strcmp(id_me,"volt")) {
+	} else if (!strcmp(id_me,"voltage") || !strcmp(id_me,"volt")) {
 		id_code = 36;
-	} else if (!strcmp(id_me,"frequency")	 || !strcmp(id_me,"freq")) {
+	} else if (!strcmp(id_me,"frequency") || !strcmp(id_me,"freq")) {
 		id_code = 37;
-	} else if (!strcmp(id_me,"function")	  || !strcmp(id_me,"func")) {
+	} else if (!strcmp(id_me,"function") || !strcmp(id_me,"func")) {
 		id_code = 38;
-	} else if (!strcmp(id_me,"shape")		  || !strcmp(id_me,"shap")) {
+	} else if (!strcmp(id_me,"shape") || !strcmp(id_me,"shap")) {
 		id_code = 39;
-	} else if (!strcmp(id_me,"pulse")		  || !strcmp(id_me,"puls")) {
+	} else if (!strcmp(id_me,"pulse") || !strcmp(id_me,"puls")) {
 		id_code = 40;
-	} else if (!strcmp(id_me,"period")		 || !strcmp(id_me,"per"))	{
+	} else if (!strcmp(id_me,"period") || !strcmp(id_me,"per"))	{
 		id_code = 41;
-	} else if (!strcmp(id_me,"width")		  || !strcmp(id_me,"widt")) {
+	} else if (!strcmp(id_me,"width") || !strcmp(id_me,"widt")) {
 		id_code = 42;
-	} else if (!strcmp(id_me,"dcycle")		 || !strcmp(id_me,"dcyc")) {
+	} else if (!strcmp(id_me,"dcycle") || !strcmp(id_me,"dcyc")) {
 		id_code = 43;
 	} else if (!strcmp(id_me,"hold") ) {
 		id_code = 44;
-	} else if (!strcmp(id_me,"delay")		  || !strcmp(id_me,"del"))	{
+	} else if (!strcmp(id_me,"delay") || !strcmp(id_me,"del"))	{
 		id_code = 45;
-	} else if (!strcmp(id_me,"double")		 || !strcmp(id_me,"doub")) {
+	} else if (!strcmp(id_me,"double") || !strcmp(id_me,"doub")) {
 		id_code = 46;
-	} else if (!strcmp(id_me,"polarity")	  || !strcmp(id_me,"pol"))	{
+	} else if (!strcmp(id_me,"polarity") || !strcmp(id_me,"pol"))	{
 		id_code = 47;
-	} else if (!strcmp(id_me,"beeper")		 || !strcmp(id_me,"beep")) {
+	} else if (!strcmp(id_me,"beeper") || !strcmp(id_me,"beep")) {
 		id_code = 48;
 	} else if (!strcmp(id_me,"cw") )	{
 		id_code = 49;
-	} else if (!strcmp(id_me,"fixed")		  || !strcmp(id_me,"fix"))	{
+	} else if (!strcmp(id_me,"fixed") || !strcmp(id_me,"fix"))	{
 		id_code = 50;
-	} else if (!strcmp(id_me,"abort")		  || !strcmp(id_me,"abor")) {
+	} else if (!strcmp(id_me,"abort") || !strcmp(id_me,"abor")) {
 		id_code = 51;
-	} else if (!strcmp(id_me,"initiate")	  || !strcmp(id_me,"init")) {
+	} else if (!strcmp(id_me,"initiate") || !strcmp(id_me,"init")) {
 		id_code = 52;
 	} else if (!strcmp(id_me,"continuous")) {
 		id_code = 53;
-	} else if (!strcmp(id_me,"trigger")		|| !strcmp(id_me,"trig")) {
+	} else if (!strcmp(id_me,"trigger") || !strcmp(id_me,"trig")) {
 		id_code = 54;
-	} else if (!strcmp(id_me,"integer")		|| !strcmp(id_me,"int"))	{
+	} else if (!strcmp(id_me,"integer") || !strcmp(id_me,"int"))	{
 		id_code = 55;
 	} else if (!strcmp(id_me,"float") )	{
 		id_code = 56;
@@ -175,59 +175,59 @@ static int Parser_id_word(char *id_me, int *channel, int *with_id_code)
 		id_code = 64;
 	} else if (!strcmp(id_me,"gate") ) {
 		id_code = 65;
-	} else if (!strcmp(id_me,"local")  || !strcmp(id_me,"logout") || !strcmp(id_me,"exit") || !strcmp(id_me,"quit") )	{
+	} else if (!strcmp(id_me,"local") || !strcmp(id_me,"logout") || !strcmp(id_me,"exit") || !strcmp(id_me,"quit") )	{
 		id_code = 66;
 	} else if (!strcmp(id_me,"test") ) {
 		id_code = 67;
-	} else if (!strcmp(id_me,"communicate")  || !strcmp(id_me,"comm")) {
+	} else if (!strcmp(id_me,"communicate") || !strcmp(id_me,"comm")) {
 		id_code = 68;
-	} else if (!strcmp(id_me,"address")  		|| !strcmp(id_me,"addr")) {
+	} else if (!strcmp(id_me,"address") || !strcmp(id_me,"addr")) {
 		id_code = 69;
 	} else if (!strcmp(id_me,"gpib") ) {
 		id_code = 70;
-	} else if (!strcmp(id_me,"serial")  		|| !strcmp(id_me,"ser")) {
+	} else if (!strcmp(id_me,"serial") || !strcmp(id_me,"ser")) {
 		id_code = 71;
-	} else if (!strcmp(id_me,"receive")  		|| !strcmp(id_me,"rec")) {
+	} else if (!strcmp(id_me,"receive") || !strcmp(id_me,"rec")) {
 		id_code = 72;
 	} else if (!strcmp(id_me,"baud") ) {
 		id_code = 73;
-	} else if (!strcmp(id_me,"parity")  		|| !strcmp(id_me,"par")) {
+	} else if (!strcmp(id_me,"parity") || !strcmp(id_me,"par")) {
 		id_code = 74;
 	} else if (!strcmp(id_me,"type") ) {
 		id_code = 75;
 	} else if (!strcmp(id_me,"bits") ) {
 		id_code = 76;
-	} else if (!strcmp(id_me,"sbits")  		|| !strcmp(id_me,"sbit")) {
+	} else if (!strcmp(id_me,"sbits") || !strcmp(id_me,"sbit")) {
 		id_code = 77;
 	} else if (!strcmp(id_me,"echo") ) {
 		id_code = 78;
 	} else if (!strcmp(id_me,"rts") ) {
 		id_code = 79;
-	} else if (!strcmp(id_me,"control")		|| !strcmp(id_me,"cont"))	{
+	} else if (!strcmp(id_me,"control") || !strcmp(id_me,"cont"))	{
 		id_code = 80;
 	} else if (!strcmp(id_me,"next") ) {
 		id_code = 81;
-	} else if (!strcmp(id_me,"count")			|| !strcmp(id_me,"coun"))	{
+	} else if (!strcmp(id_me,"count") || !strcmp(id_me,"coun"))	{
 		id_code = 82;
-	} else if (!strcmp(id_me,"display")		|| !strcmp(id_me,"disp"))	{
+	} else if (!strcmp(id_me,"display") || !strcmp(id_me,"disp"))	{
 		id_code = 83;
-	} else if (!strcmp(id_me,"brightness")	|| !strcmp(id_me,"brig"))	{
+	} else if (!strcmp(id_me,"brightness") || !strcmp(id_me,"brig"))	{
 		id_code = 84;
 	} else if (!strcmp(id_me,"load") ) {
 		id_code = 85;
-	} else if (!strcmp(id_me,"measure")	  	|| !strcmp(id_me,"meas"))	{
+	} else if (!strcmp(id_me,"measure") || !strcmp(id_me,"meas"))	{
 		id_code = 86;
 	} else if (!strcmp(id_me,"char") ) {
 		id_code = 87;
-	} else if (!strcmp(id_me,"calibration") 	|| !strcmp(id_me,"cal"))	{
+	} else if (!strcmp(id_me,"calibration") || !strcmp(id_me,"cal"))	{
 		id_code = 88;
-	} else if (!strcmp(id_me,"monitor")	  	|| !strcmp(id_me,"mon"))	{
+	} else if (!strcmp(id_me,"monitor") || !strcmp(id_me,"mon"))	{
 		id_code = 89;
 	} else if (!strcmp(id_me,"step") ) {
 		id_code = 90;
-	} else if (!strcmp(id_me,"route")		  || !strcmp(id_me,"rout")) {
+	} else if (!strcmp(id_me,"route") || !strcmp(id_me,"rout")) {
 		id_code = 91;
-	} else if (!strcmp(id_me,"close")		  || !strcmp(id_me,"clos")) {
+	} else if (!strcmp(id_me,"close") || !strcmp(id_me,"clos")) {
 		id_code = 92;
 	} else if (!strcmp(id_me,"point") ) {
 		id_code = 93;
@@ -239,21 +239,21 @@ static int Parser_id_word(char *id_me, int *channel, int *with_id_code)
 		id_code = 96;
 	} else if (!strcmp(id_me,"size") ) {
 		id_code = 97;
-	} else if (!strcmp(id_me,"separation") 	|| !strcmp(id_me,"sep"))	{
+	} else if (!strcmp(id_me,"separation") || !strcmp(id_me,"sep"))	{
 		id_code = 98;
-	} else if (!strcmp(id_me,"network") 		|| !strcmp(id_me,"net"))	{
+	} else if (!strcmp(id_me,"network") || !strcmp(id_me,"net"))	{
 		id_code = 99;
-	} else if (!strcmp(id_me,"password") 	|| !strcmp(id_me,"pass"))	{
+	} else if (!strcmp(id_me,"password") || !strcmp(id_me,"pass"))	{
 		id_code = 100;
 	} else if (!strcmp(id_me,"new") ) {
 		id_code = 101;
 	} else if (!strcmp(id_me,"suspend") ) {
 		id_code = 102;
-	} else if (!strcmp(id_me,"transition") 	|| !strcmp(id_me,"tran"))	{
+	} else if (!strcmp(id_me,"transition") || !strcmp(id_me,"tran"))	{
 		id_code = 103;
-	} else if (!strcmp(id_me,"leading") 	|| !strcmp(id_me,"lead"))	{
+	} else if (!strcmp(id_me,"leading") || !strcmp(id_me,"lead"))	{
 		id_code = 104;
-	} else if (!strcmp(id_me,"limit") 	|| !strcmp(id_me,"lim"))	{
+	} else if (!strcmp(id_me,"limit") || !strcmp(id_me,"lim"))	{
 		id_code = 105;
 	} else if (!strcmp(id_me,"slew") )	{
 		id_code = 106;
