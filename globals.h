@@ -8,7 +8,6 @@
 
 
 #define error_queue_length 512
-#define max_input_word_length 512
 #define max_commands_in_input 12
 #define max_output_length 512
 #define max_channels 2
