@@ -507,30 +507,24 @@ static gchar* filter_input (gchar *raw_in)
 	g_regex_unref (strip_space);
 	g_free (step1);
 
-	// remove spaces between ; and : in compound messages
-	GRegex *colon_space = g_regex_new (";\\s+:", 0, 0, NULL);
-        gchar *step3 = g_regex_replace_literal (colon_space, step2, -1, 0, ";:", 0, NULL);
-	g_regex_unref (colon_space);
-        g_free (step2);
-
         // remove spaces before and after semicolons in compound messages
         GRegex *semi_space = g_regex_new ("\\s*;\\s*", 0, 0, NULL);
-        gchar *step4 = g_regex_replace_literal (semi_space, step3, -1, 0, ";", 0, NULL);
+        gchar *step3 = g_regex_replace_literal (semi_space, step2, -1, 0, ";", 0, NULL);
         g_regex_unref (semi_space);
-        g_free (step3);
+        g_free (step2);
 
 	// remove semicolon at end
 	GRegex *end_semi = g_regex_new (";$", 0, 0, NULL);
-        gchar *step5 = g_regex_replace_literal (end_semi, step4, -1, 0, "", 0, NULL);
+        gchar *step4 = g_regex_replace_literal (end_semi, step3, -1, 0, "", 0, NULL);
 	g_regex_unref (end_semi);
-        g_free (step4);
+        g_free (step3);
 
 	// last step may leave hanging whitespace at end
-	g_strstrip (step5);
+	g_strstrip (step4);
 
 	// add single space to terminate
-	gchar *filt = g_strdup_printf ("%s ", step5);
-        g_free (step5);
+	gchar *filt = g_strdup_printf ("%s ", step4);
+        g_free (step4);
 
 	return filt;
 }
