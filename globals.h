@@ -18,10 +18,12 @@ typedef struct {
 } ChannelStruct;
 
 typedef struct {
+	char flash_start;
 	char* aux_error_message;
 	int channels;
 	char enable_avrq_extra_ampls;
 	char ChanKey_frequency;
+	char flash_end;
 } FlashStruct;
 
 
