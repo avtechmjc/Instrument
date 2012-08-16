@@ -1,6 +1,7 @@
 #include "socket-common.h"
 #include "response.h"
 #include "lcd.h"
+#include "globals.h"
 #include <stdlib.h>
 #include <ctype.h>
 
@@ -229,6 +230,7 @@ int main(int argc, char **argv)
 	g_type_init ();
 
 	LCD_initialize();
+	initFlash ();
 
 	//register stdin channel
 	stdinChannel = g_io_channel_unix_new(0);

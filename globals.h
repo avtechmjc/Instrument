@@ -399,5 +399,11 @@ typedef struct {
 
 extern GlobalStruct globals;
 
+
+void initFlash(void);
+int readUserBlock(void);
+void writeUserBlock(int addr, int numbytes);
+
+
 #endif
 
