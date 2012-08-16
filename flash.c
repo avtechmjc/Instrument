@@ -40,7 +40,7 @@ void initFlash(FlashStruct *mem)
 	// much more needs to be added here - later
 
 	// save the default Flash config, for nonvolatile persistence
-	writeUserBlock(mem, 0, sizeof(mem));
+	writeUserBlock(mem, 0, sizeof(*mem));
 }
 
 
