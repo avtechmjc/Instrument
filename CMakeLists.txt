@@ -16,6 +16,7 @@ add_executable(instr-daemon instr-daemon.c
 				globals.c
 				i2c.c
 				lcd.c
+				flash.c
 				dummy_functions.c
 )
 add_executable(instr-client instr-client.c)
