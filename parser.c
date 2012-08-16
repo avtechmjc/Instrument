@@ -924,7 +924,6 @@ static int Go_int_eprom_48(gchar** response, int channel, char *loc_string,char 
 {
 	/* diag:eprom:int - 48 */
 	int eprom_loc;
-	int i;
 	short the_number;
 
 	eprom_loc = atoi(loc_string);
@@ -957,7 +956,6 @@ static int Go_Float_eprom51(gchar** response, int channel, char *loc_string,char
 {
 	/* diag:eprom:float - 51 */
 	int eprom_loc;
-	int i;
 	float the_number;
 
 	eprom_loc = atoi(loc_string);
@@ -992,7 +990,6 @@ static int Go_char_eprom_70(gchar** response, int channel, char *loc_string,char
 {
 	/* diag:eprom:char - 70 */
 	int eprom_loc;
-	int i;
 	char the_number;
 
 	eprom_loc = atoi(loc_string);
@@ -1024,12 +1021,6 @@ static int Go_char_eprom_70(gchar** response, int channel, char *loc_string,char
 
 static int Go_eprom_siz_86(gchar** response, int channel, int command_type)
 {
-	char x_char;
-	short x_short;
-	int x_int;
-	float x_float;
-	double x_double;
-
 	switch (command_type) {
 	case query_simple:
 		return query_int (response, sizeof(globals.Flash));
