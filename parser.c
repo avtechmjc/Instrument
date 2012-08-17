@@ -11,6 +11,7 @@ END DESCRIPTION **********************************************************/
 
 #include "parser.h"
 #include "flash.h"
+#include "nicutils.h"
 #include <glib/gprintf.h>
 
 //STATICS
@@ -45,7 +46,7 @@ static int Go_int_eprom_48(gchar** response, int channel, char *loc_string,char 
 static int Go_Float_eprom51(gchar** response, int channel, char *loc_string,char *store_string,int command_type);
 static int Go_char_eprom_70(gchar** response, int channel, char *loc_string,char *store_string,int command_type);
 static int Go_eprom_siz_86(gchar** response, int channel, int command_type);
-
+static int Go_sys_net_91(gchar** response, int channel, char *loc_string,char *store_string,int command_type);
 
 static int Parser_id_word(char *id_me, int *channel, int *with_id_code)
 {
@@ -755,6 +756,11 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 			case 86:
 				error_num=Go_eprom_siz_86(&response,channel,command_type);
 				break;
+
+			case 91:
+				error_num=Go_sys_net_91(&response,channel,parameter,units,command_type);
+				break;
+
 			case 9999:
 				// was only whitespace, ignore
 				break;
@@ -1031,6 +1037,27 @@ static int Go_eprom_siz_86(gchar** response, int channel, int command_type)
 		return SyntaxError;
 		break;
 	}
+}
+
+
+static int Go_sys_net_91(gchar **response, int channel, char *loc_string,char *store_string,int command_type)
+{
+	nicinfo info;
+
+        switch (command_type) {
+        case query_simple:
+		if (nicutils_infofordefaultroute(&info)) {
+			*response = g_strdup_printf ("MAC address: %s, IP address: %s", info.mac, info.ip);
+			return OK;
+		} else {
+	        	return NetworkNotFound;
+		}
+                break;
+
+        default:
+                return SyntaxError;
+                break;
+        }
 }
 
 

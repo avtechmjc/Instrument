@@ -5,7 +5,7 @@ set(CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 find_package(Glib)
 find_package(GIO)
 include_directories(${GLIB_PKG_INCLUDE_DIRS})
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -Wall")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -funsigned-char -Wall")
 add_executable(instr-daemon instr-daemon.c 
 				signalobject.c 
 				response.c
@@ -17,6 +17,7 @@ add_executable(instr-daemon instr-daemon.c
 				i2c.c
 				lcd.c
 				flash.c
+				nicutils.c
 				dummy_functions.c
 )
 add_executable(instr-client instr-client.c)

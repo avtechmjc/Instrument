@@ -73,6 +73,7 @@
 #define peak_power_limit 71
 #define average_power_limit 72
 #define SelfCalError 73
+#define NetworkNotFound 74
 
 // BEGIN CUSTOM DEFINES
 #define LCD_cols 32

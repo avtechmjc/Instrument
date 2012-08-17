@@ -57,6 +57,7 @@ void set_gpib_error_flags (int error_num)
 	case CalibrationPolarityError:
 	case Soft_Limit_Exceeded:
 	case SelfCalError:
+	case NetworkNotFound:
 		GPIB_Set_Device_Dependent_Error();
 		break;
 	default:
@@ -493,6 +494,11 @@ void get_error_text(gchar **response, int error_num)
 	case password_change_error:
 		format_error_text(response,-222,"Incorrect old password, or new password is too long or short. ");
 		break;
+
+	case NetworkNotFound:
+                format_error_text(response,-240,"Network not found.");
+                break;
+
 
 	default:
 		format_error_text(response,-200,"Specific problem unknown.");
