@@ -1044,20 +1044,20 @@ static int Go_sys_net_91(gchar **response, int channel, char *loc_string,char *s
 {
 	nicinfo info;
 
-        switch (command_type) {
-        case query_simple:
+	switch (command_type) {
+	case query_simple:
 		if (nicutils_infofordefaultroute(&info)) {
 			*response = g_strdup_printf ("MAC address: %s, IP address: %s", info.mac, info.ip);
 			return OK;
 		} else {
-	        	return NetworkNotFound;
+			return NetworkNotFound;
 		}
-                break;
+		break;
 
-        default:
-                return SyntaxError;
-                break;
-        }
+	default:
+		return SyntaxError;
+		break;
+	}
 }
 
 

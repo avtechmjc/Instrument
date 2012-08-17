@@ -496,8 +496,8 @@ void get_error_text(gchar **response, int error_num)
 		break;
 
 	case NetworkNotFound:
-                format_error_text(response,-240,"Network not found.");
-                break;
+		format_error_text(response,-240,"Network not found.");
+		break;
 
 
 	default:
