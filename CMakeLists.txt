@@ -18,6 +18,7 @@ add_executable(instr-daemon instr-daemon.c
 				lcd.c
 				flash.c
 				nicutils.c
+				bus.c
 				dummy_functions.c
 )
 add_executable(instr-client instr-client.c)
