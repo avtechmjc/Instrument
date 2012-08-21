@@ -3,6 +3,7 @@
 #include "lcd.h"
 #include "flash.h"
 #include "globals.h"
+#include "bus.h"
 #include <stdlib.h>
 #include <ctype.h>
 
@@ -229,6 +230,7 @@ int main(int argc, char **argv)
 	g_type_init ();
 
 	LCD_initialize();
+	bus_init();
 	initFlash (&globals.Flash);
 
 	//register stdin channel
@@ -269,6 +271,8 @@ int main(int argc, char **argv)
 	g_signal_connect (service, "incoming", G_CALLBACK(incomingConnection), NULL);
 
 	g_main_loop_run (g_main_loop_new (NULL, FALSE));
+
+	bus_shutdown();
 	free(stdinQueue);
 	free(peers);
 
