@@ -231,7 +231,7 @@ int main(int argc, char **argv)
 
 	LCD_initialize();
 	bus_init();
-	initFlash (&globals.Flash);
+	initFlash (&globals.Flash, 0);
 
 	//register stdin channel
 	stdinChannel = g_io_channel_unix_new(0);

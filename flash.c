@@ -695,8 +695,8 @@ static void initFlashValues(FlashStruct *mem)
 	mem->extended_relay_delay_in_sec=0.5;
 
 	mem->wait_states_after_sock_init=10000;
-	/*0123456789012345678901234567890123456789*/
-	strcpy(mem->aux_error_message,"incorrect polarity - output disabled.");
+				     /*0123456789012345678901234567890123456789*/
+	strcpy(mem->aux_error_message,"PRF too high! Output disabled.");
 
 
 	/* default PW DACs */
@@ -735,17 +735,23 @@ static void initFlashValues(FlashStruct *mem)
 }
 
 
-void initFlash(FlashStruct *mem)
+void initFlash(FlashStruct *mem, int starting_location)
 {
 	int read_size = readUserBlock(mem);
 
-	if ((read_size == 0) || (mem->fully_programmed == Not_Programmed)) {
+	if (	(read_size == 0) ||
+		(mem->fully_programmed == Not_Programmed) ||
+		((starting_location > 0) && (starting_location < sizeof(*mem)))	) {
 
 		// uninitialized device!
 		initFlashValues(mem);
 
 		// save the default Flash config, for nonvolatile persistence
-		writeUserBlock(mem, 0, sizeof(*mem));
+		writeUserBlock(mem, starting_location, sizeof(*mem) - starting_location);
+
+		if (starting_location > 0) {
+			readUserBlock(mem);
+		}
 	}
 }
 

@@ -3,7 +3,7 @@
 
 #include "globals.h"
 
-void initFlash(FlashStruct *mem);
+void initFlash(FlashStruct *mem, int starting_location);
 int readUserBlock(FlashStruct *mem);
 void writeUserBlock(FlashStruct *mem, int addr, int numbytes);
 
