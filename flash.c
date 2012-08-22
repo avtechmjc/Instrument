@@ -1,4 +1,6 @@
 #include "globals.h"
+#include "lcd.h"
+#include "version.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdbool.h>
