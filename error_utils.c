@@ -419,7 +419,6 @@ void get_error_text(gchar **response, int error_num)
 		break;
 
 	case Device_Specific_Aux_Error_Detected:
-		// replace with "FIXME" if Flash not implemented yet
 		format_error_text(response,-300,globals.Flash.aux_error_message);
 		break;
 
