@@ -22,7 +22,6 @@ void GPIB_clear_events () {}
 void GPIB_change_address(int new_address) {}
 
 void Main_update_shift_registers() { }
-void Error_check(void* p) { }
 
 int Set_Sav(int setting_num) {}
 int Set_Rcl(int setting_num) {}
