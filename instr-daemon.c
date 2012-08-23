@@ -252,7 +252,7 @@ int main(int argc, char **argv)
 		g_free (message);
 	}
 
-        /* start-up delay */
+	/* start-up delay */
 	LCD_write(3,0,"Warming up, please wait... ");
 
 	globals.startup_timer_value = sec_timer ();
@@ -262,7 +262,7 @@ int main(int argc, char **argv)
 		LCD_write(3,27,message);
 		g_free (message);
 	}
-        LCD_write(3,27,"OK");
+	LCD_write(3,27,"OK");
 
 
 	// FIXME - copy init stuff from FW411.C

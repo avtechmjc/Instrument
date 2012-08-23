@@ -3714,9 +3714,9 @@ static int Go_eprom_sus_93(gchar** response, int channel, char *parameter,int co
 		return OK;
 		break;
 
-        case query_simple:
-                return query_int (response, globals.flash_writes_suspended);
-                break;
+	case query_simple:
+		return query_int (response, globals.flash_writes_suspended);
+		break;
 
 	default:
 		return SyntaxError;
