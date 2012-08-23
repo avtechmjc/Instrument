@@ -19,7 +19,9 @@ END DESCRIPTION **********************************************************/
 
 /*** EndHeader */
 
-/* FIXME */
+// FIXME - error checker not implemented yet
+
+
 int Error_Screen=NO;
 
 void set_gpib_error_flags (int error_num);

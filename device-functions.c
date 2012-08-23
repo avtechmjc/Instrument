@@ -94,7 +94,7 @@ void Main_Rst (void)
 		globals.ChannelState[i].slew = globals.Flash.min_slew[i];
 
 		globals.do_check_settings=NO;   /* don't check for conflicting settings */
-		/* FIXME
+		/* FIXME - implement Set_* functions!
 				Set_Pw(0,0,0,i,globals.ChannelState[i].pw,0);
 
 				Set_Route(i,ROUTE_PRIMARY,globals.ChannelState[i].route_primary);
