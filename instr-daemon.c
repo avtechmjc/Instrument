@@ -4,6 +4,7 @@
 #include "flash.h"
 #include "globals.h"
 #include "bus.h"
+#include "device-functions.h"
 #include <stdlib.h>
 #include <ctype.h>
 
@@ -232,6 +233,7 @@ int main(int argc, char **argv)
 	LCD_initialize();
 	bus_init();
 	initFlash (&globals.Flash, 0);
+	Main_Rst();
 
 	//register stdin channel
 	stdinChannel = g_io_channel_unix_new(0);
