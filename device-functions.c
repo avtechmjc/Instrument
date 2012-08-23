@@ -9,10 +9,10 @@ void idn_string(gchar** response);
 /*----------------------------------------------------------------------------------------------------------*/
 void idn_string(gchar** response)
 {
-        *response = g_strdup_printf ("AVTECH ELECTROSYSTEMS,%s,%s,%s",
-					globals.Flash.model_num,
-					globals.Flash.serial_num,
-					FW_VERSION);
+	*response = g_strdup_printf ("AVTECH ELECTROSYSTEMS,%s,%s,%s",
+	                             globals.Flash.model_num,
+	                             globals.Flash.serial_num,
+	                             FW_VERSION);
 }
 
 
