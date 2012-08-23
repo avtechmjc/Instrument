@@ -1261,7 +1261,6 @@ static int Go_Float_eprom51(gchar** response, int channel, char *loc_string,char
 		the_number=atof(store_string);
 		*(float *)(&globals.Flash.flash_start + eprom_loc)=the_number;
 		writeUserBlock(&globals.Flash, eprom_loc, sizeof(the_number));
-
 		return OK;
 		break;
 
@@ -3084,10 +3083,7 @@ static int Go_mon_step_74(gchar** response, int channel, char *parameter,char *u
 
 		globals.Flash.monitor_step[channel]=mon_val;
 		eprom_loc = (char *) &(globals.Flash.monitor_step) - (char *) &(globals.Flash.flash_start);
-		if (!globals.flash_writes_suspended) {
-			writeUserBlock(eprom_loc,&globals.Flash.flash_start + eprom_loc,sizeof(globals.Flash.monitor_step));
-		}
-
+		writeUserBlock(eprom_loc,&globals.Flash.flash_start + eprom_loc,sizeof(globals.Flash.monitor_step));
 		break;
 
 	case query_simple:
@@ -3717,6 +3713,10 @@ static int Go_eprom_sus_93(gchar** response, int channel, char *parameter,int co
 		Menu_Clear_Buttons();
 		return OK;
 		break;
+
+        case query_simple:
+                return query_int (response, globals.flash_writes_suspended);
+                break;
 
 	default:
 		return SyntaxError;
