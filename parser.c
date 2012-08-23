@@ -3699,7 +3699,6 @@ static int Go_sys_pwd_92(gchar** response, int channel, char *parameter,int comm
 
 static int Go_eprom_sus_93(gchar** response, int channel, char *parameter,int command_type)
 {
-	// FIXME - not implemented in flash code yet
 	if (channel) {
 		return InvalidChannel;
 	}
