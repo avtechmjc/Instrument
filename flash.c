@@ -290,7 +290,7 @@ void writeUserBlock(FlashStruct *mem, int addr, int numbytes)
 	// *** that the main file is valid before backing it up I guess...  ***
 	// *** but I don't think this situation should arise.				***
 
-	if (!globals.flash_writes_suspended) {
+	if (!globals.Flags.flash_writes_suspended) {
 
 		// backup the main copy of the file
 		if (persistence_copyfile(MAINFILE, BACKUPFILE)) {

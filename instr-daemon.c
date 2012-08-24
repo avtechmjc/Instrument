@@ -251,9 +251,9 @@ int main(int argc, char **argv)
 	/* start-up delay */
 	LCD_write(3,0,"Warming up, please wait... ");
 
-	globals.startup_timer_value = sec_timer ();
+	globals.Timers.startup_timer_value = sec_timer ();
 	long timer_count;
-	while ((timer_count=sec_timer()-globals.startup_timer_value) < (long)globals.Flash.turn_on_dly) {
+	while ((timer_count=sec_timer()-globals.Timers.startup_timer_value) < (long)globals.Flash.turn_on_dly) {
 		message = g_strdup_printf ("%ld ", (long) globals.Flash.turn_on_dly - timer_count);
 		LCD_write(3,27,message);
 		g_free (message);
