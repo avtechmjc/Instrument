@@ -4193,6 +4193,7 @@ int do_full_self_cal(CalStruct *caldata)
 	globals.Flash.self_cal_typical_time_min = (int) (diff_timer / 60);
 	globals.Flash.self_cal_typical_time_sec = (int) (diff_timer % 60);
 
+	// FIXME - cpp buffer error
 	sprintf(string,"Completed in %d minutes and %d seconds\n\r", globals.Flash.self_cal_typical_time_min, globals.Flash.self_cal_typical_time_sec);
 	strcat (caldata->response, string);
 
