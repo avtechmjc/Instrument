@@ -237,6 +237,13 @@ int main(int argc, char **argv)
 
 	initFlash (&globals.Flash, FALSE, 0);
 
+        // count startups
+        if (globals.Flash.self_cal) {
+                ++globals.Flash.self_cal_startups;
+                int eprom_loc = (char *) &(globals.Flash.self_cal_startups) - (char *) &(globals.Flash.flash_start);
+                writeUserBlock(eprom_loc,&globals.Flash.flash_start + eprom_loc,sizeof(globals.Flash.self_cal_startups));
+        }
+
 	gchar *message = g_strdup_printf ("%s, S/N %s", globals.Flash.model_num, globals.Flash.serial_num);
 	LCD_display_extended_message (message, 0);
 	g_free (message);
@@ -265,6 +272,9 @@ int main(int argc, char **argv)
 
 	bus_init();
 	Main_Rst();
+
+
+
 
 	//register stdin channel
 	stdinChannel = g_io_channel_unix_new(0);
