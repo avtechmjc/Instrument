@@ -235,7 +235,7 @@ int main(int argc, char **argv)
 	LCD_initialize();
 	LCD_write(0,0,"Starting...");
 
-	initFlash (&globals.Flash, 0);
+	initFlash (&globals.Flash, FALSE, 0);
 
 	gchar *message = g_strdup_printf ("%s, S/N %s", globals.Flash.model_num, globals.Flash.serial_num);
 	LCD_display_extended_message (message, 0);

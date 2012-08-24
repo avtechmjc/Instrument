@@ -384,7 +384,7 @@ typedef struct {
 
 	short telnet_logon_timeout;	/* 164 - timeout in seconds */
 
-	short overwrite_flash_loc;	/* 166 */
+	short spare6;			/* 166 */
 	float spare5;			/* 168 */
 
 	short channels;			/* 172 */
