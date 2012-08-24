@@ -85,7 +85,7 @@
 #define average_power_limit 72
 #define SelfCalError 73
 #define NetworkNotFound 74
-
+#define ThisShouldntHappen 75
 
 #define LCD_cols 32
 #define YES     1

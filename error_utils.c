@@ -39,6 +39,7 @@ void set_gpib_error_flags (int error_num)
 	case SyntaxError:
 	case UnknownUnits:
 	case InvalidChannel:
+	case ThisShouldntHappen:
 		GPIB_Set_Command_Error();
 		break;
 	case query_error_interrupted:
@@ -499,6 +500,9 @@ void get_error_text(gchar **response, int error_num)
 		format_error_text(response,-240,"Network not found.");
 		break;
 
+	case ThisShouldntHappen:
+		format_error_text(response,-200,"Invalid execution path. Programming error.");
+                break;
 
 	default:
 		format_error_text(response,-200,"Specific problem unknown.");

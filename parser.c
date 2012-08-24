@@ -1170,6 +1170,8 @@ static int Go_freq_32_33(gchar** response, int channel, char *parameter,char *un
 		return SyntaxError;
 		break;
 	}
+
+	return ThisShouldntHappen;
 }
 
 
@@ -1212,6 +1214,8 @@ static int Go_Str_eprom_47(gchar** response, int channel, char *loc_string,char 
 		return SyntaxError;
 		break;
 	}
+
+	return ThisShouldntHappen;
 }
 
 
@@ -1244,6 +1248,8 @@ static int Go_int_eprom_48(gchar** response, int channel, char *loc_string,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1277,6 +1283,8 @@ static int Go_Float_eprom51(gchar** response, int channel, char *loc_string,char
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1310,6 +1318,8 @@ static int Go_char_eprom_70(gchar** response, int channel, char *loc_string,char
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1324,6 +1334,8 @@ static int Go_eprom_siz_86(gchar** response, int channel, int command_type)
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1345,6 +1357,8 @@ static int Go_sys_net_91(gchar **response, int channel, char *loc_string,char *s
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1632,6 +1646,8 @@ static int Go_syst_err_11(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 static int Go_syst_errcnt66(gchar** response, int channel, char *parameter,char *units,int command_type)
@@ -1645,6 +1661,8 @@ static int Go_syst_errcnt66(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1708,6 +1726,8 @@ static int Go_ampl_26(gchar** response, int channel, char *parameter,char *units
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1761,6 +1781,8 @@ static int Go_pw_36(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1804,6 +1826,8 @@ static int Go_duty_37(gchar** response, int channel, char *parameter,char *units
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1859,6 +1883,8 @@ static int Go_offset_29(gchar** response, int channel, char *parameter,char *uni
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1876,6 +1902,8 @@ static int Go_idn_5(gchar** response, int channel, char *loc_string,char *store_
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1927,6 +1955,8 @@ static int Go_period_35(gchar** response, int channel, char *parameter,char *uni
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1967,6 +1997,8 @@ static int Go_delay_39(gchar** response, int channel, char *parameter,char *unit
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -1997,6 +2029,8 @@ static int Go_dbl_pulse_40(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2048,6 +2082,8 @@ static int Go_func_34(gchar** response, int channel, char *parameter,char *units
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2088,6 +2124,8 @@ static int Go_polarity_42(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2124,6 +2162,8 @@ static int Go_hold_38(gchar** response, int channel, char *parameter,char *units
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2154,6 +2194,8 @@ static int Go_output_55(gchar** response, int channel, char *parameter,char *uni
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2205,6 +2247,8 @@ static int Go_trig_source46(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2247,6 +2291,8 @@ static int Go_gate_type_56(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2284,6 +2330,8 @@ static int Go_gate_level_67(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2308,6 +2356,8 @@ static int Go_delay_test58(gchar** response, int channel, char *parameter,char *
 		return IllegalParameter;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2325,6 +2375,8 @@ static int Go_wai_10(gchar** response, int channel, char *parameter,char *units,
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2347,6 +2399,8 @@ static int Go_opc_5(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2372,6 +2426,8 @@ static int Go_ese_2(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2390,6 +2446,8 @@ static int Go_esr_3(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2406,6 +2464,8 @@ static int Go_cls_1(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2445,6 +2505,8 @@ static int Go_stb_8(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2459,6 +2521,8 @@ static int Go_tst_9(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2473,6 +2537,8 @@ static int Go_syst_ver_12(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2487,6 +2553,8 @@ static int Go_event_13(gchar** response, int channel, char *parameter,char *unit
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2511,6 +2579,8 @@ static int Go_oper_enable15(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2535,6 +2605,8 @@ static int Go_ques_enable18(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2551,6 +2623,8 @@ static int Go_preset_19(gchar** response, int channel, char *parameter,char *uni
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2592,6 +2666,8 @@ static int Go_zout_20(gchar** response, int channel, char *parameter,char *units
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2610,6 +2686,8 @@ static int Go_prot_trip_21(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2638,6 +2716,8 @@ static int Go_gpib_addr_59(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2688,6 +2768,8 @@ static int Go_ser_baud_60(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2725,6 +2807,8 @@ static int Go_ser_par_61(gchar** response, int channel, char *parameter,char *un
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2767,6 +2851,8 @@ static int Go_ser_bits_62(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2809,6 +2895,8 @@ static int Go_ser_sbits_63(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2843,6 +2931,8 @@ static int Go_ser_rts_64(gchar** response, int channel, char *parameter,char *un
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2878,6 +2968,8 @@ static int Go_ser_echo_65(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2923,6 +3015,7 @@ static int Go_load_68(gchar** response, int channel, char *parameter,char *units
 		break;
 	}
 
+        return ThisShouldntHappen;
 }
 
 
@@ -2946,6 +3039,8 @@ static int Go_meas_ampl_69(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -2961,6 +3056,8 @@ static int Go_rst_6(gchar** response, int channel, char *parameter,char *units,i
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3004,6 +3101,8 @@ static int Go_calib_amp_72(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3040,6 +3139,8 @@ static int Go_calib_mon_73(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3101,6 +3202,8 @@ static int Go_mon_step_74(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3140,6 +3243,8 @@ static int Go_outputtype_75(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3183,6 +3288,8 @@ static int Go_calib_os_76(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3219,6 +3326,8 @@ static int Go_calib_pw_77(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3267,6 +3376,8 @@ static int Go_routeclose_78(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3428,6 +3539,8 @@ static int Go_dly_shift_82(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3561,6 +3674,8 @@ static int Go_amp_pnt_83(gchar** response, int channel, char *parameter,char *un
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3632,6 +3747,8 @@ static int Go_puls_count_88(gchar** response, int channel, char *parameter,char 
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3678,6 +3795,8 @@ static int Go_puls_sep_89(gchar** response, int channel, char *parameter,char *u
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3717,6 +3836,8 @@ static int Go_eprom_sus_93(gchar** response, int channel, char *parameter,int co
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3743,6 +3864,7 @@ static int Go_eprom_reset_102(gchar** response, int channel, char *parameter,cha
 		break;
 	}
 
+        return ThisShouldntHappen;
 }
 
 
@@ -3786,6 +3908,8 @@ static int Go_rise_time_94(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3806,6 +3930,8 @@ static int Go_rcl_53(gchar** response, int channel, char *parameter,char *units,
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3826,6 +3952,8 @@ static int Go_sav_54(gchar** response, int channel, char *parameter,char *units,
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3871,6 +3999,8 @@ static int Go_soft_current_limit_96(gchar** response, int channel, char *paramet
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3914,6 +4044,8 @@ static int Go_curr_slew_98(gchar** response, int channel, char *parameter,char *
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -3974,6 +4106,8 @@ static int Go_avrq_ampl(gchar** response, int channel, char *parameter,char *uni
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
@@ -4040,6 +4174,8 @@ static int Go_cal_interval_101(gchar** response, int channel, char *parameter,ch
 		return SyntaxError;
 		break;
 	}
+
+        return ThisShouldntHappen;
 }
 
 
