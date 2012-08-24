@@ -21,10 +21,7 @@ END DESCRIPTION **********************************************************/
 
 /*** EndHeader */
 
-// FIXME - error checker not implemented yet
-
-
-int Error_Screen=NO;
+int Error_Screen=NO; //FIXME - should be a menu global?
 
 void set_gpib_error_flags (int error_num);
 
