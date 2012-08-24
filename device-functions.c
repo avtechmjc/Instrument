@@ -123,7 +123,8 @@ void Main_Rst (void)
 	globals.Timers.normal_relay_bounce_time_in_milliseconds=1.0e3 * globals.Flash.relay_delay_in_sec;
 	globals.Timers.Relay_Switching_Delay_in_Milliseconds=globals.Timers.normal_relay_bounce_time_in_milliseconds;
 
-	// FIXME - check which misc globals should be reset here!
+	// reset all transient flags
+	globals.Flags = globals.DefaultFlags;
 
 	Menu_Clear_Buttons();
 }

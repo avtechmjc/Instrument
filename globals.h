@@ -728,6 +728,9 @@ typedef struct {
 } ErrorStruct;
 
 
+
+// note flags with non-zero default/reset values in globals.c
+// for example, do_check_settings=1 by default
 typedef struct {
 	int extended_ampl_min_max;
 	int do_check_settings;
@@ -754,12 +757,12 @@ typedef struct {
 	ChangeStruct Changes;
 	ErrorStruct Errors;
 	FlagStruct Flags;
+	FlagStruct DefaultFlags;
 	TimeStruct Timers;
 } GlobalStruct;
 
 
 extern GlobalStruct globals;
-
 
 #endif
 
