@@ -244,8 +244,8 @@ int main(int argc, char **argv)
 
 	int i;
 	for (i=0; i<8; i++) {
-                set_dac(i,globals.Flash.initial_dac_settings[i]);
-        }
+		set_dac(i,globals.Flash.initial_dac_settings[i]);
+	}
 
 	fixFlash(&globals.Flash);
 

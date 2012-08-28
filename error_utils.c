@@ -500,7 +500,7 @@ void get_error_text(gchar **response, int error_num)
 
 	case ThisShouldntHappen:
 		format_error_text(response,-200,"Invalid execution path. Programming error.");
-                break;
+		break;
 
 	default:
 		format_error_text(response,-200,"Specific problem unknown.");
