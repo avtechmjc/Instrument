@@ -6,6 +6,7 @@
 #include "bus.h"
 #include "device-functions.h"
 #include "nicutils.h"
+#include "monitor.h"
 #include <stdlib.h>
 #include <ctype.h>
 #include <glib.h>
@@ -278,7 +279,7 @@ int main(int argc, char **argv)
 
 	bus_init();
 
-	// FIXME - I2C_Setup_Monitor();
+	I2C_Setup_Monitor();
 
 	Main_Rst();
 

@@ -141,9 +141,7 @@ void queue_error_and_display_on_LCD(int error_num)
 }
 
 
-void queue_and_broadcast_sensor_alarm(int error_num);
-
-void queue_and_broadcast_sensor_alarm(int error_num)
+void queue_and_broadcast_sensor_alarm(int error_num) // FIXME - implement
 {
 // not part of this project, but left in for coder's reference. Can be deleted for now
 }
