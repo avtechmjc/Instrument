@@ -239,7 +239,7 @@ int main(int argc, char **argv)
 	initFlash (&globals.Flash, FALSE, 0);
 
 	gchar *message = g_strdup_printf ("%s, S/N %s", globals.Flash.model_num, globals.Flash.serial_num);
-	LCD_display_extended_message (message, 0);
+	LCD_display_extended_message (message, FALSE, FALSE);
 	g_free (message);
 
 	int i;

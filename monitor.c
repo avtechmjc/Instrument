@@ -4,6 +4,8 @@
 #include "lcd.h"
 #include "monitor.h"
 #include "error_utils.h"
+#include "dummy_functions.h"
+
 #include <glib.h>
 #include <math.h>
 
@@ -228,21 +230,21 @@ int I2C_Check_Monitors(void)
 			Set_Output_State(channel,output_off);
 			queue_and_broadcast_sensor_alarm(Soft_Limit_Exceeded);
 		}
-		// FIXME - menus
-//		else if (Type_Of_Menu==Main_Menu_On && Error_Screen==NO && Nonstd_Display==NO
-//		           && globals.ChannelState[channel].Curr_Mon_value!=globals.ChannelState[channel].displayed_mon_val
-//		           && (seconds_since_last > 0))
-//			/* only update display once a second */
-//		{
-//			++update_display;
-//		}
+		else if (globals.MenuStatus.Type_Of_Menu==Main_Menu_On &&
+			!globals.MenuStatus.Error_Screen &&
+			!globals.MenuStatus.Nonstd_Display &&
+			globals.ChannelState[channel].Curr_Mon_value!=globals.ChannelState[channel].displayed_mon_val &&
+		        (seconds_since_last > 0))
+			/* only update display once a second */
+		{
+			++update_display;
+		}
 
 	}
 
-// FIXME - menus
-//	if (update_display) {
-//		Menu_Update_Display();
-//	}
+	if (update_display) {
+		Menu_Update_Display();
+	}
 
 	return OK;
 }

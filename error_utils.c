@@ -13,6 +13,7 @@ END DESCRIPTION **********************************************************/
 
 #include <string.h>
 #include <glib/gprintf.h>
+#include <glib.h>
 #include <math.h>
 #include "globals.h"
 #include "dummy_functions.h"
@@ -20,8 +21,6 @@ END DESCRIPTION **********************************************************/
 #include "error_utils.h"
 
 /*** EndHeader */
-
-int Error_Screen=NO; //FIXME - should be a menu global?
 
 void set_gpib_error_flags (int error_num);
 
@@ -137,7 +136,7 @@ void queue_error_and_display_on_LCD(int error_num)
 {
 	gchar* response = NULL;
 	queue_error_and_get_text(&response, error_num);
-	LCD_display_extended_message (response, 1);
+	LCD_display_extended_message (response, TRUE, TRUE);
 }
 
 
