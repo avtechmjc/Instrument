@@ -25,8 +25,5 @@ void GPIB_change_address(int new_address);
 
 void Main_update_shift_registers();
 
-int Set_Sav(int setting_num);
-int Set_Rcl(int setting_num);
-
 #endif
 
