@@ -143,8 +143,12 @@ void queue_error_and_display_on_LCD(int error_num)
 
 void queue_and_broadcast_sensor_alarm(int error_num) // FIXME - implement
 {
-// not part of this project, but left in for coder's reference. Can be deleted for now
+        gchar* response = NULL;
+        queue_error_and_get_text(&response, error_num);
+        LCD_display_extended_message (response, TRUE, TRUE);
+        g_free (response);
 }
+
 
 /*----------------------------------------------------------------------------------------------------------*/
 void Error_Remove_From_Queue(void)
