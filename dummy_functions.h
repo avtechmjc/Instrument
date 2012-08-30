@@ -3,10 +3,6 @@
 
 #include "globals.h"
 
-void Menu_Refresh();
-void Menu_Update_Display();
-int Menu_Clear_Buttons(void);
-
 int IO_Setup_RS232();
 
 void GPIB_Set_Command_Error();
@@ -24,6 +20,7 @@ void GPIB_clear_events ();
 void GPIB_change_address(int new_address);
 
 void Main_update_shift_registers();
+void Main_return_to_local();
 
 #endif
 

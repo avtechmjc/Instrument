@@ -19,6 +19,7 @@ END DESCRIPTION **********************************************************/
 #include "dummy_functions.h"
 #include "lcd.h"
 #include "error_utils.h"
+#include "menus.h"
 
 /*** EndHeader */
 

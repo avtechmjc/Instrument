@@ -17,6 +17,8 @@ END DESCRIPTION **********************************************************/
 #include "dummy_functions.h"
 #include "i2c.h"
 #include "lcd.h"
+#include "menus.h"
+
 #include <glib/gprintf.h>
 
 //STATICS

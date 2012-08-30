@@ -7,6 +7,7 @@
 #include "bus.h"
 #include "lcd.h"
 #include "flash.h"
+#include "menus.h"
 #include <math.h>
 #include <glib.h>
 

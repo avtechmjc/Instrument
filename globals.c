@@ -1,5 +1,6 @@
 #include "globals.h"
 #include <time.h>
+#include <sys/time.h>
 
 
 GlobalStruct globals = {
@@ -18,4 +19,17 @@ GlobalStruct globals = {
 long sec_timer (void)
 {
 	return (long)time(NULL);
+}
+
+
+unsigned long long ms_timer (void)
+{
+	struct timeval tv;
+	gettimeofday(&tv, NULL);
+
+	unsigned long long millisecondsSinceEpoch =
+	    (unsigned long long)(tv.tv_sec) * 1000 +
+	    (unsigned long long)(tv.tv_usec) / 1000;
+
+	return millisecondsSinceEpoch;
 }

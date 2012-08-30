@@ -20,9 +20,6 @@
 #define query_simple 4
 #define query_param 6
 
-/* general formatting */
-#define remote_digits_after_decimal 4 	/* how many digits are returned after decimal by query commands */
-
 #define NORMAL_ZERO 0
 #define ALLOW_NEG_ZERO 1
 

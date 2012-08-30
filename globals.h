@@ -92,6 +92,15 @@
 #define NO      0
 
 
+#define LOCS_ctrl 0
+#define LWLS_ctrl 1
+#define REMS_ctrl 2
+#define RWLS_ctrl 3
+#define RS232_ctrl 4
+#define TELNET_ctrl 5
+#define WEB_ctrl 6  // FIXME
+
+
 #define max_commands_in_input 12
 #define max_output_length 512
 #define max_channels 2
@@ -209,6 +218,10 @@
 #define max_v_dymanic_range 	1e6
 
 
+/* general formatting */
+#define remote_digits_after_decimal 4   /* how many digits are returned after decimal by query commands */
+
+
 // self-cal configs
 #define NOT_ENABLE_COUNT 0x01
 #define ENABLE_COUNT 0x00
@@ -272,6 +285,7 @@
 
 
 long sec_timer (void);
+unsigned long long ms_timer (void);
 
 typedef struct {
 	int PRIMARY_ADDRESS;                    /* GPIB chip's GPIB primary address */
@@ -807,6 +821,7 @@ typedef struct {
 	FlagStruct DefaultFlags;
 	TimeStruct Timers;
 	MenuStatusStruct MenuStatus;
+	int control_mode; // FIXME and all instances of control_mode
 } GlobalStruct;
 
 

@@ -5,5 +5,7 @@
 
 void Float_To_Text(int decimal_digits,float number_in, gchar** text_out);
 gboolean String_is_it_numeric(char *parameter);
+void String_Parameter_To_Text(float Float_To_Convert,int Int_To_Convert, int significant_digits,
+                             char *start_string,char *units,char *LCD_string,int show_plus_sign);
 
 #endif

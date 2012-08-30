@@ -21,6 +21,7 @@ add_executable(instr-daemon instr-daemon.c
 				nicutils.c
 				bus.c
 				monitor.c
+				menus.c
 				dummy_functions.c
 )
 add_executable(instr-client instr-client.c)
