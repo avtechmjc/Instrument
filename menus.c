@@ -7,6 +7,7 @@
 #include "dummy_functions.h"
 #include "version.h"
 #include "flash.h"
+#include "nicutils.h"
 #include <glib.h>
 
 
@@ -3413,33 +3414,20 @@ static int Submenu_Implement_Changes(void)
 
 static void Nonstd_menu_network(void)
 {
-	char ip_buf[LCD_cols+1];
-	char mac_buf[6];
-	char response[LCD_cols+1];
-	int i;
-	char model[32];
-	char serial_num[16];
+        nicinfo info;
+	if (nicutils_infofordefaultroute(&info)) {
+		gchar *response = g_strdup_printf ("MAC address: %s", info.mac);
+		LCD_write(0,0,response);
+		g_free (response);
 
-	LCD_clear();
-	/* FIXME - network info
-		if (globals.Flash.network_enabled==0) {
-			LCD_write(0,0,"This instrument does not have the");
-			LCD_write(1,0,"TCP/IP telnet access networking option");
-			LCD_write(2,0,"installed.");
-		} else {
-			pd_getaddress(0,mac_buf);
+		response = g_strdup_printf ("IP address: %s", info.ip);
+                LCD_write(1,0,response);
+                g_free (response);
 
-			sprintf(response,"MAC address: %02x:%02x:%02x:%02x:%02x:%02x",
-			        mac_buf[0], mac_buf[1], mac_buf[2], mac_buf[3], mac_buf[4], mac_buf[5]);
-			LCD_write(0,0,response);
-
-			sprintf(response,"IP address: %s",inet_ntoa(ip_buf,gethostid()));
-			LCD_write(1,0,response);
-		}
-
-		LCD_write(3,0,response);
-	*/
-	LCD_write(3,0,"Press CHANGE to continue.");
+		LCD_write(3,0,"Press CHANGE to continue.");
+        } else {
+		LCD_display_extended_message("No network found.", TRUE, FALSE);
+        }
 
 	globals.MenuStatus.Nonstd_Display=YES;
 }
