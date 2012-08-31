@@ -131,8 +131,6 @@ void queue_error_for_gpib_only(int error_num)
 }
 
 
-void queue_error_and_display_on_LCD(int error_num);
-
 void queue_error_and_display_on_LCD(int error_num)
 {
 	gchar* response = NULL;
