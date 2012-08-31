@@ -154,6 +154,7 @@
 
 
 // FIXME - eliminate fixed width variables
+// FIXME - tidy up menu global vars
 
 /* KEY MENU-JUGGLING VARIABLES - controlling what is actually shown on the display */
 
