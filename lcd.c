@@ -205,7 +205,7 @@ void LCD_write_padded_spaces(int row, int col, char *LCD_string, int width)
 		padded = g_strdup_printf ("%s%*s", LCD_string, width - in_len, "");
 	}
 
-        LCD_write(row, col, padded);
+	LCD_write(row, col, padded);
 	g_free (padded);
 }
 
