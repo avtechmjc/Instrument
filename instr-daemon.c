@@ -282,7 +282,11 @@ int main(int argc, char **argv)
 	g_signal_connect (service, "run", G_CALLBACK (handler), NULL);
 	g_signal_connect (service, "incoming", G_CALLBACK(incomingConnection), NULL);
 
-	g_main_loop_run (g_main_loop_new (NULL, FALSE));
+	GMainLoop *loop = g_main_loop_new (NULL, FALSE);
+
+	g_timeout_add (20, Menu_Check_Buttons, NULL);
+
+	g_main_loop_run (loop);
 
 	bus_shutdown();
 	free(stdinQueue);

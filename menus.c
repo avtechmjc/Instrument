@@ -2886,7 +2886,7 @@ static void Read_Keypad(int *button_port_val, int *upper_encoder_val, int *lower
 }
 
 
-gboolean Menu_Check_Buttons(void)
+GSourceFunc Menu_Check_Buttons(void)
 {
 	int error_num;
 	int button_port_val;
