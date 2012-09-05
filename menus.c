@@ -2886,7 +2886,7 @@ static void Read_Keypad(int *button_port_val, int *upper_encoder_val, int *lower
 }
 
 
-void Menu_Check_Buttons(void)
+gboolean Menu_Check_Buttons(void)
 {
 	int error_num;
 	int button_port_val;
@@ -2978,6 +2978,8 @@ void Menu_Check_Buttons(void)
 			Submenu_Service_Encoder(encoder_change);
 		}
 	}
+
+	return TRUE;
 }
 
 
