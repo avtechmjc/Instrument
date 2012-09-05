@@ -206,7 +206,6 @@ static int Submenu_Mult_Value(float mult_by);
 static void Submenu_Service_Encoder(int encoder_change);
 static void Nonstd_menu_default_rs232(void);
 static void Nonstd_menu_model_info(void);
-static void Menu_Check_Buttons(void);
 static int Submenu_Implement_Changes(void);
 static void Nonstd_menu_network(void);
 static void Read_Keypad(int *button_port_val, int *upper_encoder_val, int *lower_encoder_val);
@@ -2887,7 +2886,7 @@ static void Read_Keypad(int *button_port_val, int *upper_encoder_val, int *lower
 }
 
 
-static void Menu_Check_Buttons(void)
+void Menu_Check_Buttons(void)
 {
 	int error_num;
 	int button_port_val;
