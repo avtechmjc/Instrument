@@ -14,6 +14,10 @@
 
 #define STDIN_BUF_SIZE 1024
 
+
+static gboolean periodic_poll (void);
+
+
 int port=3333; //port to listen
 int connections=0;
 int maxConn=16; //max connections - 16
@@ -284,7 +288,7 @@ int main(int argc, char **argv)
 
 	GMainLoop *loop = g_main_loop_new (NULL, FALSE);
 
-	g_timeout_add (20, Menu_Check_Buttons, NULL);
+	g_timeout_add (20, (GSourceFunc) periodic_poll, NULL);
 
 	g_main_loop_run (loop);
 
@@ -294,4 +298,13 @@ int main(int argc, char **argv)
 
 	return 0;
 
+}
+
+
+static gboolean periodic_poll (void)
+{
+	
+	Menu_Check_Buttons ();
+
+	return TRUE;
 }
