@@ -69,4 +69,6 @@ int I2C_Self_Cal(int channel, int meas_mode, float *meas, float target_time);
 void Set_Rcl(int setting_num);
 void Set_Sav(int setting_num);
 
+void Main_update_shift_registers();
+
 #endif
