@@ -303,7 +303,7 @@ int main(int argc, char **argv)
 
 static gboolean periodic_poll (void)
 {
-	
+
 	Menu_Check_Buttons ();
 
 	return TRUE;
