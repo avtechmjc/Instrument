@@ -71,4 +71,6 @@ void Set_Sav(int setting_num);
 
 void Main_update_shift_registers();
 
+int IO_Setup_RS232(int baud, char parity, char stopbits, char databits, char handshake, char echo);
+
 #endif

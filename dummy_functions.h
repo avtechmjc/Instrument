@@ -3,8 +3,6 @@
 
 #include "globals.h"
 
-int IO_Setup_RS232();
-
 void GPIB_Set_Command_Error();
 void GPIB_Set_Query_Error();
 void GPIB_Set_Device_Dependent_Error();

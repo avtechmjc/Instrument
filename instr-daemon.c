@@ -224,6 +224,13 @@ int main(int argc, char **argv)
 
 	// FIXME - init RS232
 
+	IO_Setup_RS232(	globals.Flash.baud,
+	                globals.Flash.parity,
+	                globals.Flash.stopbits,
+	                globals.Flash.databits,
+	                globals.Flash.hardhand,
+	                globals.Flash.echo);
+
 	/* start-up delay */
 	LCD_write(3,0,"Warming up, please wait... ");
 
