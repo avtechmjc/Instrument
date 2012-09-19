@@ -311,6 +311,11 @@ int main(int argc, char **argv)
 
 static gboolean periodic_poll (void)
 {
+	if (bus_getpin (POWER_FAIL)) {
+		printf ("power fail detected\n");
+	} else {
+		printf ("power OK\n");
+	}
 
 	Menu_Check_Buttons ();
 
