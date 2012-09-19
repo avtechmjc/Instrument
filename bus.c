@@ -307,11 +307,12 @@ static int gpio_writevalue(unsigned gpio_pin, int value)
 #define GPIO3_X (3 * 32)
 
 static unsigned gpio_pins[] = {	GPIO0_X + 22,	// i.e., GPIO0_22
-				GPIO0_X + 23,
+                                GPIO0_X + 23,
                                 GPIO0_X + 26,
                                 GPIO1_X + 15,	// i.e., GPIO1_15
                                 GPIO1_X + 14,
-                                GPIO0_X + 27 };
+                                GPIO0_X + 27
+                              };
 
 
 static volatile uint8_t* extbus;
