@@ -358,6 +358,16 @@ void bus_init()
 	}
 }
 
+
+int bus_getpin(int pin)
+{
+        if (isbb) {
+                return gpio_readvalue(gpio_pins[pin]);
+        } else {
+		return 0;
+	}
+}
+
 void bus_setpin(int pin, int value)
 {
 	if (isbb) {
