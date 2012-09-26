@@ -120,8 +120,6 @@ void queue_error_from_parser(gchar** response, int error_num)
 }
 
 
-void queue_error_for_gpib_only(int error_num);
-
 void queue_error_for_gpib_only(int error_num)
 {
 	if (error_num == OK) {

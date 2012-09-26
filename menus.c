@@ -1217,7 +1217,7 @@ static void Display_Number_on_LCD(int Is_Item_Visible,int LCD_row,int LCD_col,ch
 			break;
 
 		case Show_gpib_address:
-			Submenu_Value=(float) globals.GPIB.PRIMARY_ADDRESS;
+			Submenu_Value=(float) globals.Flash.gpib_address;
 			significant_digits=0;
 			units = g_strdup("");
 			show_plus_sign=NO;

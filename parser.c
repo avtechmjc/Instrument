@@ -2715,7 +2715,7 @@ static int Go_gpib_addr_59(gchar** response, int channel, char *parameter,char *
 		break;
 
 	case query_simple:
-		return query_int (response, globals.GPIB.PRIMARY_ADDRESS);
+		return query_int (response, globals.Flash.gpib_address);
 		break;
 
 	case query_param:
