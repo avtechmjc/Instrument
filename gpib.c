@@ -583,13 +583,13 @@ static unsigned long int TNT_DATA_COUNT()
 
 static void TNT_Out(int reg, unsigned int byte)
 {
-	bus_writebyte (TNT_Port, (uint8_t) byte);
+	bus_writebyte (TNT_Port + reg, (uint8_t) byte);
 }
 
 
 static unsigned char TNT_In(int reg)
 {
-	return (unsigned char) bus_readbyte (TNT_Port);
+	return (unsigned char) bus_readbyte (TNT_Port + reg);
 }
 
 
