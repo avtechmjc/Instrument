@@ -20,6 +20,7 @@ END DESCRIPTION **********************************************************/
 #include "lcd.h"
 #include "error_utils.h"
 #include "menus.h"
+#include "gpib.h"
 
 /*** EndHeader */
 
@@ -119,8 +120,6 @@ void queue_error_from_parser(gchar** response, int error_num)
 	return;
 }
 
-
-void queue_error_for_gpib_only(int error_num);
 
 void queue_error_for_gpib_only(int error_num)
 {

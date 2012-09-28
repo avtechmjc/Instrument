@@ -25,7 +25,6 @@
 #define Octal_DACportCS_high	0x20
 #define TNT_Port		0x40
 
-#define GPMCACCESSTIME 0x07
 
 void bus_init(void); // call this before doing anything
 
