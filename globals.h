@@ -771,6 +771,8 @@ typedef struct {
 	int do_check_settings;
 	int flash_writes_suspended;
 	int force_output_fully_off;
+	int shutdown_started;
+	int flash_write_in_progress;
 } FlagStruct;
 
 

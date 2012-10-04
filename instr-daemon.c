@@ -317,6 +317,12 @@ static gboolean periodic_poll (void)
 {
 	if (bus_getpin (POWER_FAIL)) {
 
+		globals.Flags.shutdown_started = TRUE;
+
+		while (globals.Flags.flash_write_in_progress) {
+			g_usleep(1000);
+		}
+
 		LCD_clear();
 		LCD_write(0,0,"Power failed. Shutdown.");
 
