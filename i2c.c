@@ -53,7 +53,7 @@ guchar I2C_Read(gulong address)
 	int device = open(I2C_BUS, O_RDWR);
 
 	if ((device == -1) && !read_error_flagged) {
-                read_error_flagged = TRUE;
+		read_error_flagged = TRUE;
 		g_print_debug("ERROR: could not open I2C bus %s for reading\n", I2C_BUS);
 		return 0;
 	}

@@ -334,7 +334,7 @@ static gboolean periodic_poll (void)
 		write(trgfd, "s\n", 2);
 
 		// poweroff
-		system ("/usr/bin/systemctl poweroff -f");	
+		system ("/usr/bin/systemctl poweroff -f");
 	}
 
 	Menu_Check_Buttons ();
