@@ -359,10 +359,10 @@ static void initFlashValues(FlashStruct *mem)
 
 	mem->baud = 1200;
 	mem->parity = rs232_parity_none;	// no longer used
-	mem->stopbits = 1;
+	mem->stopbits = 1;			// no longer used
 	mem->databits = 8;			// no longer used
 	mem->hardhand = 1;
-	mem->echo = 1;
+	mem->echo = 1;				// no longer used
 
 	mem->on_off_used=1;
 

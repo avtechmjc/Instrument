@@ -1592,28 +1592,12 @@ static void Submenu_Display(int change_selection)
 
 		break;
 
-	case Submenu2_rs232_stopbits:
-		title = g_strdup ("Stop Bits:");
-		Submenu_max_entry=1;
-
-		Submenu_Structure[0]=mode_1bit;
-		Submenu_Structure[1]=mode_2bits;
-		break;
-
 	case Submenu2_rs232_hardhand:
 		title = g_strdup ("Handshaking:");
 		Submenu_max_entry=1;
 
 		Submenu_Structure[0]=mode_hand_hard;
 		Submenu_Structure[1]=mode_hand_off;
-		break;
-
-	case Submenu2_rs232_echo:
-		title = g_strdup ("Echo:");
-		Submenu_max_entry=1;
-
-		Submenu_Structure[0]=mode_echo_on;
-		Submenu_Structure[1]=mode_echo_off;
 		break;
 
 	case Submenu2_gpib_address:
@@ -1994,18 +1978,6 @@ static void Submenu_Display(int change_selection)
 				}
 				break;
 
-			case mode_1bit:
-				strcpy(mode_name[i],"1 bit");
-				if (globals.Flash.stopbits==1) {
-					current_operating_mode=i;
-				}
-				break;
-			case mode_2bits:
-				strcpy(mode_name[i],"2 bits");
-				if (globals.Flash.stopbits==2) {
-					current_operating_mode=i;
-				}
-				break;
 			case mode_hand_hard:
 				strcpy(mode_name[i],"Hardware");
 				if (globals.Flash.hardhand) {
@@ -2015,18 +1987,6 @@ static void Submenu_Display(int change_selection)
 			case mode_hand_off:
 				strcpy(mode_name[i],"None");
 				if (!globals.Flash.hardhand) {
-					current_operating_mode=i;
-				}
-				break;
-			case mode_echo_on:
-				strcpy(mode_name[i],"On");
-				if (globals.Flash.echo) {
-					current_operating_mode=i;
-				}
-				break;
-			case mode_echo_off:
-				strcpy(mode_name[i],"Off");
-				if (!globals.Flash.echo) {
 					current_operating_mode=i;
 				}
 				break;
@@ -2749,12 +2709,12 @@ static void Nonstd_menu_default_rs232(void)
 	Menu_Clear_Buttons();
 
 	LCD_clear(); /*0123456789012345678901234567890123456789*/
-	LCD_write(0,0,"The RS232 settings are now: 1200 baud, ");
-	LCD_write(1,0,"1 stop bit, hardware handshaking on, ");
-	LCD_write(2,0,"and echo on.");
+	LCD_write(0,0,"The RS232 settings are now: 1200 baud,");
+	LCD_write(1,0,"auto data bits / parity, 1 stop bit,");
+	LCD_write(2,0,"hardware handshaking on, echo on.");
 	LCD_write(3,0,Press_Change_Message);
 
-	IO_Setup_RS232(1200, 1, 1, 1, TRUE);
+	IO_Setup_RS232(1200, 1, TRUE);
 
 	Menu_Clear_Buttons();
 
@@ -3273,85 +3233,65 @@ static int Submenu_Implement_Changes(void)
 		globals.MenuStatus.Selected_Submenu=Submenu1_setup;
 		break;
 	case mode_1200:
-		IO_Setup_RS232(1200, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(1200, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_2400:
-		IO_Setup_RS232(2400, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(2400, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_4800:
-		IO_Setup_RS232(4800, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(4800, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_9600:
-		IO_Setup_RS232(9600, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(9600, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_19200:
-		IO_Setup_RS232(19200, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(19200, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_38400:
-		IO_Setup_RS232(38400, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(38400, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_57600:
-		IO_Setup_RS232(57600, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(57600, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_115200:
-		IO_Setup_RS232(115200, globals.Flash.stopbits, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_stopbits;
+		IO_Setup_RS232(115200, globals.Flash.hardhand, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 
-	case mode_1bit:
-		IO_Setup_RS232(globals.Flash.baud, 1, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
-		call_new_submenu=YES;
-		Submenu_Display(NO);
-		break;
-	case mode_2bits:
-		IO_Setup_RS232(globals.Flash.baud, 2, globals.Flash.hardhand, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_hardhand;
-		call_new_submenu=YES;
-		Submenu_Display(NO);
-		break;
 	case mode_hand_hard:
-		IO_Setup_RS232(globals.Flash.baud, globals.Flash.stopbits, 1, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_echo;
+		IO_Setup_RS232(globals.Flash.baud, 1, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu1_setup;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
 		break;
 	case mode_hand_off:
-		IO_Setup_RS232(globals.Flash.baud, globals.Flash.stopbits, 0, globals.Flash.echo, FALSE);
-		globals.MenuStatus.Selected_Submenu=Submenu2_rs232_echo;
+		IO_Setup_RS232(globals.Flash.baud, 0, FALSE);
+		globals.MenuStatus.Selected_Submenu=Submenu1_setup;
 		call_new_submenu=YES;
 		Submenu_Display(NO);
-		break;
-	case mode_echo_on:
-		IO_Setup_RS232(globals.Flash.baud, globals.Flash.stopbits, globals.Flash.hardhand, 1, TRUE);
-		globals.MenuStatus.Selected_Submenu=Submenu1_setup;
-		break;
-	case mode_echo_off:
-		IO_Setup_RS232(globals.Flash.baud, globals.Flash.stopbits, globals.Flash.hardhand, 0, TRUE);
-		globals.MenuStatus.Selected_Submenu=Submenu1_setup;
 		break;
 	}
 
