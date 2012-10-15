@@ -1553,7 +1553,6 @@ static void Submenu_Display(int change_selection)
 		title = g_strdup ("Baud Rate:");
 		Submenu_max_entry=7;
 
-		// FIXME: generate structure from valid baud rate list
 		Submenu_Structure[0]=mode_1200;
 		Submenu_Structure[1]=mode_2400;
 		Submenu_Structure[2]=mode_4800;
