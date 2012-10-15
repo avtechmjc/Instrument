@@ -3,6 +3,7 @@
 #include "flash.h"
 #include "error_utils.h"
 #include "bus.h"
+#include <glib.h>
 
 
 /* TNT Configuration --------------------------------------------------------*/
@@ -770,11 +771,17 @@ static void TNT_Holdoff_off()
 }
 
 
-int GPIB_send_query_response(char *out_buffer)
+int GPIB_send_query_response(char *in_string)
 {
 	if (!globals.HWDetect.gpib) {
 		return OK;
 	}
+
+	if (GPIB_response_already_pending()) { /* if MAV already, data will be lost. Set QYE bit in STB. */
+		queue_error_for_gpib_only(query_error_interrupted);
+	}
+	
+	gchar *out_buffer = g_strdup_printf ("%s\n", in_string);
 
 	/* message must be available if this function has been called */
 
