@@ -1489,8 +1489,8 @@ static void Submenu_Display(int change_selection)
 			Submenu_Structure[0]=mode_go_to_local;
 			Submenu_Structure[1]=mode_exit_normal_submenu;
 		} else {
-                        Submenu_max_entry=0;
-                        Submenu_Structure[0]=mode_exit_normal_submenu;
+			Submenu_max_entry=0;
+			Submenu_Structure[0]=mode_exit_normal_submenu;
 		}
 		break;
 

@@ -349,7 +349,7 @@ static gboolean periodic_poll (void)
 		}
 	}
 	GPIB_check_for_device_clear_signal();
-	
+
 	Update_Main_Menu_If_Visible();
 
 	return TRUE;

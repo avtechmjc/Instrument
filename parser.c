@@ -3640,7 +3640,7 @@ static int Go_sys_pwd_92(gchar** response, int channel, char *parameter,int comm
 			error_num = change_password (old_password, new_password);
 		}
 
-                g_free (new_password);
+		g_free (new_password);
 		g_free (old_password);
 		return error_num;
 

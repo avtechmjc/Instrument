@@ -4566,7 +4566,8 @@ int IO_Setup_RS232(int baud, char hardhand, gboolean update_flash)
 	return OK;
 }
 
-int change_password (gchar *old_password, gchar *new_password) {
+int change_password (gchar *old_password, gchar *new_password)
+{
 
 	gboolean old_valid = TRUE;
 
@@ -4577,7 +4578,7 @@ int change_password (gchar *old_password, gchar *new_password) {
 	// only happens when resetting the password to the default.
 	if (old_password != NULL) {
 		printf ("verifying old password: %s\n", old_password); //FIXME with real function
-		// check, and set old_valid = FALSE if the password check fails	
+		// check, and set old_valid = FALSE if the password check fails
 	}
 
 	if (old_valid == TRUE) {
