@@ -345,11 +345,12 @@ static gboolean periodic_poll (void)
 	GPIB_check_for_device_clear_signal();
 	if (GPIB_check_for_messages(globals.Registers.gpib_buffer)) {
 		if (GPIB_handle_new_input(globals.Registers.gpib_buffer)) {
-			// FIXME check_for_ctrl_mode_changes();
 			Parser_main(globals.Registers.gpib_buffer, 0, NULL, NULL);
 		}
 	}
 	GPIB_check_for_device_clear_signal();
+	
+	Update_Main_Menu_If_Visible();
 
 	return TRUE;
 }

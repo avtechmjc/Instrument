@@ -116,7 +116,7 @@ void queue_error_from_parser(gchar** response, int error_num)
 	}
 
 	queue_error_and_get_text(response, error_num);
-	Menu_Refresh();
+	Show_Main_Menu();
 	return;
 }
 
