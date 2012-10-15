@@ -248,7 +248,7 @@ int main(int argc, char **argv)
 	I2C_Setup_Monitor();
 
 	Main_Rst();
-	Menu_Update_Display();
+	Show_Main_Menu();
 
 	// FIXME - self-cal here - or in thread beside user sessions?
 

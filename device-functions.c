@@ -1796,7 +1796,7 @@ int Set_Dly_Shr_Nom(int channel,int calibration_point_number)
 
 	Main_update_shift_registers();
 
-	Menu_Update_Display();
+	Show_Main_Menu();
 
 	return OK;
 }
@@ -2055,7 +2055,7 @@ int Set_Cal_Nom(int channel,int calibration_point_number,int parameter, float *n
 	Set_Mux(true_channel);
 
 	Main_update_shift_registers();
-	Menu_Update_Display();
+	Show_Main_Menu();
 
 	/* re-enable error-checking */
 	globals.Flash.fully_programmed=All_Programmed;
@@ -2234,7 +2234,7 @@ int Set_VI_Cal_Pnt(int parameter,int channel,int calibration_point_number,float 
 	Set_Cal_Nom(channel,calibration_point_number,parameter,NULL);
 
 	Main_update_shift_registers();
-	Menu_Update_Display();
+	Show_Main_Menu();
 
 	eprom_loc = (char *) (&pwl_amp[index]) - (char *) &(globals.Flash.flash_start);
 	writeUserBlock(&globals.Flash, eprom_loc, sizeof(nom_ampl));
@@ -2397,7 +2397,7 @@ int Set_VI_Del_Cal(int parameter,int channel,int calibration_point_number)
 	Set_Offset(0,0,0,0,channel,0.0);
 	Main_update_shift_registers();
 
-	Menu_Update_Display();
+	Show_Main_Menu();
 
 	eprom_loc = (char *) pointer_short1 - (char *) &(globals.Flash.flash_start);
 	writeUserBlock(&globals.Flash, eprom_loc, size_of_short1);
@@ -4182,7 +4182,7 @@ int do_full_self_cal(CalStruct *caldata)
 	LCD_write(2,0,"More details are provided by \"cal?\"");
 	g_usleep (3e6);
 
-	Menu_Update_Display();
+	Show_Main_Menu();
 
 	diff_timer = sec_timer() - start_timer;
 

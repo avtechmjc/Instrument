@@ -1087,7 +1087,7 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 	a chance to press "Go To Local" to override control */
 
 	if (!is_query && !(globals.MenuStatus.Selected_Submenu==Submenu1_rem_loc && globals.MenuStatus.Type_Of_Menu==Submenu_On)) {
-		Menu_Update_Display();
+		Show_Main_Menu();
 	}
 
 	/* re-run error_check to update min/max values based on actual settings, not proposed settings */

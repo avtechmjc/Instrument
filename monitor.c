@@ -243,7 +243,7 @@ int I2C_Check_Monitors(void)
 	}
 
 	if (update_display) {
-		Menu_Update_Display();
+		Show_Main_Menu();
 	}
 
 	return OK;
