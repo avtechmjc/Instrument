@@ -1,10 +1,16 @@
 cmake_minimum_required(VERSION 2.8)
 project(Instrument)
-
+include(FindPkgConfig)
 set(CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 find_package(Glib)
 find_package(GIO)
 find_package(Mhash)
+
+pkg_check_modules(LIBUSER REQUIRED libuser)
+add_definitions(${LIBUSER_CFLAGS})
+link_libraries(${LIBUSER_LDFLAGS})
+link_libraries(-lpam)
+
 include_directories(${GLIB_PKG_INCLUDE_DIRS})
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -funsigned-char -Wall")
 add_executable(instr-daemon instr-daemon.c 
