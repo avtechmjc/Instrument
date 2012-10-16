@@ -157,9 +157,6 @@
 #define Show_avrq_ampl 1900
 
 
-// FIXME - eliminate fixed width variables
-// FIXME - tidy up menu global vars
-
 /* KEY MENU-JUGGLING VARIABLES - controlling what is actually shown on the display */
 
 int menu_cursor_pos;
@@ -1218,7 +1215,6 @@ static void Submenu_Display(int change_selection)
 	int i;
 	int channel;
 
-	// FIXME - check for redundant clearing
 	if (    (globals.MenuStatus.Type_Of_Menu != Submenu_On) ||
 	                (globals.MenuStatus.Error_Screen == YES) ||
 	                (globals.MenuStatus.Nonstd_Display == YES) ||
@@ -2733,6 +2729,8 @@ static void Read_Keypad(int *button_port_val, int *upper_encoder_val, int *lower
 #define Over_Temp 0x10			/* over-temperature */
 #define Over_Volt 0x20			/* over-voltage */
 #define Over_Other 0x40			/* over-other */
+
+// FIXME - alarm detection not working?
 
 	int new_button_state;
 

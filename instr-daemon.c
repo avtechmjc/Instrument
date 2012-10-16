@@ -340,8 +340,6 @@ static gboolean periodic_poll (void)
 
 	Menu_Check_Buttons ();
 
-	// FIXME - gpib input - should have it's own thread?
-	//
 	GPIB_check_for_device_clear_signal();
 	if (GPIB_check_for_messages(globals.Registers.gpib_buffer)) {
 		if (GPIB_handle_new_input(globals.Registers.gpib_buffer)) {
