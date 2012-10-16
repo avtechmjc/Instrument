@@ -4543,6 +4543,12 @@ void Main_update_shift_registers()
 	/* save relay data for comparision next time */
 	globals.Registers.last_relay_driver_settings[0]=globals.Registers.shift_reg_out[2];
 	globals.Registers.last_relay_driver_settings[1]=globals.Registers.shift_reg_out[3];
+
+	// reset update sensors
+	globals.Changes.update_os = 0;
+        globals.Changes.update_amp = 0;
+        globals.Changes.update_zout = 0;
+        globals.Changes.update_load = 0;
 }
 
 
