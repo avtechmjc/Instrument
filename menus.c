@@ -250,8 +250,8 @@ static int Menu_Is_Item_Visible(int LCD_entry)
 void Update_Main_Menu_If_Visible(void)
 {
 	if (	(globals.MenuStatus.Type_Of_Menu == Main_Menu_On) &&
-            	(globals.MenuStatus.Error_Screen == NO) &&
-		(globals.MenuStatus.Nonstd_Display == NO)) {
+	                (globals.MenuStatus.Error_Screen == NO) &&
+	                (globals.MenuStatus.Nonstd_Display == NO)) {
 		Show_Main_Menu();
 	}
 }
