@@ -267,8 +267,6 @@ int main(int argc, char **argv)
 
 	// FIXME - need auto-timer output-off somewhere - launch event from set_output?
 
-	// FIXME - when do update_ vars get reset
-
 	//register stdin channel
 	stdinChannel = g_io_channel_unix_new(0);
 	if(stdinChannel == NULL) {
