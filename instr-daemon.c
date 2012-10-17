@@ -194,6 +194,7 @@ int main(int argc, char **argv)
 	GIOChannel* stdinChannel = NULL;
 
 	g_type_init ();
+	g_thread_init (NULL);
 
 	bus_init();
 

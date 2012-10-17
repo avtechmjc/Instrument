@@ -4462,6 +4462,9 @@ void Set_Sav(int setting_num)
 
 void Main_update_shift_registers()
 {
+	static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
+	g_static_mutex_lock (&mutex);
+
 	/* send MSB first, LSB last */
 	/* send highest # SR first */
 
@@ -4549,6 +4552,8 @@ void Main_update_shift_registers()
 	globals.Changes.update_amp = 0;
 	globals.Changes.update_zout = 0;
 	globals.Changes.update_load = 0;
+
+	g_static_mutex_unlock (&mutex);
 }
 
 

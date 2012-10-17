@@ -528,13 +528,16 @@ void get_error_text(gchar **response, int error_num)
 
 int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 {
+	static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
+	g_static_mutex_lock (&mutex);
 
 	float max_duty_high_ampl,max_duty_low_ampl,max_duty_this_ampl;
 	float ampl_fixed_max_duty;
 	float temp;
 	float duty_scale;
 	float duty_cycle;
-	int report_error;
+	int report_error = OK;
+	gboolean early_quit = FALSE;
 
 	int i;
 	int num_of_chan;
@@ -640,29 +643,33 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 	}
 
 
-	report_error=OK;
-
-	for (i=0; i<num_of_chan; ++i) {
+	for (i=0; (i<num_of_chan) && !early_quit; ++i) {
 		/* Must be changing a setting */
 		globals.Timers.last_activity_at[i] = sec_timer ();
 
 		/* ignore errors if it is in programming mode */
 		if (globals.Flash.fully_programmed != All_Programmed) {
-			return OK;
+			early_quit = TRUE;
+			break;
 		}
 
 		if (globals.Flags.do_check_settings==NO) {
-			return OK;
+			early_quit = TRUE;
+			break;
 		}
 
 		/* check for settings that would cause divide-by-zero errors in the error-checking routine */
 		if (ChannelStateToTest[i].frequency<smallest_allowed_number) {
-			return freq_lower_limit;
+			early_quit = TRUE;
+			report_error = freq_lower_limit;
+			break;
 		}
 
 		if (ChannelStateToTest[i].pw<smallest_allowed_number
 		                && globals.Flash.min_pw[i]>0.0) {
-			return pw_lower_limit;
+			early_quit = TRUE;
+			report_error = pw_lower_limit;
+			break;
 		}
 
 		/* calculate maximum duty cycle based on amplitude and load, for later use */
@@ -1420,6 +1427,8 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 
 		/* --- done all per-channel checking ---- */
 	}
+
+	g_static_mutex_unlock (&mutex);
 
 	return report_error;
 
