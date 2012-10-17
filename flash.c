@@ -14,8 +14,8 @@
 #include <mhash.h>
 #include <glib.h>
 
-#define MAINFILE "/root/mem->copy"
-#define BACKUPFILE "/root/mem->bup"
+#define MAINFILE "/root/flash.copy"
+#define BACKUPFILE "/root/flash.bup"
 
 #define PERSIST_ERR_COULDNTREADHDR 1
 #define PERSIST_ERR_HDRLENMISMATCH 2
