@@ -2335,7 +2335,8 @@ static int Go_delay_test58(gchar** response, int channel, char *parameter,char *
 			return status;
 		}
 		globals.ChannelState[channel].test_delay_mode=on_off;
-		return Set_Mux(channel);
+		Set_Mux(channel);
+		return OK;
 		break;
 
 	default:
