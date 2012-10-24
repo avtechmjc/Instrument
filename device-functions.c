@@ -4111,7 +4111,7 @@ int do_full_self_cal(CalStruct *caldata)
 	globals.Flash.self_cal_typical_time_min = (int) (diff_timer / 60);
 	globals.Flash.self_cal_typical_time_sec = (int) (diff_timer % 60);
 
-	// FIXME - cpp buffer error, do to evil fixed-length strings
+	// FIXME - cpp buffer error, due to evil fixed-length strings
 	sprintf(string,"Completed in %d minutes and %d seconds\r\n", globals.Flash.self_cal_typical_time_min, globals.Flash.self_cal_typical_time_sec);
 	strcat (caldata->response, string);
 
