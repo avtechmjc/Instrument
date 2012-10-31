@@ -3193,7 +3193,7 @@ static int Parse_chan_list(int channel,char *parameter,int *primary_selected, in
 	int *value_pointer;
 
 #define PARSE_MAX_STRING 20
-	char temp[PARSE_MAX_STRING+1];
+	char temp[PARSE_MAX_STRING+1];	// FIXME
 
 	if (*response) {
 		*response[0]=0;
