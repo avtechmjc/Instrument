@@ -130,7 +130,7 @@ void String_Parameter_To_Text(float Float_To_Convert, int significant_digits,
 
 		/* -- FINISH UP -- */
 
-		
+
 		/* -- CHECK FOR TERMINATING DECIMAL POINT -- */
 		int len = strlen(out_gstr->str);
 		if (out_gstr->str[len-1]=='.') {
