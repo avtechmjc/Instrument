@@ -369,9 +369,7 @@ void bus_init()
 
 	if (!globals.HWDetect.beaglebone) {
 		printf("This doesn't seem to be a beaglebone.. bus stuff disabled!\n");
-	}
-
-	if (globals.HWDetect.beaglebone) {
+	} else {
 		gpmc_setup();
 
 		extbus = (uint8_t*) util_mapmemoryblock(0x01000000, 0x100);

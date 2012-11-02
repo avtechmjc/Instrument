@@ -783,6 +783,10 @@ void Parser_main (char *raw_in, int interactive_terminal, void(*cbfunc)(gpointer
 
 		units_found = Parser_get_unit(&parameter,&units);
 
+		if (!globals.Flags.startup_complete) {
+			error_num=Startup_Not_Finished;
+		}
+
 		if (!error_num) {
 			command_type=(is_query<<2) | (parameter_found?2:0) | units_found;
 

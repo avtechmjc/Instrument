@@ -60,6 +60,7 @@ void set_gpib_error_flags (int error_num)
 	case Soft_Limit_Exceeded:
 	case SelfCalError:
 	case NetworkNotFound:
+	case Startup_Not_Finished:
 		GPIB_Set_Device_Dependent_Error();
 		break;
 	default:
@@ -518,6 +519,10 @@ void get_error_text(gchar **response, int error_num)
 	case ThisShouldntHappen:
 		format_error_text(response,-200,"Invalid execution path. Programming error.");
 		break;
+
+	case Startup_Not_Finished:
+                format_error_text(response,-300,"Not ready for commands yet. Still booting up.");
+                break;
 
 	default:
 		format_error_text(response,-200,"Specific problem unknown.");
