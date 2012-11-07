@@ -438,7 +438,7 @@ static void initFlashValues(FlashStruct *mem)
 
 						mem->period_pwl_time[i][j][k][m]=(47e-9*power_of_ten)+41e-9;
 						mem->pw_pwl_time[i][j][k][m]=(6e-9*power_of_ten)+5e-9;
-						mem->delay_pwl_time[i][j][k][m]=(6e-9*power_of_ten)+7.6e-9;
+						mem->delay_pwl_time[i][j][k][m]=(6e-9*power_of_ten)+10e-9;
 						mem->burst_pwl_time[i][j][k][m]=(22e-9*power_of_ten)+25e-9;
 					} else if (m==1) {
 						temp_int_pw_dly=dac_max/2.15;
@@ -446,7 +446,7 @@ static void initFlashValues(FlashStruct *mem)
 
 						mem->period_pwl_time[i][j][k][m]=(100e-9*power_of_ten)+50e-9;
 						mem->pw_pwl_time[i][j][k][m]=(14e-9*power_of_ten)+10e-9;
-						mem->delay_pwl_time[i][j][k][m]=(14e-9*power_of_ten)+17e-9;
+						mem->delay_pwl_time[i][j][k][m]=(14e-9*power_of_ten)+30e-9;
 						mem->burst_pwl_time[i][j][k][m]=(33e-9*power_of_ten)+10e-9;
 					} else if (m==2) {
 						temp_int_pw_dly=dac_max/4.6;
@@ -454,7 +454,7 @@ static void initFlashValues(FlashStruct *mem)
 
 						mem->period_pwl_time[i][j][k][m]=(230e-9*power_of_ten)+100e-9;
 						mem->pw_pwl_time[i][j][k][m]=(28e-9*power_of_ten)+20e-9;
-						mem->delay_pwl_time[i][j][k][m]=(28e-9*power_of_ten)+30e-9;
+						mem->delay_pwl_time[i][j][k][m]=(28e-9*power_of_ten)+60e-9;
 						mem->burst_pwl_time[i][j][k][m]=(50e-9*power_of_ten)+10e-9;
 
 					} else if (m==3) {
@@ -462,8 +462,8 @@ static void initFlashValues(FlashStruct *mem)
 						temp_int_prf=dac_min;
 
 						mem->period_pwl_time[i][j][k][m]=(470e-9*power_of_ten)+160e-9;
-						mem->pw_pwl_time[i][j][k][m]=(60e-9*power_of_ten)+40e-9;
-						mem->delay_pwl_time[i][j][k][m]=(60e-9*power_of_ten)+40e-9;
+						mem->pw_pwl_time[i][j][k][m]=(70e-9*power_of_ten)+40e-9;
+						mem->delay_pwl_time[i][j][k][m]=(70e-9*power_of_ten)+90e-9;
 						mem->burst_pwl_time[i][j][k][m]=(110e-9*power_of_ten)+10e-9;
 					} else {
 						temp_int_pw_dly=0;
