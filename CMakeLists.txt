@@ -29,6 +29,7 @@ add_executable(instr-daemon instr-daemon.c
 				monitor.c
 				menus.c
 				gpib.c
+				dds.c
 )
 add_executable(instr-client instr-client.c)
 
