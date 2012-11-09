@@ -521,8 +521,8 @@ void get_error_text(gchar **response, int error_num)
 		break;
 
 	case Startup_Not_Finished:
-                format_error_text(response,-300,"Not ready for commands yet. Still booting up.");
-                break;
+		format_error_text(response,-300,"Not ready for commands yet. Still booting up.");
+		break;
 
 	default:
 		format_error_text(response,-200,"Specific problem unknown.");
