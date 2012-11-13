@@ -4058,8 +4058,9 @@ int do_full_self_cal(CalStruct *caldata)
 
 	while ((sec_timer() - globals.Timers.startup_timer_value) < (long)globals.Flash.self_cal_pause) {
 		/*0123456789012345678901234567890123456789*/
-		sprintf (string, "Min warm-up is %ds, on for %lds.", globals.Flash.self_cal_pause, sec_timer() - globals.Timers.startup_timer_value);
+		string = g_strdup_printf ("Min warm-up is %ds, on for %lds.", globals.Flash.self_cal_pause, sec_timer() - globals.Timers.startup_timer_value);
 		LCD_write(3,0,string);
+		g_free (string);
 		g_usleep (2e5);
 	}
 
