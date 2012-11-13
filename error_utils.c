@@ -61,6 +61,7 @@ void set_gpib_error_flags (int error_num)
 	case SelfCalError:
 	case NetworkNotFound:
 	case Startup_Not_Finished:
+	case Cal_In_Progress:
 		GPIB_Set_Device_Dependent_Error();
 		break;
 	default:
@@ -523,6 +524,10 @@ void get_error_text(gchar **response, int error_num)
 	case Startup_Not_Finished:
 		format_error_text(response,-300,"Not ready for commands yet. Still booting up.");
 		break;
+
+	case Cal_In_Progress:
+		format_error_text(response,-300,"Calibration in progress. Turn off instrument to cancel.");
+                break;
 
 	default:
 		format_error_text(response,-200,"Specific problem unknown.");
