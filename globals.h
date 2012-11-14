@@ -304,7 +304,7 @@ typedef struct {
 	float avg_change;
 	int total_errors;
 	float total_max_change;
-	char response[max_output_length];
+	GString *response;
 } CalStruct;
 
 
