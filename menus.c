@@ -262,7 +262,7 @@ void Show_Main_Menu(void)
 
 	if (!globals.Sys.startup_complete) return;
 
-	GStaticMutex mutex = G_STATIC_MUTEX_INIT;
+	static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
 	g_static_mutex_lock (&mutex);	// can be triggered simultaneously by local or remote users
 
 	GString *menu_string = g_string_new ("");
