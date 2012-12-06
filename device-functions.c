@@ -750,9 +750,11 @@ int Set_Double(int channel,int new_setting)
 	}
 
 	if (new_setting == double_off) {
-		globals.Registers.shift_reg_out[0] &= 0xdf;	 /* turn double-pulse off */
+		globals.Registers.shift_reg_out[0] &= 0xdf;	// turn double-pulse off
+		Ctrl_PRF_Limiter (1);				// normal prf limiting
 	} else {
-		globals.Registers.shift_reg_out[0] |= 0x20;		/* turn double-pulse on */
+		globals.Registers.shift_reg_out[0] |= 0x20;	// turn double-pulse on
+		Ctrl_PRF_Limiter (0);				// disable prf limiter
 	}
 
 	globals.ChannelState[channel].double_pulse=new_setting;
