@@ -768,6 +768,10 @@ typedef struct {
 } TimeStruct;
 
 
+// maximum number of ssh/getty sessions.
+// same as max number of vxi sessions
+#define MAX_SESSIONS 8
+
 typedef struct {
 	int terminal_connections;
 	int vxi_connections;
