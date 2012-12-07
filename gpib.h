@@ -20,7 +20,7 @@ void GPIB_clear_events ();
 unsigned int GPIB_get_ESR ();
 unsigned int GPIB_get_SRE ();
 unsigned int GPIB_get_ESE ();
-unsigned int GPIB_get_STB ();
+unsigned int GPIB_and_VXI_get_STB ();
 void GPIB_set_ESR (unsigned int byte,int operation);
 void GPIB_set_SRE (unsigned int byte,int operation);
 void GPIB_set_ESE (unsigned int byte,int operation);

@@ -295,8 +295,10 @@ void TNT_4882_Status(int status_register,unsigned int byte,int operation)
 	set_srq = (MR_4882_status[STB]&MR_4882_status[SRE])? TRUE : FALSE;
 
 	if(set_srq) {					// If SRQ desired
+		globals.Remote.vxi_service_request = 1;
 		TNT_Out(R_auxmr,F_reqt);		// Set request true
 	} else {
+		globals.Remote.vxi_service_request = 0;
 		TNT_Out(R_auxmr,F_reqf);		// Set request false
 	}
 
@@ -977,7 +979,7 @@ unsigned int GPIB_get_ESE ()
 }
 
 
-unsigned int GPIB_get_STB ()
+unsigned int GPIB_and_VXI_get_STB ()
 {
 	if (!globals.HWDetect.gpib) {
 		return 0;
