@@ -1471,8 +1471,7 @@ static void Submenu_Display(int change_selection)
 
 		break;
 
-	case Submenu1_rem_loc:   //0123456789012345678901234567890123456789
-		title = g_strdup ("GPIB interface already in local mode.");
+	case Submenu1_rem_loc:
 
 		if (globals.Remote.mode == (RM_REM | RM_NOT_LOCK)) {
 			Submenu_max_entry=1;
@@ -1481,6 +1480,7 @@ static void Submenu_Display(int change_selection)
 			Submenu_Structure[1]=mode_exit_normal_submenu;
 		} else {
 			Submenu_max_entry=0;
+			title = g_strdup ("GPIB interface already in local mode.");
 			Submenu_Structure[0]=mode_exit_normal_submenu;
 		}
 		break;
