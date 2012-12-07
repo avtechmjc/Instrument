@@ -13,7 +13,9 @@ GlobalStruct globals = {
 	.Registers.last_relay_driver_settings[1] = -1,
 	.Registers.last_relay_driver_settings[2] = -1,
 
-	.Registers.gpib_buffer[0] = 0
+	.Registers.gpib_buffer[0] = 0,
+
+	.4882Locks.locked_network_server = NO_SERVER_LOCKED
 };
 
 
