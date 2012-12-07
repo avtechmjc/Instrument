@@ -769,7 +769,8 @@ typedef struct {
 
 
 typedef struct {
-	int connections;
+	int terminal_connections;
+	int vxi_connections;
 	int mode;
 } RemoteStruct;
 
