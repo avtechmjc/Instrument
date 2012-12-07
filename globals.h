@@ -275,7 +275,7 @@ typedef struct {
 	int ques_enable_register;       /* for stat:enable command */
 	int avrq_reg;
 	int last_rise_time_relay_setting;
-	char gpib_buffer[max_gpib_input_length];
+	char gpib_input_buffer[max_gpib_input_length];
 } HWregStruct;
 
 
