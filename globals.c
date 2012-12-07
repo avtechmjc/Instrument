@@ -15,7 +15,7 @@ GlobalStruct globals = {
 
 	.Registers.gpib_buffer[0] = 0,
 
-	.4882Locks.locked_network_server = NO_SERVER_LOCKED
+	.VxiLocks.locked_network_server = NO_SERVER_LOCKED
 };
 
 

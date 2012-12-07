@@ -799,7 +799,7 @@ typedef struct {
 	MenuStatusStruct MenuStatus;
 	RemoteStruct Remote;
 	HWDetectStruct HWDetect;
-	LockStruct 4882Locks;
+	LockStruct VxiLocks;
 } GlobalStruct;
 
 
