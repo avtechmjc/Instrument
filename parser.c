@@ -588,11 +588,9 @@ static int Parser_get_unit(char **parameter, char **units)
 
 static gchar* regex_replace (gchar* in_string, gchar* regex_string, gchar* replace_with)
 {
-	GRegex *regex = g_regex_new (regex_string, 0, 0, NULL);
-	gchar *out = g_regex_replace_literal (regex, in_string, -1, 0, replace_with, 0, NULL);
-	g_regex_unref (regex);
-	return out;
+	return conditional_regex_replace (TRUE, in_string, regex_string, replace_with);
 }
+
 
 static gchar* filter_input (gchar *raw_in)
 {
