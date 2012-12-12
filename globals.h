@@ -776,7 +776,8 @@ typedef struct {
 	int terminal_connections;
 	int vxi_connections;
 	int vxi_service_request;
-	int mode;
+	int gpib_remote;
+	int gpib_lock;
 } RemoteStruct;
 
 
