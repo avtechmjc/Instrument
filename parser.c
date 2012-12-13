@@ -1385,8 +1385,6 @@ static int Handle_Units(float *mult,char *units, char *in_base)
 		base = g_strdup ("%");
 		prefix[len_all - 1] = 0;
 	} else if (strcmp(prefix+pos,base)) {
-		g_free (base);
-		g_free (prefix);
 		errornum = UnknownUnits;
 	} else {
 		prefix[pos]=0;
