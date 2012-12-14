@@ -693,6 +693,11 @@ typedef struct {
 
 	char use_high_ampl_ranges_for_high_pw_ranges[max_channels];	/* addr 10066 - for AVMP-4 */
 
+	char couple_first_N_pw_ranges_to_ampl_ranges[max_channels];	// addr 10068
+									// for example, if N = 2 (as for AVR-E3-B-R5-N-M5)
+									//		PG A = pw range  0, ampl range 0
+									//		PG B = pw range  1, ampl range 1
+									//		PG C = pw range 2+, ampl range 2
 	char spare_end;
 
 	char flash_end;
