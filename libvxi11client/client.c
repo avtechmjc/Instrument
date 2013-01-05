@@ -14,5 +14,9 @@ int main() {
 	vxi11_unlock();
 	vxi11_remote();
 	vxi11_local();
+	vxi11_readstatusbyte();
+	vxi11_create_intr_chan();
+	vxi11_destroy_intr_chan();
+	vxi11_docmd();
 	vxi11_close();
 }
