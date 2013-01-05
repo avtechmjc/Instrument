@@ -285,6 +285,7 @@ int main(int argc, char **argv)
 	g_timeout_add (20, (GSourceFunc) periodic_poll, NULL);
 	g_timeout_add (100, (GSourceFunc) finish_boot, NULL);
 
+	vxi_main ();
 	g_main_loop_run (loop);
 
 	bus_shutdown();
