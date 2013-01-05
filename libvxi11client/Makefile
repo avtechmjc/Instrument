@@ -19,3 +19,8 @@ vxi11_xdr.o: vxi11_xdr.c
 
 clean:
 	-rm *.o client
+	-rm -rf VXI11-Client
+
+perl:
+	-rm -rf VXI11-Client
+	h2xs -M vxi11 -x -n VXI11::Client libvxi11client.h	
