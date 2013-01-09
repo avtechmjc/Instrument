@@ -59,12 +59,12 @@ int vxi11_open(char* address, char* device) {
  * read the status byte of the connected server
  */
 
-int vxi11_readstatusbyte() {
+int vxi11_readstatusbyte(bool waitforlock) {
 	if (clnt == NULL)
 		return 0;
 
-	Device_GenericParms params = { .lid = link, .flags = 0x0, .lock_timeout = VXI11_DEFAULT_TIMEOUT, .io_timeout =
-			VXI11_DEFAULT_TIMEOUT };
+	Device_GenericParms params = { .lid = link, .flags = vxi11_generateflags(waitforlock, false, false), .lock_timeout =
+			VXI11_DEFAULT_TIMEOUT, .io_timeout = VXI11_DEFAULT_TIMEOUT };
 	Device_ReadStbResp* resp = device_readstb_1(&params, clnt);
 
 	if (resp != NULL && resp->error == 0)
@@ -122,12 +122,13 @@ int vxi11_read(char* buffer, unsigned int bufferlen, bool waitlock, bool termchr
  *
  */
 
-int vxi11_docmd(unsigned long cmd) {
+int vxi11_docmd(unsigned long cmd, bool waitforlock) {
 	if (clnt == NULL)
 		return 0;
 
-	Device_DocmdParms params = { .lid = link, .flags = 0x0, .io_timeout = VXI11_DEFAULT_TIMEOUT, .lock_timeout =
-			VXI11_DEFAULT_TIMEOUT, .cmd = cmd, .network_order = 0, .datasize = 0 };
+	Device_DocmdParms params =
+			{ .lid = link, .flags = vxi11_generateflags(waitforlock, false, false), .io_timeout = VXI11_DEFAULT_TIMEOUT,
+					.lock_timeout = VXI11_DEFAULT_TIMEOUT, .cmd = cmd, .network_order = 0, .datasize = 0 };
 
 	params.data_in.data_in_len = 0;
 	params.data_in.data_in_val = NULL;
@@ -145,12 +146,12 @@ int vxi11_docmd(unsigned long cmd) {
  * trigger the connected device
  */
 
-int vxi11_trigger() {
+int vxi11_trigger(bool waitforlock) {
 	if (clnt == NULL)
 		return 0;
 
-	Device_GenericParms params = { .lid = link, .flags = 0x0, .lock_timeout = VXI11_DEFAULT_TIMEOUT, .io_timeout =
-			VXI11_DEFAULT_TIMEOUT };
+	Device_GenericParms params = { .lid = link, .flags = vxi11_generateflags(waitforlock, false, false), .lock_timeout =
+			VXI11_DEFAULT_TIMEOUT, .io_timeout = VXI11_DEFAULT_TIMEOUT };
 	Device_Error* error = device_trigger_1(&params, clnt);
 
 	if (error->error == 0)
@@ -163,11 +164,11 @@ int vxi11_trigger() {
  * clear the connected device
  */
 
-int vxi11_clear() {
+int vxi11_clear(bool waitforlock) {
 	if (clnt == NULL)
 		return 0;
-	Device_GenericParms params = { .lid = link, .flags = 0x0, .lock_timeout = VXI11_DEFAULT_TIMEOUT, .io_timeout =
-			VXI11_DEFAULT_TIMEOUT };
+	Device_GenericParms params = { .lid = link, .flags = vxi11_generateflags(waitforlock, false, false), .lock_timeout =
+			VXI11_DEFAULT_TIMEOUT, .io_timeout = VXI11_DEFAULT_TIMEOUT };
 	Device_Error* error = device_clear_1(&params, clnt);
 	if (error != NULL && error->error == 0)
 		return 1;
@@ -181,11 +182,11 @@ int vxi11_clear() {
  * remote the connected device
  */
 
-int vxi11_remote() {
+int vxi11_remote(bool waitforlock) {
 	if (clnt == NULL)
 		return 0;
-	Device_GenericParms params = { .lid = link, .flags = 0x0, .lock_timeout = VXI11_DEFAULT_TIMEOUT, .io_timeout =
-			VXI11_DEFAULT_TIMEOUT };
+	Device_GenericParms params = { .lid = link, .flags = vxi11_generateflags(waitforlock, false, false), .lock_timeout =
+			VXI11_DEFAULT_TIMEOUT, .io_timeout = VXI11_DEFAULT_TIMEOUT };
 	Device_Error* error = device_remote_1(&params, clnt);
 	if (error != NULL && error->error == 0)
 		return 1;
@@ -199,11 +200,11 @@ int vxi11_remote() {
  * local the connected device
  */
 
-int vxi11_local() {
+int vxi11_local(bool waitforlock) {
 	if (clnt == NULL)
 		return 0;
-	Device_GenericParms params = { .lid = link, .flags = 0x0, .lock_timeout = VXI11_DEFAULT_TIMEOUT, .io_timeout =
-			VXI11_DEFAULT_TIMEOUT };
+	Device_GenericParms params = { .lid = link, .flags = vxi11_generateflags(waitforlock, false, false), .lock_timeout =
+			VXI11_DEFAULT_TIMEOUT, .io_timeout = VXI11_DEFAULT_TIMEOUT };
 	Device_Error* error = device_local_1(&params, clnt);
 	if (error != NULL && error->error == 0)
 		return 1;
@@ -217,10 +218,11 @@ int vxi11_local() {
  * lock the connected device
  */
 
-int vxi11_lock() {
+int vxi11_lock(bool waitforlock) {
 	if (clnt == NULL)
 		return 0;
-	Device_LockParms params = { .lid = link, .flags = 0x0, .lock_timeout = VXI11_DEFAULT_TIMEOUT };
+	Device_LockParms params = { .lid = link, .flags = vxi11_generateflags(waitforlock, false, false), .lock_timeout =
+			VXI11_DEFAULT_TIMEOUT };
 	Device_Error* error = device_lock_1(&params, clnt);
 	if (error != NULL && error->error == 0)
 		return 1;
