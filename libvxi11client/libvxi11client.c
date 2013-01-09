@@ -41,7 +41,7 @@ int vxi11_open(char* address, char* device) {
 		link_parms.clientId = (long) clnt;
 		link_parms.lockDevice = 0;
 		link_parms.lock_timeout = VXI11_DEFAULT_TIMEOUT;
-		link_parms.device = device;
+		link_parms.device = device != NULL ? device : "device0";
 
 		Create_LinkResp* linkresp = create_link_1(&link_parms, clnt);
 		if (linkresp != NULL && linkresp->error == 0) {

@@ -7,8 +7,14 @@ static char* geterrorstring(int errorcode) {
 	switch (errorcode) {
 		case 0:
 			return "invalid state (not connected) or no response from server";
+		case -4:
+			return "invalid link identifier";
 		case -8:
 			return "operation not supported";
+		case -11:
+			return "device locked by another link";
+		case -12:
+			return "no lock held by this link";
 		default:
 			return "unknown error code";
 	}
@@ -26,6 +32,10 @@ int main(int argc, char *argv[]) {
 	int err = 0;
 
 	if ((err = vxi11_open(argv[1], NULL)) > 0) {
+
+		/**
+		 * Basic tests
+		 */
 
 		// write some bytes
 		int byteswritten = vxi11_write(IDENTIFY, sizeof(IDENTIFY), false);
@@ -77,6 +87,41 @@ int main(int argc, char *argv[]) {
 			printf("Status byte is 0x%02x\n", statusbyte);
 		else
 			printf("Error reading status byte\n");
+
+		/**
+		 * Locking tests
+		 */
+
+		// try locking twice
+		printf("-- Locking twice --\n");
+		if ((err = vxi11_lock()) > 0) {
+			printf("locked\n");
+			if ((err = vxi11_lock()) > 0) {
+				printf("locked again!!\n");
+				exit(1);
+			}
+			else {
+				printf("Second lock failed; %s\n", geterrorstring(err));
+			}
+		}
+		if ((err = vxi11_unlock()) > 0)
+			printf("unlocked\n");
+		else {
+			printf("error unlocking; %s\n", geterrorstring(err));
+			exit(1);
+		}
+
+		printf("\n");
+
+		// try unlocking unlocked device
+		printf("-- Unlocking when unlocked --\n");
+		if ((err = vxi11_unlock()) > 0) {
+			printf("Unlocked!!\n");
+			exit(1);
+		}
+		else
+			printf("error unlocking; %s\n", geterrorstring(err));
+		printf("\n");
 
 		// create interrupt channel
 		err = vxi11_create_intr_chan();
