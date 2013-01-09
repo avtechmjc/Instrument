@@ -1,5 +1,4 @@
 #include <stdbool.h>
-#include "vxi11.h"
 
 #define ERR_SYNTAXERROR -1
 #define ERR_DEVICENOTACCESSIBLE -3

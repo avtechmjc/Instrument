@@ -25,4 +25,11 @@ clean:
 
 perl:
 	-rm -rf VXI11-Client
-	h2xs -M vxi11 -x -n VXI11::Client libvxi11client.h	
+	h2xs -A -M vxi11 -x -n VXI11::Client libvxi11client.h	
+	cp vxi11.h libvxi11client.c libvxi11client.h vxi11_clnt.c vxi11_xdr.c VXI11-Client/
+	cp perlbits/Makefile.PL VXI11-Client/
+	cp perlbits/VXI11-Client.t VXI11-Client/t/ 
+	cd VXI11-Client/ && perl Makefile.PL
+	cd VXI11-Client/ && make
+	cd VXI11-Client/ && make test
+
