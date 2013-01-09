@@ -8,7 +8,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 3;
+use Test::More tests => 5;
 BEGIN { use_ok('VXI11::Client') };
 
 #########################
@@ -17,5 +17,6 @@ BEGIN { use_ok('VXI11::Client') };
 # its man page ( perldoc Test::More ) for help writing this test script.
 
 is(&VXI11::Client::vxi11_open("roi", 0), 1);
+is(&VXI11::Client::vxi11_lock(0), 1);
 is(&VXI11::Client::vxi11_unlock(), 1);
 is(&VXI11::Client::vxi11_close(), 1);
