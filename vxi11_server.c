@@ -62,6 +62,7 @@ create_link_1_svc(Create_LinkParms *argp, struct svc_req *rqstp) {
 	static Create_LinkResp result;
 	globals.Remote.vxi_connections++;
 	result.error = 0;
+	result.abortPort = 1234;
 	return &result;
 }
 
