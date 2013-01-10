@@ -1,9 +1,10 @@
-CFLAGS = -Wall -std=gnu99
+CFLAGS = -Wall -std=gnu99 `pkg-config --cflags gthread-2.0`
+LFLAGS = `pkg-config --libs gthread-2.0`
 
 all: client
 
 client: libvxi11client.o vxi11_clnt.o vxi11_xdr.o client.o
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) -o $@ $^ $(LFLAGS)
 
 client.o: client.c libvxi11client.h
 	$(CC) $(CFLAGS) -c $<
