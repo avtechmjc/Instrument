@@ -128,10 +128,12 @@ int main(int argc, char *argv[]) {
 			printf("error unlocking; %s\n", geterrorstring(err));
 		printf("\n");
 
-		// create interrupt channel
+		// Interrupt channel tests
 		printf("-- Testing interrupt channel --\n");
+		// create interrupt channel
 		if ((err = vxi11_create_intr_chan()) > 0) {
 			printf("Created interrupt channel\n");
+			sleep(10);
 			// destroy interrupt channel
 			if ((err = vxi11_destroy_intr_chan()) > 0)
 				printf("Destroyed interrupt channel\n");

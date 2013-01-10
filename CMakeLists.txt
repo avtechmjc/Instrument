@@ -33,6 +33,7 @@ add_executable(instr-daemon instr-daemon.c
 				vxi11_server.c
 				vxi11_xdr.c
 				vxi11_svc.c
+				vxi11_clnt.c
 )
 add_executable(instr-client instr-client.c)
 
