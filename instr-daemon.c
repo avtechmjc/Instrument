@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <glib.h>
+#include <unistd.h>
 #include <fcntl.h>
 
 #define STDIN_BUF_SIZE 1024
@@ -351,7 +352,6 @@ static gboolean finish_boot (void)
 
 	return FALSE;	// no more calls to this function are needed
 }
-
 
 static gboolean periodic_poll (void)
 {
