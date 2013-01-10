@@ -12,7 +12,7 @@ int GPIB_check_for_device_clear_signal(void);
 int GPIB_check_for_device_clear_signal(void);
 int GPIB_check_for_messages(char *gpib_buf);
 int GPIB_handle_new_input(char *gpib_buf);
-void GPIB_and_VXI_start_query_response(gpointer *ignore_this, char *in_string);
+void GPIB_and_VXI_start_query_response(gpointer ignore_this, gchar *in_string);
 void GPIB_finish_query_response();
 void GPIB_check_remote_status (int *is_remote, int *is_lockout);
 void GPIB_go_to_local ();

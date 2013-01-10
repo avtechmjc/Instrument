@@ -779,7 +779,7 @@ static void TNT_Holdoff_off()
 }
 
 
-void GPIB_and_VXI_start_query_response(gpointer *ignore_this, char *in_string)
+void GPIB_and_VXI_start_query_response(gpointer ignore_this, gchar *in_string)
 {
 	g_assert (ignore_this == NULL);
 	g_assert (in_string != NULL);
