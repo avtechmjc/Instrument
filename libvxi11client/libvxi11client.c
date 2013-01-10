@@ -400,11 +400,12 @@ int vxi11_create_intr_chan() {
 		return 0;
 
 	interruptchannelopen = true;
-	u_short port = 0;
+	u_short port = -1;
 	g_thread_init(NULL);
 	interruptthread = g_thread_create(interruptthreadfunc, &port, true, NULL);
 
-	sleep(2);
+	while (port == -1) { // spin
+	};
 
 	struct sockaddr_in myaddress;
 	get_myaddress(&myaddress);
