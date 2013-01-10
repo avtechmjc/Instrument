@@ -18,6 +18,8 @@ static char* geterrorstring(int errorcode) {
 			return "device locked by another link";
 		case -12:
 			return "no lock held by this link";
+		case -29:
+			return "channel already established";
 		default:
 			return "unknown error code";
 	}
