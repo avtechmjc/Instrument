@@ -10,6 +10,8 @@ static char* geterrorstring(int errorcode) {
 			return "invalid state (not connected) or no response from server";
 		case -4:
 			return "invalid link identifier";
+		case -6:
+			return "channel not established";
 		case -8:
 			return "operation not supported";
 		case -11:
@@ -126,7 +128,7 @@ int main(int argc, char *argv[]) {
 
 		// create interrupt channel
 		printf("-- Testing interrupt channel --\n");
-		if ((err = vxi11_create_intr_chan() > 0)) {
+		if ((err = vxi11_create_intr_chan()) > 0) {
 			printf("Created interrupt channel\n");
 			// destroy interrupt channel
 			if ((err = vxi11_destroy_intr_chan()) > 0)
