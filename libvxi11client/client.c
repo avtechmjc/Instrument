@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "libvxi11client.h"
 
 #define IDENTIFY "*IDN?"
@@ -124,13 +125,18 @@ int main(int argc, char *argv[]) {
 		printf("\n");
 
 		// create interrupt channel
-		err = vxi11_create_intr_chan();
-
-		// destroy interrupt channel
-		if ((err = vxi11_destroy_intr_chan()) > 0)
-			printf("destroyed interrupt channel\n");
+		printf("-- Testing interrupt channel --\n");
+		if ((err = vxi11_create_intr_chan() > 0)) {
+			printf("Created interrupt channel\n");
+			// destroy interrupt channel
+			if ((err = vxi11_destroy_intr_chan()) > 0)
+				printf("Destroyed interrupt channel\n");
+			else
+				printf("Error destroying interrupt channel; %s\n", geterrorstring(err));
+		}
 		else
-			printf("Error destroying interrupt channel; %s\n", geterrorstring(err));
+			printf("Error creating interrupt channel; %s\n", geterrorstring(err));
+		printf("\n");
 
 		// docmd
 		if ((err = vxi11_docmd(0x00, false)) > 0)

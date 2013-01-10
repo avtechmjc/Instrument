@@ -66,7 +66,7 @@ int vxi11_open(char* address, char* device) {
 			if (clnt_control(clnt, CLGET_SERVER_ADDR, (char*) &serveraddr)) {
 #ifdef DEBUG
 				char addressstring[INET_ADDRSTRLEN];
-				*inet_ntop(AF_INET, &serveraddr.sin_addr, addressstring, sizeof(addressstring));
+				inet_ntop(AF_INET, &serveraddr.sin_addr, addressstring, sizeof(addressstring));
 				printf("Remote is %s\n", addressstring);
 #endif
 				serveraddr.sin_port = linkresp->abortPort;
@@ -288,8 +288,12 @@ int vxi11_unlock() {
 int vxi11_create_intr_chan() {
 	if (clnt == NULL)
 		return 0;
-	Device_RemoteFunc remotefunc = { .hostAddr = 0x0, .hostPort = 0x0, .progNum = 0x0, .progVers = 0x0, .progFamily =
-			DEVICE_TCP };
+
+	struct sockaddr_in myaddress;
+	get_myaddress(&myaddress);
+
+	Device_RemoteFunc remotefunc = { .hostAddr = myaddress.sin_addr.s_addr, .hostPort = 0x0, .progNum = DEVICE_INTR,
+			.progVers = DEVICE_INTR_VERSION, .progFamily = DEVICE_TCP };
 	Device_Error* error = create_intr_chan_1(&remotefunc, clnt);
 	if (error != NULL && error->error == 0)
 		return 1;
