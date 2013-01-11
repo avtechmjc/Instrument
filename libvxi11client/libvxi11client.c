@@ -435,8 +435,11 @@ int vxi11_create_intr_chan() {
 	unsigned int port = -1;
 	g_thread_init(NULL);
 	interruptthread = g_thread_create(interruptthreadfunc, &port, true, NULL);
+	if (interruptthread == NULL)
+		return 0;
 
 	while (port == -1) { // spin
+		usleep(200);
 	};
 
 	struct sockaddr_in myaddress;

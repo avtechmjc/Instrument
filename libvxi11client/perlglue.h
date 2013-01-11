@@ -12,6 +12,6 @@ int vremote(bool waitforlock);
 int vreadstatusbyte(bool waitforlock);
 int vcreate_intr_chan(void);
 int vdestroy_intr_chan(void);
-int venable_srq(bool enable, char* handle);
+int venable_srq(bool enable);
 int vdocmd(unsigned long cmd, bool waitforlock);
 int vclose(void);

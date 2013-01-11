@@ -117,7 +117,6 @@ create_link_1_svc(Create_LinkParms *argp, struct svc_req *rqstp) {
 			result.error = ERR_OUTOFRESOURCES;
 		}
 		else {
-
 			int linkid;
 			for (linkid = 0; linkid < SIZEOFARRAY(links); linkid++) {
 				if (links[linkid] == NULL) {
@@ -443,6 +442,7 @@ destroy_intr_chan_1_svc(void *argp, struct svc_req *rqstp) {
 		result.error = ERR_CHANNELNOTESTABLISHED;
 	}
 	else {
+		clnt_destroy(intclient);
 		intclient = NULL;
 		result.error = 0;
 	}

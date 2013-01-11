@@ -2,6 +2,12 @@
 #include "libvxi11client.h"
 #include <stdbool.h>
 
+#define INTERRUPTHANDLE "libvxi11client"
+
+static void interruptcallback(void) {
+
+}
+
 int vopen(char* address, char* device) {
 	return vxi11_open(address, device);
 }
@@ -54,7 +60,8 @@ int vdestroy_intr_chan(void) {
 	return vxi11_destroy_intr_chan();
 }
 
-int venable_srq(bool enable, char* handle) {
+int venable_srq(bool enable) {
+	return vxi11_enable_srq(enable, INTERRUPTHANDLE, interruptcallback);
 }
 
 int vdocmd(unsigned long cmd, bool waitforlock) {
