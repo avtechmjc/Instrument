@@ -8,7 +8,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 16;
+use Test::More tests => 14;
 BEGIN { use_ok('VXI11::Client') };
 
 #########################
@@ -16,18 +16,18 @@ BEGIN { use_ok('VXI11::Client') };
 # Insert your test code below, the Test::More module is use()ed here so read
 # its man page ( perldoc Test::More ) for help writing this test script.
 
-is(&VXI11::Client::vopen("roi", 0), 1, "Open");
-is(&VXI11::Client::vlock(0), 1, "Lock");
-is(&VXI11::Client::vwrite("*IDN?", 6, 0, 0), 6, "Write");
-ok(&VXI11::Client::vreadstatusbyte(0) >= 0 , "Read status byte");
-is(&VXI11::Client::vcreate_intr_chan(), 1, "Create intr channel");
-is(&VXI11::Client::venable_srq(1), 1, "Enable interrupts");
-is(&VXI11::Client::venable_srq(0), 1, "Disable interrupts");
-is(&VXI11::Client::vdestroy_intr_chan(), 1, "Destroy intr channel");
-is(&VXI11::Client::vabort(), 1, "Abort");
-is(&VXI11::Client::vclear(0), 1, "Clear");
-is(&VXI11::Client::vtrigger(0), 1, "Trigger");
-is(&VXI11::Client::vlocal(0), 1, "Local");
-is(&VXI11::Client::vremote(0), 1, "Remote");
-is(&VXI11::Client::vunlock(), 1, "Unlock");
-is(&VXI11::Client::vclose(), 1, "Close");
+is(&VXI11::Client::open("roi", 0), 1, "Open");
+is(&VXI11::Client::lock(0), 1, "Lock");
+is(&VXI11::Client::write("*IDN?", 6, 0, 0), 6, "Write");
+ok(&VXI11::Client::readstatusbyte(0) >= 0 , "Read status byte");
+is(&VXI11::Client::create_intr_chan(), 1, "Create intr channel");
+#is(&VXI11::Client::enable_srq(1, sub { print "Interrupt fired\n" }), 1, "Enable interrupts");
+#is(&VXI11::Client::enable_srq(0), 1, "Disable interrupts");
+is(&VXI11::Client::destroy_intr_chan(), 1, "Destroy intr channel");
+is(&VXI11::Client::abort(), 1, "Abort");
+is(&VXI11::Client::clear(0), 1, "Clear");
+is(&VXI11::Client::trigger(0), 1, "Trigger");
+is(&VXI11::Client::local(0), 1, "Local");
+is(&VXI11::Client::remote(0), 1, "Remote");
+is(&VXI11::Client::unlock(), 1, "Unlock");
+is(&VXI11::Client::close(), 1, "Close");
