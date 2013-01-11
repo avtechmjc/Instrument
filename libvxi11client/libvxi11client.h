@@ -28,6 +28,6 @@ int vxi11_remote(bool waitforlock);
 int vxi11_readstatusbyte(bool waitforlock);
 int vxi11_create_intr_chan(void);
 int vxi11_destroy_intr_chan(void);
-int vxi11_enable_srq(bool enable, char* handle);
+int vxi11_enable_srq(bool enable, char* handle, void (*callback)(void));
 int vxi11_docmd(unsigned long cmd, bool waitforlock);
 int vxi11_close(void);
