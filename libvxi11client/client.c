@@ -49,7 +49,7 @@ int main(int argc, char *argv[]) {
 		 */
 
 		// write some bytes
-		int byteswritten = vxi11_write(IDENTIFY, sizeof(IDENTIFY), false);
+		int byteswritten = vxi11_write(IDENTIFY, sizeof(IDENTIFY), false, false);
 		if (byteswritten >= 0)
 			printf("Wrote %d bytes\n", byteswritten);
 		else

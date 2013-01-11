@@ -211,8 +211,12 @@ int vxi11_read(char* buffer, unsigned int bufferlen, bool waitlock, bool termchr
 			termchrset ? termchr : 0 };
 
 	Device_ReadResp* resp = device_read_1(&params, clnt);
-	if (resp != NULL && resp->error == 0)
+	if (resp != NULL && resp->error == 0) {
+#ifdef DEBUG
+		printf("Got \"%s\" from server\n", resp->data.data_val);
+#endif
 		return resp->data.data_len;
+	}
 	else if (resp == NULL)
 		return 0;
 	else

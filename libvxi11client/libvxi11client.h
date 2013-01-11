@@ -19,7 +19,7 @@ int vxi11_open(char* address, char* device);
 int vxi11_abort(void);
 int vxi11_trigger(bool waitforlock);
 int vxi11_clear(bool waitforlock);
-int vxi11_write(char* data, unsigned int len, bool end);
+int vxi11_write(char* data, unsigned int len, bool waitlock, bool end);
 int vxi11_read(char* buffer, unsigned int bufferlen, bool waitlock, bool termchrset, char termchr);
 int vxi11_lock(bool waitforlock);
 int vxi11_unlock(void);
