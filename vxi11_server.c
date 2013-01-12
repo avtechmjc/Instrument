@@ -339,8 +339,10 @@ device_enable_srq_1_svc(Device_EnableSrqParms *argp, struct svc_req *rqstp) {
 	if (!isValidLink(argp->lid))
 		result.error = ERR_INVALIDLINKINDENTIFIER;
 	else {
-		if (inthandler != NULL)
+		if (inthandler != NULL) {
 			free(inthandler);
+			inthandler = NULL;
+		}
 		if (argp->enable) {
 			if (argp->handle.handle_val != NULL) {
 				inthandler = malloc(argp->handle.handle_len);
