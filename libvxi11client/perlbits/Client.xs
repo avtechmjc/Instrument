@@ -52,13 +52,20 @@ docmd(cmd, waitforlock)
 		RETVAL
 
 int
-enable_srq(enable, callback)
+enable_srq(enable)
 	bool	enable
-	SV *	callback
 	CODE:
-		RETVAL = glue_enable_srq(enable, callback);
+		RETVAL = glue_enable_srq(enable);
 	OUTPUT:
 		RETVAL
+
+int
+wait_for_interrupt()
+        CODE:
+                RETVAL = glue_wait_for_interrupt();
+        OUTPUT:
+                RETVAL
+
 
 int
 local(waitforlock)
