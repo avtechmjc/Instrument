@@ -56,9 +56,10 @@ int main(int argc, char *argv[]) {
 			printf("Error writing data\n");
 
 		// read some bytes
-		int bytesread = vxi11_read(NULL, 0, false, false, 0);
+		char buffer[1024];
+		int bytesread = vxi11_read(buffer, sizeof(buffer), false, false, 0);
 		if (bytesread >= 0)
-			printf("Read %d bytes\n", bytesread);
+			printf("Read %d bytes, %s\n", bytesread, buffer);
 		else
 			printf("Error reading data\n");
 
