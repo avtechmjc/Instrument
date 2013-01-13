@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "gpib.h"
 #include "parser.h"
+#include <unistd.h>
 #include <stdio.h>
 #include <rpc/rpc.h>
 #include <stdbool.h>
@@ -12,6 +13,7 @@
 #define DEBUG
 
 #ifdef DEBUG
+#include <arpa/inet.h>
 #include <stdlib.h>
 #endif
 
@@ -157,7 +159,7 @@ device_write_1_svc(Device_WriteParms *argp, struct svc_req *rqstp) {
 	}
 	else {
 #ifdef DEBUG
-		printf("got %s on link %d\n", argp->data.data_val, argp->lid);
+		printf("got %s on link %d\n", argp->data.data_val, (int) argp->lid);
 #endif
 		Parser_main(argp->data.data_val, 0, GPIB_and_VXI_start_query_response, NULL);
 		result.size = argp->data.data_len;
@@ -408,7 +410,8 @@ create_intr_chan_1_svc(Device_RemoteFunc *argp, struct svc_req *rqstp) {
 	printf("create_intr_chan_1_svc()\n");
 	char clientaddressstring[INET_ADDRSTRLEN];
 	inet_ntop(AF_INET, &argp->hostAddr, clientaddressstring, sizeof(clientaddressstring));
-	printf("Client %s is asking for an interrupt connection on port %u\n", clientaddressstring, argp->hostPort);
+	printf("Client %s is asking for an interrupt connection on port %u\n", clientaddressstring,
+			(unsigned int) argp->hostPort);
 #endif
 	if (argp->progFamily != DEVICE_TCP || argp->progNum != DEVICE_INTR || argp->progVers != DEVICE_INTR_VERSION)
 		result.error = ERR_OPERATIONNOTSUPPORTED;
