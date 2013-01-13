@@ -499,7 +499,7 @@ int vxi11_enable_srq(bool enable, char* handle, void (*callback)(void)) {
 	if (enable) {
 		if (handle != NULL) {
 			params.handle.handle_val = handle;
-			params.handle.handle_len = strlen(handle);
+			params.handle.handle_len = strlen(handle) + 1;
 		}
 		interruptcallback = callback;
 	}

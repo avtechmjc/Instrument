@@ -6,6 +6,8 @@
 
 MODULE = VXI11::Client		PACKAGE = VXI11::Client		
 
+PROTOTYPES: ENABLE
+
 int
 abort()
 	CODE:

@@ -28,6 +28,7 @@ perl:
 	-rm -rf VXI11-Client
 	h2xs -A -x -n VXI11::Client
 	cp vxi11.h libvxi11client.c libvxi11client.h vxi11_clnt.c vxi11_xdr.c VXI11-Client/
+	cp perlbits/README VXI11-Client/
 	cp perlbits/perlglue.c perlbits/perlglue.h VXI11-Client/
 	cp perlbits/Client.xs VXI11-Client/
 	cp perlbits/Makefile.PL VXI11-Client/

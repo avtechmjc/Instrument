@@ -3,6 +3,7 @@
 #include "flash.h"
 #include "error_utils.h"
 #include "bus.h"
+#include "vxi11_server.h"
 #include <glib.h>
 
 
@@ -297,6 +298,7 @@ void TNT_4882_Status(int status_register,unsigned int byte,int operation)
 	if(set_srq) {					// If SRQ desired
 		globals.Remote.vxi_service_request = 1;
 		TNT_Out(R_auxmr,F_reqt);		// Set request true
+		vxi11_fireinterrupt();
 	} else {
 		globals.Remote.vxi_service_request = 0;
 		TNT_Out(R_auxmr,F_reqf);		// Set request false
