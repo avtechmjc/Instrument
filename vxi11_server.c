@@ -391,6 +391,14 @@ destroy_link_1_svc(Device_Link *argp, struct svc_req *rqstp) {
 	if (!isValidLink(lid))
 		result.error = ERR_INVALIDLINKINDENTIFIER;
 	else {
+
+		if (haveLock(*argp)) {
+#ifdef DEBUG
+			printf("Disconnecting client was holding a lock, freeing it\n");
+#endif
+			unlock();
+		}
+
 		globals.Remote.vxi_connections--;
 #ifdef DEBUG
 		printf("link %d destroyed, %d active links\n", lid, globals.Remote.vxi_connections);
