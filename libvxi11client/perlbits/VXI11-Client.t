@@ -25,7 +25,7 @@ is($instr->write("*IDN?", 6, 0, 0), 6, "Write");
 ok($instr->readstatusbyte(0) >= 0 , "Read status byte");
 is($instr->create_intr_chan(), 1, "Create intr channel");
 is($instr->enable_srq(1, "myhandle"), 1, "Enable interrupts");
-is(&VXI11::Client::wait_for_interrupt, 1, "Wait for interrupt");
+is(&VXI11::Client::wait_for_interrupt, "myhandle", "Wait for interrupt");
 is($instr->enable_srq(0, ""), 1, "Disable interrupts");
 is($instr->destroy_intr_chan(), 1, "Destroy intr channel");
 is($instr->abort(), 1, "Abort");

@@ -2,7 +2,7 @@
 #include <perl.h>
 #include "libvxi11client.h"
 
-int glue_wait_for_interrupt();
+char* glue_wait_for_interrupt();
 VXI11Context* glue_open(char* address, char* device);
 int glue_start_interrupt_server();
 int glue_stop_interrupt_server();

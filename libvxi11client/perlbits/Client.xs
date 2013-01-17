@@ -87,7 +87,7 @@ enable_srq(context, enable, handle)
 	OUTPUT:
 		RETVAL
 
-int
+char*
 wait_for_interrupt()
         CODE:
                 RETVAL = glue_wait_for_interrupt();
