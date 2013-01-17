@@ -122,18 +122,17 @@ open(address, device)
 	OUTPUT:
 		RETVAL
 
-int
-read(context, buffer, bufferlen, waitlock, termchrset, termchr)
+void
+read(context, OUTLIST bytesread, OUTLIST buffer, bufferlen, waitlock, termchrset, termchr)
 	VXI11::Client context
 	char *	buffer
+	int 	bytesread
 	unsigned int	bufferlen
 	bool	waitlock
 	bool	termchrset
 	char	termchr
 	CODE:
-		RETVAL = vxi11_read(context, buffer, bufferlen, waitlock, termchrset, termchr);
-	OUTPUT:
-		RETVAL
+		bytesread = vxi11_read(context, buffer, bufferlen, waitlock, termchrset, termchr);
 
 int
 readstatusbyte(context, waitforlock)

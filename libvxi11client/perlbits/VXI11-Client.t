@@ -8,7 +8,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 16;
+use Test::More tests => 17;
 BEGIN { use_ok('VXI11::Client') };
 
 #########################
@@ -22,6 +22,10 @@ my $instr = &VXI11::Client::open("roi", 0);
 
 is($instr->lock(0), 1, "Lock");
 ok($instr->write("*IDN?", -1, 0, 0) > 0, "Write");
+
+my ($bytes, $buff) = $instr->read(256, 0, 0, 0);
+ok($bytes > 0, "Read");
+
 ok($instr->readstatusbyte(0) >= 0 , "Read status byte");
 is($instr->create_intr_chan(), 1, "Create intr channel");
 is($instr->enable_srq(1, "myhandle"), 1, "Enable interrupts");
