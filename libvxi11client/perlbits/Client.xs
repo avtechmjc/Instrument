@@ -174,7 +174,7 @@ int
 write(context,data, len, waitlock, end)
 	VXI11::Client context
 	char *	data
-	unsigned int	len
+	int	len
 	bool	waitlock
 	bool	end
 	CODE:

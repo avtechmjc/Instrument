@@ -19,8 +19,8 @@ static void freeevent(Event* event) {
 static void freelast() {
 	if (lastevent != NULL) {
 		freeevent(lastevent);
+		lastevent = NULL;
 	}
-	lastevent = NULL;
 }
 
 static void interruptcallback(char* handle) {
