@@ -43,7 +43,7 @@ int main(int argc, char *argv[]) {
 
 	vxi11_start_interrupt_server(interruptcallback);
 
-	Context ctx;
+	VXI11Context ctx;
 
 	int err = 0;
 

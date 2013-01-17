@@ -1,1 +1,2 @@
-_Bool						T_IV
+VXI11Context *					T_PTROBJ
+VXI11::Client					T_PTROBJ

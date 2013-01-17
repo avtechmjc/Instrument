@@ -1,6 +1,8 @@
 #include <EXTERN.h>
 #include <perl.h>
+#include "libvxi11client.h"
 
-int glue_enable_srq(bool enable);
-int glue_wait_for_interrupt(void);
-
+int glue_wait_for_interrupt();
+VXI11Context* glue_open(char* address, char* device);
+int glue_start_interrupt_server();
+int glue_stop_interrupt_server();
