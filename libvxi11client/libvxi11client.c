@@ -213,6 +213,10 @@ int vxi11_read(VXI11Context* context, char* buffer, unsigned int bufferlen, bool
 #endif
 		if (buffer != NULL)
 			strncpy(buffer, resp->data.data_val, (bufferlen < resp->data.data_len ? bufferlen : resp->data.data_len));
+#ifdef DEBUG
+		else
+			printf("Supplied buffer is null!\n");
+#endif
 		return resp->data.data_len;
 	}
 	else if (resp == NULL)
