@@ -43,6 +43,7 @@ VXI11Context* glue_open(char* address, char* device) {
 
 int glue_start_interrupt_server() {
 	interruptqueue = g_async_queue_new();
+	g_async_queue_ref(interruptqueue);
 	return vxi11_start_interrupt_server(interruptcallback);
 }
 
@@ -54,7 +55,7 @@ int glue_stop_interrupt_server() {
 		freeevent(event);
 	}
 	freelast();
-	g_free(interruptqueue);
+	g_async_queue_unref(interruptqueue);
 	return ret;
 }
 
