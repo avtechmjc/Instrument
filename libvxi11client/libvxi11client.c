@@ -440,7 +440,7 @@ int vxi11_start_interrupt_server(void (*callback)(char* handle)) {
 		return 0;
 
 #ifdef DEBUG
-	printf("Waiting for interrupt server to start\n");
+	printf("Waiting for interrupt thread to start\n");
 #endif
 	g_cond_wait(cond, mutex);
 	g_mutex_unlock(mutex);
@@ -448,6 +448,10 @@ int vxi11_start_interrupt_server(void (*callback)(char* handle)) {
 	g_mutex_free(mutex);
 	cond = NULL;
 	mutex = NULL;
+
+#ifdef DEBUG
+	printf("Interrupt thread started, port is %d\n", interruptserverport);
+#endif
 
 	if (interruptserverport == -1)
 		return 0;
