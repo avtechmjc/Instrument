@@ -29,7 +29,8 @@ int vxi11_abort(VXI11Context* context);
 int vxi11_trigger(VXI11Context* context, bool waitforlock);
 int vxi11_clear(VXI11Context* context, bool waitforlock);
 int vxi11_write(VXI11Context* context, char* data, int len, bool waitlock, bool end);
-int vxi11_read(VXI11Context* context, char* buffer, unsigned int bufferlen, bool waitlock, bool termchrset, char termchr);
+int vxi11_read(VXI11Context* context, char* buffer, unsigned int bufferlen, bool waitlock, bool termchrset,
+		char termchr, unsigned int* reason);
 int vxi11_lock(VXI11Context* context, bool waitforlock);
 int vxi11_unlock(VXI11Context* context);
 int vxi11_local(VXI11Context* context, bool waitforlock);

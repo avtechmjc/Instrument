@@ -34,6 +34,7 @@ perl:
 	cp perlbits/Makefile.PL VXI11-Client/
 	cp perlbits/VXI11-Client.t VXI11-Client/t/ 
 	cp perlbits/typemap VXI11-Client/
+	cp perlbits/Client.pm VXI11-Client/lib/VXI11/Client.pm
 	cd VXI11-Client/ && perl Makefile.PL
 	cd VXI11-Client/ && make
 	cd VXI11-Client/ && make test

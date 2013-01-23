@@ -3,19 +3,19 @@ use warnings;
 
 use VXI11::Client;
 
-&VXI11::Client::vxi_startinterruptserver();
+vxi_startinterruptserver();
 
-my $instr = &VXI11::Client::vxi_open("roi", 0);
+my $instr = vxi_open("roi", 0);
 
 $instr->vxi_lock(0);
 $instr->vxi_write("*IDN?", -1, 0, 0);
-my ($bytes, $buff) = $instr->vxi_read(256, 0, 0, 0);
+my ($bytes, $buff, $reason) = $instr->vxi_read(256, 0, 0, 0);
 print "got " . $bytes . ";" . $buff . "\n";
 
 $instr->vxi_readstatusbyte(0);
 $instr->vxi_create_intr_chan();
 $instr->vxi_enable_srq(1, "myhandle");
-&VXI11::Client::vxi_wait_for_interrupt();
+vxi_wait_for_interrupt();
 $instr->vxi_enable_srq(0, "");
 $instr->vxi_destroy_intr_chan();
 $instr->vxi_abort();
@@ -27,4 +27,4 @@ $instr->vxi_unlock();
 
 $instr->vxi_close();
 
-&VXI11::Client::vxi_stopinterruptserver();
+vxi_stopinterruptserver();

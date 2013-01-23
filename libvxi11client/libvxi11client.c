@@ -200,7 +200,7 @@ int vxi11_write(VXI11Context* context, char* data, int len, bool waitlock, bool 
  */
 
 int vxi11_read(VXI11Context* context, char* buffer, unsigned int bufferlen, bool waitlock, bool termchrset,
-		char termchr) {
+		char termchr, unsigned int* reason) {
 	if (context->clnt == NULL)
 		return 0;
 
@@ -215,6 +215,8 @@ int vxi11_read(VXI11Context* context, char* buffer, unsigned int bufferlen, bool
 #endif
 		if (buffer != NULL)
 			strncpy(buffer, resp->data.data_val, (bufferlen < resp->data.data_len ? bufferlen : resp->data.data_len));
+		if (reason != NULL)
+			*reason = resp->reason;
 #ifdef DEBUG
 		else
 			printf("Supplied buffer is null!\n");
