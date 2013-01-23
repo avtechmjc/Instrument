@@ -56,7 +56,7 @@ VXI11::Client - Perl extension for interfacing with VXI-11 networked instruments
   my ($bytes, $buff, $reason) = $instr->vxi_read(256, 0, 0, 0);
   print "got " . $bytes . ";" . $buff . "\n";
 
-  $instr->vxi_readstatusbyte(0);
+  my ($error, $statusbyte) = $instr->vxi_readstatusbyte(0);
   $instr->vxi_create_intr_chan();
   $instr->vxi_enable_srq(1, "myhandle");
   vxi_wait_for_interrupt(); 

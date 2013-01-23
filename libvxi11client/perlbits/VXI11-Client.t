@@ -27,7 +27,10 @@ my ($bytes, $buff, $reason) = $instr->vxi_read(256, 0, 0, 0);
 print "got " . $bytes . ";" . $buff . "\n";
 ok($bytes > 0, "Read");
 
-ok($instr->vxi_readstatusbyte(0) >= 0 , "Read status byte");
+
+my ($error, $statusbyte) = $instr->vxi_readstatusbyte(0);
+ok($error == 0 , "Read status byte");
+
 is($instr->vxi_create_intr_chan(), 1, "Create intr channel");
 is($instr->vxi_enable_srq(1, "myhandle"), 1, "Enable interrupts");
 is(&VXI11::Client::vxi_wait_for_interrupt, "myhandle", "Wait for interrupt");
