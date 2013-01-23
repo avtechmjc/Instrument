@@ -10,7 +10,7 @@ typedef VXI11Context* VXI11__Client;
 
 MODULE = VXI11::Client		PACKAGE = VXI11::Client		
 
-PROTOTYPES: ENABLE
+PROTOTYPES: DISABLE
 
 int
 vxi_startinterruptserver()
@@ -35,7 +35,7 @@ vxi_abort(context)
 		RETVAL
 
 int
-vxi_clear(context,waitforlock)
+vxi_clear(context,waitforlock = 0)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
@@ -68,7 +68,7 @@ vxi_destroy_intr_chan(context)
 		RETVAL
 
 int
-vxi_docmd(context, cmd, waitforlock)
+vxi_docmd(context, cmd, waitforlock = 0)
 	VXI11::Client context
 	unsigned long	cmd
 	bool	waitforlock
@@ -96,7 +96,7 @@ vxi_wait_for_interrupt()
 
 
 int
-vxi_local(context, waitforlock)
+vxi_local(context, waitforlock = 0)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
@@ -105,7 +105,7 @@ vxi_local(context, waitforlock)
 		RETVAL
 
 int
-vxi_lock(context, waitforlock)
+vxi_lock(context, waitforlock = 0)
 	VXI11::Client	context
 	bool	waitforlock
 	CODE:
@@ -152,7 +152,7 @@ vxi_readstatusbyte(context, OUTLIST error, OUTLIST statusbyte, waitforlock)
 			error = ret;
 
 int
-vxi_remote(context, waitforlock)
+vxi_remote(context, waitforlock = 0)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
@@ -161,7 +161,7 @@ vxi_remote(context, waitforlock)
 		RETVAL
 
 int
-vxi_trigger(context, waitforlock)
+vxi_trigger(context, waitforlock = 0)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
