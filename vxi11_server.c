@@ -186,6 +186,9 @@ device_read_1_svc(Device_ReadParms *argp, struct svc_req *rqstp) {
 		if (globals.Registers.pending_output_message != NULL) {
 			result.data.data_val = globals.Registers.pending_output_message;
 			result.data.data_len = strlen(result.data.data_val) + 1;
+#ifdef DEBUG
+		        printf("sending ---%s---\n", globals.Registers.pending_output_message);
+#endif
 		}
 		else {
 			result.data.data_val = NULL;
