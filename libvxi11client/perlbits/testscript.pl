@@ -10,7 +10,7 @@ vxi_startinterruptserver();
 my $instr = vxi_open("roi", 0);
 
 $instr->vxi_lock(0);
-$instr->vxi_write("*IDN?", -1, 0, 0);
+$instr->vxi_write(data => "*IDN?");
 my ($bytes, $buff, $reason) = $instr->vxi_read(256, 0, 0, 0);
 print "got " . $bytes . ";" . $buff . " reason " . $reason ."\n";
 
