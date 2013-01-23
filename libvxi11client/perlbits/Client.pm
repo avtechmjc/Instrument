@@ -54,6 +54,17 @@ sub vxi_write {
 	return vxi_write_long($self, $args{data}, $args{len}, $args{waitlock}, $args{end});
 }
 
+sub vxi_read {
+	my $self = shift;
+	my %args = (
+                bufferlen => 1024,
+                waitlock => 0,
+                termchrset => 0,
+		termch => 0,
+                @_
+        );
+	return vxi_read_long($self, $args{bufferlen}, $args{waitlock}, $args{termchrset},$args{termchr});
+}
 
 1;
 __END__
