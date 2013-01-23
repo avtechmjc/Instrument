@@ -18,7 +18,7 @@ BEGIN { use_ok('VXI11::Client') };
 
 &VXI11::Client::vxi_startinterruptserver();
 
-my $instr = &VXI11::Client::vxi_open("192.168.0.62", 0);
+my $instr = &VXI11::Client::vxi_open("roi", 0);
 
 is($instr->vxi_lock(0), 1, "Lock");
 ok($instr->vxi_write("*IDN?", -1, 0, 0) > 0, "Write");
@@ -27,9 +27,8 @@ my ($bytes, $buff, $reason) = $instr->vxi_read(256, 0, 0, 0);
 print "got " . $bytes . ";" . $buff . "\n";
 ok($bytes > 0, "Read");
 
-
 my ($error, $statusbyte) = $instr->vxi_readstatusbyte(0);
-ok($error == 0 , "Read status byte");
+is($error,0, "Read status byte");
 
 is($instr->vxi_create_intr_chan(), 1, "Create intr channel");
 is($instr->vxi_enable_srq(1, "myhandle"), 1, "Enable interrupts");
