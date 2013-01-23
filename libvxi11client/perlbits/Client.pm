@@ -45,13 +45,14 @@ sub vxi_disable_srq {
 
 sub vxi_write {
 	my $self = shift;
+	my $data = shift;
 	my %args = (
 		len => -1,
 		waitlock => 0,
 		end => 1,
 		@_
 	);
-	return vxi_write_long($self, $args{data}, $args{len}, $args{waitlock}, $args{end});
+	return vxi_write_long($self, $data, $args{len}, $args{waitlock}, $args{end});
 }
 
 sub vxi_read {
@@ -60,7 +61,7 @@ sub vxi_read {
                 bufferlen => 1024,
                 waitlock => 0,
                 termchrset => 0,
-		termch => 0,
+		termchr => 0,
                 @_
         );
 	return vxi_read_long($self, $args{bufferlen}, $args{waitlock}, $args{termchrset},$args{termchr});
