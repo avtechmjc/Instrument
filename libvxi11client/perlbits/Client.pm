@@ -62,9 +62,17 @@ sub vxi_read {
                 waitlock => 0,
                 termchrset => 0,
 		termchr => 0,
+		autochomp => 1,
                 @_
         );
-	return vxi_read_long($self, $args{bufferlen}, $args{waitlock}, $args{termchrset},$args{termchr});
+
+	my ($bytes, $string, $reason) = vxi_read_long($self, $args{bufferlen}, $args{waitlock}, $args{termchrset},$args{termchr});
+
+	if ($args{autochomp}) {
+		chomp ($string);
+	}
+	
+	return ($bytes, $string, $reason);
 }
 
 1;
