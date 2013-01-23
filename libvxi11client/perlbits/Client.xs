@@ -78,7 +78,7 @@ vxi_docmd(context, cmd, waitforlock)
 		RETVAL
 
 int
-vxi_enable_srq(context, enable, handle)
+vxi_enable_srq_long(context, enable, handle)
 	VXI11::Client context
 	bool	enable
 	char*	handle
@@ -135,7 +135,7 @@ vxi_read(context, OUTLIST bytesread, OUTLIST buffer, bufferlen, waitlock, termch
 	CODE:
 		buffer = calloc(bufferlen + 1, 1);
 		bytesread = vxi11_read(context, buffer, bufferlen, waitlock, termchrset, termchr, &reason);
-
+	
 void
 vxi_readstatusbyte(context, OUTLIST error, OUTLIST statusbyte, waitforlock)
 	VXI11::Client context
@@ -178,7 +178,7 @@ vxi_unlock(context)
 		RETVAL
 
 int
-vxi_write(context,data, len, waitlock, end)
+vxi_write_long(context,data, len, waitlock, end)
 	VXI11::Client context
 	char *	data
 	int	len

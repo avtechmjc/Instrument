@@ -8,7 +8,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 17;
+use Test::More tests => 16;
 BEGIN { use_ok('VXI11::Client') };
 
 #########################
@@ -21,7 +21,7 @@ BEGIN { use_ok('VXI11::Client') };
 my $instr = &VXI11::Client::vxi_open("roi", 0);
 
 is($instr->vxi_lock(0), 1, "Lock");
-ok($instr->vxi_write("*IDN?", -1, 0, 0) > 0, "Write");
+ok($instr->vxi_write(data => "*IDN?") > 0, "Write");
 
 my ($bytes, $buff, $reason) = $instr->vxi_read(256, 0, 0, 0);
 print "got " . $bytes . ";" . $buff . "\n";
@@ -31,9 +31,9 @@ my ($error, $statusbyte) = $instr->vxi_readstatusbyte(0);
 is($error,0, "Read status byte");
 
 is($instr->vxi_create_intr_chan(), 1, "Create intr channel");
-is($instr->vxi_enable_srq(1, "myhandle"), 1, "Enable interrupts");
-is(&VXI11::Client::vxi_wait_for_interrupt, "myhandle", "Wait for interrupt");
-is($instr->vxi_enable_srq(0, ""), 1, "Disable interrupts");
+is($instr->vxi_enable_srq("myhandle"), 1, "Enable interrupts");
+#is(&VXI11::Client::vxi_wait_for_interrupt, "myhandle", "Wait for interrupt");
+is($instr->vxi_disable_srq(), 1, "Disable interrupts");
 is($instr->vxi_destroy_intr_chan(), 1, "Destroy intr channel");
 is($instr->vxi_abort(), 1, "Abort");
 is($instr->vxi_clear(0), 1, "Clear");

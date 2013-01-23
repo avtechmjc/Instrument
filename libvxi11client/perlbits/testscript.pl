@@ -18,9 +18,9 @@ my ($error, $statusbyte) = $instr->vxi_readstatusbyte(0);
 printf "status byte is " . $statusbyte . "\n";
 
 $instr->vxi_create_intr_chan();
-$instr->vxi_enable_srq(1, "myhandle");
+$instr->vxi_enable_srq("myhandle");
 vxi_wait_for_interrupt();
-$instr->vxi_enable_srq(0, "");
+$instr->vxi_disable_srq();
 $instr->vxi_destroy_intr_chan();
 $instr->vxi_abort();
 $instr->vxi_clear(0);
