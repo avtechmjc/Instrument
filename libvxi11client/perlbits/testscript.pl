@@ -7,7 +7,7 @@ use VXI11::Client;
 
 vxi_startinterruptserver();
 
-my $instr = vxi_open("192.168.0.62", 0);
+my $instr = vxi_open("roi", 0);
 
 $instr->vxi_lock(0);
 $instr->vxi_write("*idn?");
