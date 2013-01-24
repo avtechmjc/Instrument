@@ -176,7 +176,7 @@ device_read_1_svc(Device_ReadParms *argp, struct svc_req *rqstp) {
 	printf("device_read_1_svc()\n");
 #endif
 
-	if (result != NULL) {
+	if (result.data.data_val != NULL) {
 		free(result.data.data_val);
 		result.data.data_val = NULL;
 		result.data.data_len = 0;
