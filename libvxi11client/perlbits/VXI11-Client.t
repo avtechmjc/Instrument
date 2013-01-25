@@ -8,7 +8,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 16;
+use Test::More tests => 17;
 BEGIN { use_ok('VXI11::Client') };
 
 #########################
@@ -41,7 +41,8 @@ is($instr->vxi_clear(), 1, "Clear");
 is($instr->vxi_trigger(), 1, "Trigger");
 is($instr->vxi_local(), 1, "Local");
 is($instr->vxi_remote(), 1, "Remote");
-#ok($instr->vxi_docmd(1) < 1, "docmd"); #this should fail on the bb server
+my ($ret, $dataout, $dataoutlen) = $instr->vxi_docmd(1);
+ok($ret < 1, "docmd"); #this should fail on the bb server
 is($instr->vxi_unlock(), 1, "Unlock");
 
 is($instr->vxi_close(), 1, "Close");
