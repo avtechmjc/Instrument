@@ -68,12 +68,17 @@ vxi_destroy_intr_chan(context)
 		RETVAL
 
 int
-vxi_docmd(context, cmd, waitforlock = 0)
+vxi_docmd_long(context, datain, datainlen, OUTLIST dataout, outbufferlen, OUTLIST dataoutlen, cmd, waitforlock = 0)
 	VXI11::Client context
+	char* datain
+	int datainlen
+	char* dataout
+	int outbufferlen
+	int dataoutlen
 	unsigned long	cmd
 	bool	waitforlock
 	CODE:
-		RETVAL = vxi11_docmd(context, cmd, waitforlock);
+		RETVAL = vxi11_docmd(context, datain, datainlen, dataout, outbufferlen, &dataoutlen, cmd, waitforlock);
 	OUTPUT:
 		RETVAL
 
