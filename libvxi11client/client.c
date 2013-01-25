@@ -172,7 +172,8 @@ int main(int argc, char *argv[]) {
 		printf("\n");
 
 		// docmd
-		if ((err = vxi11_docmd(&ctx, 0x00, false)) > 0)
+		int dataoutlen;
+		if ((err = vxi11_docmd(&ctx, NULL, 0, NULL, 0, &dataoutlen, 0x00, false)) > 0)
 			printf("did command, should fail!\n");
 		else
 			printf("Error calling docmd; %s\n", geterrorstring(err));

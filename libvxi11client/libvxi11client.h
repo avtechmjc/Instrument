@@ -41,5 +41,6 @@ int vxi11_destroy_intr_chan(VXI11Context* context);
 int vxi11_enable_srq(VXI11Context* context, bool enable, char* handle);
 int vxi11_start_interrupt_server(void (*callback)(char* handle));
 int vxi11_stop_interrupt_server();
-int vxi11_docmd(VXI11Context* context, unsigned long cmd, bool waitforlock);
+int vxi11_docmd(VXI11Context* context, char* datain, int datainlen, char* dataout, int outbufferlen, int* dataoutlen,
+		unsigned long cmd, bool waitforlock);
 int vxi11_close(VXI11Context* context);
