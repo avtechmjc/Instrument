@@ -53,6 +53,8 @@ typedef struct {
 
 static ActiveLink* links[MAX_SESSIONS] = { NULL };
 
+static void freelink(ActiveLink* link);
+
 static void touchlink(int lid) {
 	g_get_current_time(&(links[lid]->lastactivity));
 }
@@ -65,29 +67,6 @@ static bool isValidLink(int linkid) {
 		return false;
 	}
 	return links[linkid] != NULL;
-}
-
-static void freelink(ActiveLink* link) {
-	links[link->lid] = NULL;
-	globals.Remote.vxi_connections--;
-#ifdef DEBUG
-	printf("link %d destroyed, %d active links\n", link->lid, globals.Remote.vxi_connections);
-#endif
-	g_free(link);
-}
-
-void vxi11_deadsocketcallback(int socket) {
-	int linkid;
-	for (linkid = 0; linkid < SIZEOFARRAY(links); linkid++) {
-		if (links[linkid] != NULL) {
-			if (links[linkid]->sock == socket) {
-#ifdef DEBUG
-				printf("Freeing link %d, socket died\n", linkid);
-#endif
-				freelink(links[linkid]);
-			}
-		}
-	}
 }
 
 // test if a link has expired, this is to avoid dead locks
@@ -106,6 +85,20 @@ static bool linkexpired(ActiveLink* link) {
 		return false;
 }
 
+// locking wrappers
+
+static void lock(int lid) {
+	globals.VxiLocks.locked_network_server = lid;
+}
+
+static void unlock() {
+	globals.VxiLocks.locked_network_server = NO_SERVER_LOCKED;
+}
+
+static bool haveLock(int lid) {
+	return globals.VxiLocks.locked_network_server == lid;
+}
+
 static bool isLocked() {
 	if (globals.VxiLocks.locked_network_server == NO_SERVER_LOCKED)
 		return false;
@@ -115,10 +108,6 @@ static bool isLocked() {
 	}
 }
 
-static bool haveLock(int lid) {
-	return globals.VxiLocks.locked_network_server == lid;
-}
-
 #define FLAG_WAITLOCK 1
 
 // todo
@@ -126,6 +115,38 @@ static bool waitForLock(Device_Flags flags, long timeout) {
 	if (!(flags & FLAG_WAITLOCK))
 		return false;
 	return false;
+}
+
+//
+
+static void freelink(ActiveLink* link) {
+	links[link->lid] = NULL;
+	globals.Remote.vxi_connections--;
+#ifdef DEBUG
+	printf("link %d destroyed, %d active links\n", link->lid, globals.Remote.vxi_connections);
+#endif
+
+	if (haveLock(link->lid)) {
+#ifdef DEBUG
+		printf("destroyed link was holding a lock, freeing it\n");
+#endif
+		unlock();
+	}
+	g_free(link);
+}
+
+void vxi11_deadsocketcallback(int socket) {
+	int linkid;
+	for (linkid = 0; linkid < SIZEOFARRAY(links); linkid++) {
+		if (links[linkid] != NULL) {
+			if (links[linkid]->sock == socket) {
+#ifdef DEBUG
+				printf("Freeing link %d, socket died\n", linkid);
+#endif
+				freelink(links[linkid]);
+			}
+		}
+	}
 }
 
 static bool waitforio(long timeout) {
@@ -139,14 +160,6 @@ static bool waitforio(long timeout) {
 	printf("timeout waiting for command to finish\n");
 #endif
 	return false;
-}
-
-static void lock(int lid) {
-	globals.VxiLocks.locked_network_server = lid;
-}
-
-static void unlock() {
-	globals.VxiLocks.locked_network_server = NO_SERVER_LOCKED;
 }
 
 Device_Error *
@@ -485,13 +498,6 @@ destroy_link_1_svc(Device_Link *argp, struct svc_req *rqstp) {
 	if (!isValidLink(lid))
 		result.error = ERR_INVALIDLINKINDENTIFIER;
 	else {
-		if (haveLock(*argp)) {
-#ifdef DEBUG
-			printf("Disconnecting client was holding a lock, freeing it\n");
-#endif
-			unlock();
-		}
-
 		freelink(links[lid]);
 		result.error = 0;
 	}
