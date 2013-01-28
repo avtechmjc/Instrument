@@ -375,6 +375,7 @@ device_remote_1_svc(Device_GenericParms *argp, struct svc_req *rqstp) {
 		else {
 			touchlink(argp->lid);
 			result.error = 0;
+			globals.Remote.vxi_panel_lock = 1;
 		}
 	}
 	return &result;
@@ -396,6 +397,7 @@ device_local_1_svc(Device_GenericParms *argp, struct svc_req *rqstp) {
 		else {
 			touchlink(argp->lid);
 			result.error = 0;
+			globals.Remote.vxi_panel_lock = 0;
 		}
 	}
 	return &result;
