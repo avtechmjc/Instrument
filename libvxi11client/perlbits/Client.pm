@@ -68,7 +68,7 @@ sub vxi_read {
 
 	my ($bytes, $string, $reason) = vxi_read_long($self, $args{bufferlen}, $args{waitlock}, $args{termchrset},$args{termchr});
 
-	if ($args{autochomp}) {
+	if (defined($string) && $args{autochomp}) {
 		chomp ($string);
 	}
 	
@@ -89,7 +89,7 @@ sub vxi_docmd {
 
         my ($ret, $dataout, $dataoutlen) = vxi_docmd_long($self, $args{datain}, $args{datainlen}, $args{dataoutbufferlen}, $args{waitlock});
 
-        if ($args{autochomp}) {
+        if (defined($dataout) && $args{autochomp}) {
                 chomp ($dataout);
         }
 
