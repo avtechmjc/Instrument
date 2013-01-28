@@ -18,7 +18,7 @@ BEGIN { use_ok('VXI11::Client') };
 
 &VXI11::Client::vxi_startinterruptserver();
 
-my $address = "roi";
+my $address = "192.168.0.62";
 my $instr = &VXI11::Client::vxi_open($address, 0);
 
 is($instr->vxi_lock(0), 1, "Lock");
