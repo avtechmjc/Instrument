@@ -56,10 +56,13 @@ int glue_stop_interrupt_server() {
 	}
 	freelast();
 	g_async_queue_unref(interruptqueue);
+	interruptqueue = NULL;
 	return ret;
 }
 
 char* glue_wait_for_interrupt() {
+	if (interruptqueue)
+		return NULL;
 	GTimeVal timeout;
 	g_get_current_time(&timeout);
 	g_time_val_add(&timeout, 2500);
