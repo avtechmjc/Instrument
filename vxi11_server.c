@@ -223,6 +223,10 @@ create_link_1_svc(Create_LinkParms *argp, struct svc_req *rqstp) {
 			result.maxRecvSize = MAXRECV;
 			result.lid = linkid;
 
+			if (argp->lockDevice) {
+				lock(link->lid);
+			}
+
 		}
 	}
 	return &result;
