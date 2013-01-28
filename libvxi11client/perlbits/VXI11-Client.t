@@ -38,7 +38,7 @@ is($instr->vxi_disable_srq(), 1, "Disable interrupts");
 is($instr->vxi_destroy_intr_chan(), 1, "Destroy intr channel");
 is($instr->vxi_abort(), 1, "Abort");
 is($instr->vxi_clear(), 1, "Clear");
-is($instr->vxi_trigger(), 1, "Trigger");
+is($instr->vxi_trigger(), -8, "Trigger"); #Not supported by the bb
 is($instr->vxi_local(), 1, "Local");
 is($instr->vxi_remote(), 1, "Remote");
 my ($ret, $dataout, $dataoutlen) = $instr->vxi_docmd(1);
