@@ -35,7 +35,7 @@ vxi_abort(context)
 		RETVAL
 
 int
-vxi_clear(context,waitforlock = 0)
+vxi_clear_long(context,waitforlock)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
@@ -101,7 +101,7 @@ vxi_wait_for_interrupt()
 
 
 int
-vxi_local(context, waitforlock = 0)
+vxi_local_long(context, waitforlock)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
@@ -110,7 +110,7 @@ vxi_local(context, waitforlock = 0)
 		RETVAL
 
 int
-vxi_lock(context, waitforlock = 0)
+vxi_lock_long(context, waitforlock)
 	VXI11::Client	context
 	bool	waitforlock
 	CODE:
@@ -119,7 +119,7 @@ vxi_lock(context, waitforlock = 0)
 		RETVAL
 
 VXI11::Client
-vxi_open(address, device)
+vxi_open_long(address, device)
 	char *	address
 	char *	device
 	CODE:
@@ -142,7 +142,7 @@ vxi_read_long(context, OUTLIST bytesread, OUTLIST buffer, bufferlen, waitlock, t
 		bytesread = vxi11_read(context, buffer, bufferlen, waitlock, termchrset, termchr, &reason);
 	
 void
-vxi_readstatusbyte(context, OUTLIST error, OUTLIST statusbyte, waitforlock)
+vxi_readstatusbyte_long(context, OUTLIST error, OUTLIST statusbyte, waitforlock)
 	VXI11::Client context
 	int error
 	int statusbyte 
@@ -157,7 +157,7 @@ vxi_readstatusbyte(context, OUTLIST error, OUTLIST statusbyte, waitforlock)
 			error = ret;
 
 int
-vxi_remote(context, waitforlock = 0)
+vxi_remote_long(context, waitforlock)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
@@ -166,7 +166,7 @@ vxi_remote(context, waitforlock = 0)
 		RETVAL
 
 int
-vxi_trigger(context, waitforlock = 0)
+vxi_trigger_long(context, waitforlock)
 	VXI11::Client context
 	bool	waitforlock
 	CODE:
