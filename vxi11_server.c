@@ -455,6 +455,9 @@ device_unlock_1_svc(Device_Link *argp, struct svc_req *rqstp) {
 }
 
 void vxi11_fireinterrupt() {
+#ifdef DEBUG
+        printf("vxi11_fireinterrupt()\n");
+#endif
 	if (intclient != NULL) {
 		Device_SrqParms params;
 		params.handle.handle_val = inthandler;
