@@ -93,7 +93,7 @@ vxi_enable_srq_long(context, enable, handle)
 		RETVAL
 
 char*
-vxi_wait_for_interrupt(timeout = 250)
+vxi_wait_for_interrupt_long(timeout)
         int timeout 
 	CODE:
                 RETVAL = glue_wait_for_interrupt(timeout);

@@ -46,6 +46,16 @@ sub vxi_disable_srq {
 }
 
 
+sub vxi_wait_for_interrupt {
+	my %args = (
+                timeout_ms => 250,
+                @_
+        );
+
+	return vxi_wait_for_interrupt_long ($args{timeout_ms});
+}
+
+
 sub vxi_clear {
         my $self = shift;
 	my %args = (
