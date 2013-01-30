@@ -26,7 +26,7 @@ top of libvxi11client.c
 
 == Perl module ==
 
-The perl module is a thin wrapper around the C could using
+The perl module is a thin wrapper around the C code using
 perl's XS functionality (http://perldoc.perl.org/perlxs.html).
 The guts of this are are perlbits/Client.xs.
 There are then some perl wrapper functions to help with
