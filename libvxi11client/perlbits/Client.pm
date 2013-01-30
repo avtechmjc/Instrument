@@ -369,7 +369,7 @@ The only exceptions to this are the read and write methods
   print "This instrument is: $idn\n";
   $instr->vxi_close();
 
-=head2 INTERACTIVE CLIENT #1
+=head2 INTERACTIVE CLIENT USING INTERRUPT CHANNEL
 
   #!/usr/bin/perl
   use strict;
