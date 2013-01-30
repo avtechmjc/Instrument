@@ -487,7 +487,7 @@ device_enable_srq_1_svc(Device_EnableSrqParms *argp, struct svc_req *rqstp) {
 				printf("Interrupt handle set to %s\n", inthandler);
 #endif
 			}
-			vxi11_fireinterrupt();
+			//vxi11_fireinterrupt();
 		}
 #ifdef DEBUG
 		else {
