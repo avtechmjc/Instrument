@@ -8,7 +8,7 @@
 #include "libvxi11client.h"
 #include "vxi11.h"
 
-#define DEBUG
+// uncomment for debugging output: #define DEBUG
 
 #ifdef DEBUG
 #include <stdio.h>
