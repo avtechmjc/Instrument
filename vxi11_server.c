@@ -482,7 +482,7 @@ device_enable_srq_1_svc(Device_EnableSrqParms *argp, struct svc_req *rqstp) {
 		}
 		if (argp->enable) {
 			if (argp->handle.handle_val != NULL ) {
-				inthandler = g_strdup(argp->handle.handle_val);
+				inthandler = g_strndup(argp->handle.handle_val, argp->handle.handle_len);
 #ifdef DEBUG
 				printf("Interrupt handle set to %s\n", inthandler);
 #endif
