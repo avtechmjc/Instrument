@@ -245,6 +245,9 @@ as well as VXI-11.3 instrumentation from other manufacturers (oscilloscopes, etc
 
 =end html
 
+Tested on Linux (Fedora 17 x86_64, primarily). It has not been tested on other
+operating systems at this time.
+
 =head2 BASIC I/O
 
 A VXI11 connection to an instrument involves establishing a link with up to three 
