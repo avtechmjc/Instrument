@@ -300,6 +300,7 @@ device_read_1_svc(Device_ReadParms *argp, struct svc_req *rqstp) {
 			result.data.data_len = strlen(globals.Registers.pending_output_message);
 			result.data.data_val = globals.Registers.pending_output_message;
 			globals.Registers.pending_output_message = NULL;
+			GPIB_and_VXI_clear_MAV();
 #ifdef DEBUG
 			printf("sending ---%s---\n", result.data.data_val);
 #endif
