@@ -302,6 +302,8 @@ int main(int argc, char **argv)
 
 	g_main_loop_run (loop);
 
+	stopFlashWriterThread();
+
 	bus_shutdown();
 	free(stdinQueue);
 	free(peers);

@@ -7,6 +7,7 @@
 void initFlash(FlashStruct *mem, gboolean reset_to_defaults, int starting_location);
 void writeUserBlock(FlashStruct *mem, int addr, int numbytes);
 void fixFlash(FlashStruct *mem);
+void stopFlashWriterThread();
 
 #endif
 
