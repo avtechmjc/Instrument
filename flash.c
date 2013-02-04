@@ -890,6 +890,7 @@ void stopFlashWriterThread(){
 	alive = false;
 	g_cond_broadcast(&writerwakeup);
 	g_thread_join(userflashwritethread); // block until the write thread is totally finished.
+	g_async_queue_unref(userflashwritequeue);
 }
 
 void fixFlash(FlashStruct *mem)
