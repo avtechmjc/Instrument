@@ -189,7 +189,7 @@ VXI11::Client - Implements a Linux VXI-11 client for controlling test and measur
 
 =begin html
 
-Latest release: <a href="http://www.avtechpulse.com/options/vxi/client/VXI11-Client-1_0_0.zip">VXI11-Client-1_0_0.zip</a>.
+Latest release: <a href="http://www.avtechpulse.com/options/vxi/client/VXI11-Client-1_0_1.zip">VXI11-Client-1_0_1.zip</a>.
 
 =end html
 
