@@ -45,7 +45,7 @@ int Set_Dly_Shr_Cal(int channel,int calibration_point_number,float cal_point);
 int Set_Cal_Nom(int channel,int calibration_point_number,int parameter, float *nom_val);
 int Set_VI_Cal_Pnt(int parameter,int channel,int calibration_point_number,float cal_point);
 int Set_VI_Del_Cal(int parameter,int channel,int calibration_point_number);
-int Set_VI_Control(int parameter,int channel,float new_ampl,int *point_found,int *relay_range,
+int Set_VI_Control(int parameter,int channel,float new_ampl,int *point_found,int *relay_range,int *atten_range,
                    int *UseNegData,int *entry,int *word_out,int *actual_pol);
 int Set_VI_Add_Cal(int parameter,int channel,float cal_point);
 int Get_VI_Num_Pnts(int parameter,int channel);

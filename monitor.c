@@ -157,7 +157,7 @@ int I2C_Check_Monitors(void)
 	int monitor_word;
 	float step_size;
 	int channel;
-	int ampl_range,point_found,UseNegData,entry,word_out;
+	int ampl_range,point_found,UseNegData,entry,word_out,atten_range;
 
 	int update_display;
 	int use_neg_data;
@@ -195,7 +195,7 @@ int I2C_Check_Monitors(void)
 
 		/* determine current ampl_range */
 		Set_VI_Control(pwl_ampl_values,channel,globals.ChannelState[channel].amplitude,&point_found,
-		               &ampl_range,&UseNegData,&entry,&word_out,&actual_pol);
+		               &ampl_range,&atten_range,&UseNegData,&entry,&word_out,&actual_pol);
 
 		/* 5.0V is the full-scale voltage of the 12bit ADC */
 		globals.ChannelState[channel].Curr_Mon_value=((((float) monitor_word)/4095.0) * 5.0)
