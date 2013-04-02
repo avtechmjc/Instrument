@@ -701,6 +701,7 @@ typedef struct {
 									//		PG C = pw range 2+, ampl range 2
 
 	float attenuators[max_channels][max_attens];			// addr 10070
+									// smallest attenuators first
 
 	char spare_end;
 
