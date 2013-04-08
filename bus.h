@@ -19,6 +19,7 @@
 #define OUTPUT_RELAY 4          /* output enable/disable relay */
 #define PW_ENABLE 5             /* TTL enable/disable output */
 #define POWER_FAIL 6		/* pulled low if +24V OK, pulled high if power fails */
+#define RST_GPIB 7		/* don't use SYS_RESETn for this purpose - unpredictable */
 
 // A5, A6 used to select chips
 #define Octal_DACportCS_low	0x00

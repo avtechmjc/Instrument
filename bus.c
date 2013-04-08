@@ -356,7 +356,8 @@ static unsigned gpio_pins[] = {	GPIO0_X + 22,	// i.e., GPIO0_22
                                 GPIO1_X + 15,	// i.e., GPIO1_15
                                 GPIO1_X + 14,
                                 GPIO0_X + 27,
-                                GPIO1_X + 12
+                                GPIO1_X + 12,
+				GPIO2_X + 1
                               };
 
 
