@@ -137,6 +137,7 @@
 #define to_Delay 1
 #define pw_in_out 0
 #define pw_normal 1
+#define pw_ew_ext 2
 #define double_on 1
 #define double_off 0
 #define pol_norm 0
@@ -710,6 +711,9 @@ typedef struct {
 	float atten_percent_max_ampl[max_channels];			// addr 10134 - normally 0.93
 	// don't use higher ampls in AVPs,
 	// where PW shifts near max ampl
+
+
+        char ew_enabled[max_channels];                  /* addr 10142 */
 
 	char spare_end;
 

@@ -698,6 +698,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->double_pulse_allowed[i]=1;
 		mem->invert_allowed[i]=1;
 		mem->ea_enabled[i]=1;
+                mem->ew_enabled[i]=0;
 		mem->switchable_load[i]=1;
 		mem->monitor_enabled[i]=0;
 		mem->use_pos_ampl_data_only[i]=0;

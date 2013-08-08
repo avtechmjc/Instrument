@@ -1370,12 +1370,17 @@ int Set_Pwmode(int channel,int mode)
 		return SyntaxError;
 	}
 
+        if (!(globals.Flash.ew_enabled[channel]) && (mode==pw_ew_ext)) {
+                return SyntaxError;
+        }
+
 	if ((mode==pw_in_out) && (globals.ChannelState[channel].trigger_source!=source_external)) {
 		return AB_Mode_Error;
 	}
 
 	globals.ChannelState[channel].pw_ctrl_mode=mode;
 
+	// TODO: implement pw_ew_ext here!
 	Set_Mux(0);
 	Set_Update_Chans();
 
