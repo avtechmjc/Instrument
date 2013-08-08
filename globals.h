@@ -327,7 +327,7 @@ typedef struct {
 	int zout;                       /* Zout in ohms, integer */
 	int hold_setting;               /* pw or duty cycle hold when prf changed */
 	int double_pulse;               /* 1=on, 0=off */
-	int ab_mode;                    /* a/b mode */
+	int pw_ctrl_mode;               /* a/b mode */
 	int func_mode;                  /* dc or pulse */
 	int polarity;                   /* noninverted or inverted */
 	int output_state;               /* on or off */
@@ -411,7 +411,7 @@ typedef struct {
 	char ChanKey_zout;		/* 181 */
 	char ChanKey_hold_setting;	/* 182 */
 	char ChanKey_double_pulse;	/* 183 */
-	char ChanKey_ab_mode;		/* 184 */
+	char ChanKey_unused; 		/* 184 */
 	char ChanKey_func_mode;		/* 185 */
 	char ChanKey_polarity;		/* 186 */
 	char ChanKey_output_state;	/* 187 */

@@ -437,7 +437,6 @@ static void initFlashValues(FlashStruct *mem)
 	mem->ChanKey_zout=0;
 	mem->ChanKey_hold_setting=0;
 	mem->ChanKey_double_pulse=0;
-	mem->ChanKey_ab_mode=0;
 	mem->ChanKey_route=0;
 	mem->ChanKey_slew=0;
 
