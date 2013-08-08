@@ -1296,7 +1296,7 @@ static void Submenu_Display(int change_selection)
 		Submenu_max_entry=0;
 		Submenu_Structure[0]=mode_pw_norm;
 
-		if (globals.ChannelState[channel].trigger_source==source_external && (globals.Flash.ab_mode_allowed[channel])) {
+		if (globals.ChannelState[channel].trigger_source==source_external && (globals.Flash.pw_ab_mode_enabled[channel])) {
 			Submenu_max_entry=1;
 			Submenu_Structure[1]=mode_pw_inout;
 		} else if (globals.ChannelState[channel].trigger_source==source_internal && (globals.Flash.dc_mode_allowed[channel])) {

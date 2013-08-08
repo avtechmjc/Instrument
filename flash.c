@@ -695,7 +695,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->current_offset_enabled[i]=0;
 		mem->switchable_zout[i]=1;
 		mem->dc_mode_allowed[i]=1;
-		mem->ab_mode_allowed[i]=1;
+		mem->pw_ab_mode_enabled[i]=1;
 		mem->double_pulse_allowed[i]=1;
 		mem->invert_allowed[i]=1;
 		mem->ea_enabled[i]=1;

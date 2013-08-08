@@ -1366,7 +1366,7 @@ int Set_Pwmode(int channel,int mode)
 		return InvalidChannel;
 	}
 
-	if (!(globals.Flash.ab_mode_allowed[channel]) && (mode==pw_in_out)) {
+	if (!(globals.Flash.pw_ab_mode_enabled[channel]) && (mode==pw_in_out)) {
 		return SyntaxError;
 	}
 
