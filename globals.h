@@ -714,6 +714,7 @@ typedef struct {
 
 
         char ew_enabled[max_channels];                  /* addr 10142 */
+	short ew_xtra_rly[max_channels];		/* addr 10144 */
 
 	char spare_end;
 

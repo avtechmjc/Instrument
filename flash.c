@@ -726,6 +726,7 @@ static void initFlashValues(FlashStruct *mem)
 		mem->pcb_203a_rise_time[i]=1;
 		mem->ext_amplify_xtra_rly[i]=4;
 		mem->ea_xtra_rly[i]=5;
+		mem->ew_xtra_rly[i]=5;
 		mem->curr_slew[i]=0;
 
 		mem->distort_X[i]=0.0;
