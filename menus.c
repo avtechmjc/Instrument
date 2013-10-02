@@ -1083,7 +1083,11 @@ static void Display_Number_on_LCD(int Is_Item_Visible,int LCD_row,int LCD_col,ch
 		case Show_delay:
 			Submenu_Value=globals.ChannelState[channel].delay;
 			units = g_strdup("s");
-			show_plus_sign=YES;
+			if (globals.Flash.min_delay[channel] > 0.0) {
+				show_plus_sign=NO;
+			} else {
+				show_plus_sign=YES;
+			}
 			break;
 
 		case Show_pw:
