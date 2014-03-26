@@ -718,7 +718,7 @@ typedef struct {
 
 	char ignore_ampl_polarity[max_channels];	/* addr 10148, for AVR-D3-B-MS1 CH2 */
 
-	char spare_end;
+	char I2C_port_for_CH2_delay;			/* addr 10150, for AVIR-2-B-PN-DP-KMPC-VXI */
 
 	char flash_end;
 

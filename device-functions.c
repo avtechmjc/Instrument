@@ -811,7 +811,7 @@ int Set_Delay(int check_possible_only,int word_override,int range_override,int c
 	}
 
 	if (channel==1) {
-		control_pcb107(Second_Dly_Port,globals.Flash.delay_dac[channel],word_out,relay_range);
+		control_pcb107(Flash.I2C_port_for_CH2_delay,globals.Flash.delay_dac[channel],word_out,relay_range);
 	}
 
 	globals.ChannelState[channel].delay=set_delay;
