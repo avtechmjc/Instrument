@@ -19,6 +19,7 @@ FIND_LIBRARY(MHASH_LIBRARY_PATH
 		/usr/local/lib
 		/sw/lib
 		/opt/local/lib
+		/usr/lib/arm-linux-gnueabihf/
   NO_DEFAULT_PATH)
 
 IF(MHASH_INCLUDE_PATH)
