@@ -44,6 +44,7 @@ typedef struct {
 	int numbytes;
 } userflashjob;
 
+static void initFlashValues(FlashStruct *mem);
 
 static bool alive = true;
 static GMutex writermutex;
