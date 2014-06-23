@@ -8,7 +8,7 @@
 #include <glib.h>
 
 
-#define I2C_BUS "/dev/i2c-3"
+#define I2C_BUS "/dev/i2c-2"
 
 gboolean write_error_flagged;
 gboolean read_error_flagged;
