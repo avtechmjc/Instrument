@@ -20,6 +20,7 @@ END DESCRIPTION **********************************************************/
 #include "error_utils.h"
 #include "menus.h"
 #include "gpib.h"
+#include "device-functions.h"
 
 /*** EndHeader */
 
@@ -1095,16 +1096,11 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 
 
 			/* --- check intermediate amplitude --- */
-			if (globals.Flash.ampl_min_max_only[i])
-
-				if ( 	!(fabs(ChannelStateToTest[i].amplitude - globals.Flash.min_ampl[i] ) < globals.Flash.ampl_zero_equiv[i] )
-				                &&
-				                !(fabs(ChannelStateToTest[i].amplitude - globals.Flash.max_ampl[i]) < globals.Flash.ampl_zero_equiv[i] )
-				   )
-
-				{
+			if (number_of_fixed_ampl_points(i)>0) {
+				if (!fixed_ampl_ok (i, ChannelStateToTest[i].amplitude)) {
 					report_error=amplitude_confined_values;
 				}
+			}
 			/* ------------------------------- */
 
 

@@ -75,4 +75,8 @@ int IO_Setup_RS232(int baud, char handshake, gboolean update_flash);
 
 int change_password (gchar *old_password, gchar *new_password);
 
+int number_of_fixed_ampl_points(int channel);
+float rst_fixed_ampl_point (int channel);
+gboolean fixed_ampl_ok (int channel, float use_ampl);
+
 #endif
