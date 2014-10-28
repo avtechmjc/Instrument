@@ -214,7 +214,10 @@ int main(int argc, char **argv)
 
 	initFlash (&globals.Flash, FALSE, 0);
 
-	gchar *message = g_strdup_printf ("%s, S/N %s", globals.Flash.model_num, globals.Flash.serial_num);
+	gchar *message = g_strdup_printf ("%s, S/N %s, GPIB addr %d. Allow 60sec power-off period between power-ups.", 
+		globals.Flash.model_num, 
+		globals.Flash.serial_num,
+		globals.Flash.gpib_address);
 	LCD_display_extended_message (message, FALSE, FALSE);
 	g_free (message);
 
@@ -231,10 +234,6 @@ int main(int argc, char **argv)
 		int eprom_loc = (char *) &(globals.Flash.self_cal_startups) - (char *) &(globals.Flash.flash_start);
 		writeUserBlock(&globals.Flash, eprom_loc, sizeof(globals.Flash.self_cal_startups));
 	}
-
-	message = g_strdup_printf ("GPIB addr %d.", globals.Flash.gpib_address);
-	LCD_write(2,0,message);
-	g_free (message);
 
 	GPIB_initialize();
 
