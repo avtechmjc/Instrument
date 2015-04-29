@@ -366,7 +366,7 @@ void Show_Main_Menu(void)
 			} else if (globals.ChannelState[chan].trigger_source==source_external) {
 				menu_string = g_string_append (menu_string, "EXT TRIG");
                        } else if (globals.ChannelState[chan].trigger_source==source_external2) {
-                                menu_string = g_string_append (menu_string, "EXT2 TRIG");
+                                menu_string = g_string_append (menu_string, "EXT DBL");
 			} else if (globals.ChannelState[chan].trigger_source==source_manual) {
 				menu_string = g_string_append (menu_string, "MAN TRIG");
 			} else if (globals.ChannelState[chan].trigger_source==source_hold) {
@@ -1643,7 +1643,7 @@ static void Submenu_Display(int change_selection)
 				}
 				break;
                         case mode_freq_ext2:
-				mode_name = g_strdup("External2");
+				mode_name = g_strdup("Ext Dbl");
 				if (globals.ChannelState[channel].trigger_source==source_external2) {
 					current_operating_mode=i;
 				}

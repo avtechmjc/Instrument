@@ -2225,7 +2225,7 @@ static int Go_trig_source46(gchar** response, int channel, char *parameter,char 
 			return Set_Trig_Source(channel,source_internal);
 		} else if (!strcmp(parameter,"ext") || !strcmp(parameter,"external")) {
 			return Set_Trig_Source(channel,source_external);
-                } else if (!strcmp(parameter,"ext2") || !strcmp(parameter,"external2")) {
+                } else if (!strcmp(parameter,"externaldouble") || !strcmp(parameter,"extdbl")) {
                         return Set_Trig_Source(channel,source_external2);
 		} else if (!strcmp(parameter,"man") || !strcmp(parameter,"manual")) {
 			return Set_Trig_Source(channel,source_manual);
@@ -2244,7 +2244,7 @@ static int Go_trig_source46(gchar** response, int channel, char *parameter,char 
 		} else if (globals.ChannelState[channel].trigger_source==source_external) {
 			return query_string(response, "EXT");
                 } else if (globals.ChannelState[channel].trigger_source==source_external2) {
-                        return query_string(response, "EXT2");
+                        return query_string(response, "EXTDBL");
 		} else if (globals.ChannelState[channel].trigger_source==source_manual) {
 			return query_string(response, "MAN");
 		} else if (globals.ChannelState[channel].trigger_source==source_hold) {
