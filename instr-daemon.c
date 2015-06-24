@@ -364,8 +364,8 @@ static gboolean periodic_poll (void)
 	power_fail = (globals.HWDetect.beaglebone && bus_getpin (POWER_FAIL));
 
 	if (power_fail) {
-		// verify after a short delay (25 ms), to ignore short power glitches
-		g_usleep (25e3);
+		// verify after a short delay (200 ms), to ignore short power glitches
+		g_usleep (200e3);
 		power_fail = (globals.HWDetect.beaglebone && bus_getpin (POWER_FAIL));
 	}
 
