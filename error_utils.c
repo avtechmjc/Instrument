@@ -689,6 +689,11 @@ int Error_check(ChannelStruct ChannelStateToTest[max_channels])
 			break;
 		}
 
+		// check for channel-specific obsolete features
+		if ( globals.Flash.use_high_ampl_ranges_for_high_pw_ranges[i] ) {
+			report_error = obsolete_feature;
+		}
+
 		/* check for settings that would cause divide-by-zero errors in the error-checking routine */
 		if (ChannelStateToTest[i].frequency<smallest_allowed_number) {
 			early_quit = TRUE;
