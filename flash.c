@@ -729,8 +729,6 @@ static void initFlashValues(FlashStruct *mem)
 
 		mem->distort_fully_below_ampl[i]=0.0;
 
-		mem->force_output_on_timing_cal[i]=0;
-
 		mem->min_slew[i]=90e6;
 		mem->max_slew[i]=210e6;
 		mem->max_high_rl_duty[i]=80.0;

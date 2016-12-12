@@ -2065,14 +2065,9 @@ int Set_Cal_Nom(int channel,int calibration_point_number,int parameter, float *n
 
 	if (reset_state) {
 		Main_Rst();
-		if (!globals.Flash.force_output_on_timing_cal[channel]) {
-			Set_Output_State(true_channel,output_off);
-			Main_update_shift_registers();
-			bus_setpin(PW_ENABLE, 1);	/* enable PW circuit (but output relay still off) */
-		} else {
-			Set_Output_State(true_channel,output_on);
-			Main_update_shift_registers();
-		}
+		Set_Output_State(true_channel,output_off);
+		Main_update_shift_registers();
+		bus_setpin(PW_ENABLE, 1);	/* enable PW circuit (but output relay still off) */
 	}
 
 	if (disable_errors) {
