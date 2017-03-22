@@ -3882,7 +3882,7 @@ int go_cal(CalStruct *caldata)
 	caldata->max_change = 0.0;
 	caldata->avg_change = 0.0;
 
-	min_val = 100e-6;
+	min_val = 40e-6;
 	if (caldata->cal_type == pwl_period_values) {
 		max_val = 4.0 / globals.Flash.min_freq[caldata->channel];
 		chk_val = 0.25 / globals.Flash.max_freq[caldata->channel];
