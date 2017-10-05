@@ -272,7 +272,7 @@ int main(int argc, char **argv)
 			for (j=0;j<ampl_polarities;j++) {
 
 				// do each polarity
-				Set_Amplitude(0,j,1,0,0,0,i,0.0,0);
+				Set_Amplitude(0,j,1,0,0,0,0,i,0.0,0);
 				Set_Trig_Source(i,source_hold);
 
 				// trigger IL710 twice to initialize it

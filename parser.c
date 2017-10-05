@@ -1728,7 +1728,7 @@ static int Go_ampl_26(gchar** response, int channel, char *parameter,char *units
 		}
 
 		Set_EA(channel,amp_mode_normal);
-		return Set_Amplitude(0,0,0,0,0,0,channel,new_ampl,0);
+		return Set_Amplitude(0,0,0,0,0,0,0,channel,new_ampl,0);
 		break;
 
 	case query_simple:

@@ -11,7 +11,7 @@ int Set_frequency(int check_possible_only,int word_override,int range_override,i
 void Main_Rst(void);
 
 void set_dac(int dac, int word);
-int Set_Amplitude(int check_possible_only,int pol_override,int override_on,int word_override,int range_override,
+int Set_Amplitude(int check_possible_only,int pol_override,int override_on,int word_override,int range_override,int aux_override,
                   int switch_range_only,int channel,float new_ampl,int called_from_set_pw);
 int Set_Pw(int check_possible_only,int word_override,int range_override,int channel,float set_pw,int called_from_set_ampl);
 int Set_Offset(int check_possible_only,int override_on,int word_override,int range_override,int channel,float new_offset);
