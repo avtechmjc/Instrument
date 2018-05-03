@@ -779,36 +779,35 @@ typedef struct {
 	char ov_error_message[40];                     /* addr 10732 */
 
 
-	short xyz_ampl_dacval[max_channels][ampl_ranges][ampl_polarities][std_range_size];
-	float xyz_ampl_pwl[max_channels][ampl_ranges][ampl_polarities][std_range_size];
-	short xyz_distort_dacval[max_channels][ampl_ranges][ampl_polarities][std_range_size];
+	short xyz_ampl_dacval[max_channels][ampl_ranges][ampl_polarities][std_range_size];	// size 1280, addr 10772
+	float xyz_ampl_pwl[max_channels][ampl_ranges][ampl_polarities][std_range_size];		// size 2560, addr 12052
+	short xyz_distort_dacval[max_channels][ampl_ranges][ampl_polarities][std_range_size];	// size 1280, addr 14612
 
-	short xyz_os_dacval[max_channels][os_ranges][os_polarities][std_range_size];
-	float xyz_os_pwl[max_channels][os_ranges][os_polarities][std_range_size];
+	short xyz_os_dacval[max_channels][os_ranges][os_polarities][std_range_size];		// size 640, addr 15892
+	float xyz_os_pwl[max_channels][os_ranges][os_polarities][std_range_size];		// size 1280, addr 16532
 
-	short xyz_rise_time_dacval[max_channels][ampl_ranges][ampl_polarities][std_range_size];
-	float xyz_rise_time_pwl[max_channels][ampl_ranges][ampl_polarities][std_range_size];
+	short xyz_rise_time_dacval[max_channels][ampl_ranges][ampl_polarities][std_range_size];	// size 1280, addr 17812
+	float xyz_rise_time_pwl[max_channels][ampl_ranges][ampl_polarities][std_range_size];	// size 2560, addr 19092
 
-	short xyz_pw_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];
-	float xyz_pw_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];
+	short xyz_pw_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];	// size 1024, addr 21652
+	float xyz_pw_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];	// size 2048, addr 22676
 
-	short xyz_delay_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];
-	float xyz_delay_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];
+	short xyz_delay_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];	// size 1024, addr 24724
+	float xyz_delay_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];	// size 2048, addr 25748
 
-	short xyz_period_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];
-	float xyz_period_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];
+	short xyz_period_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];		// size 1024, addr 27796
+	float xyz_period_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];			// size 2048, addr 28820
 
-	short xyz_burst_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];
-	float xyz_burst_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];
+	short xyz_burst_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];			// size 1024, addr 30868
+	float xyz_burst_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];			// size 2048, addr 31892
 
-	short xyz_load_type_dacval[max_channels][load_type_ranges][load_type_polarities][std_range_size];
-	float xyz_load_type_pwl[max_channels][load_type_ranges][load_type_polarities][std_range_size];
+	short xyz_load_type_dacval[max_channels][load_type_ranges][load_type_polarities][std_range_size];	// size 128, addr 33940
+	float xyz_load_type_pwl[max_channels][load_type_ranges][load_type_polarities][std_range_size];		// size 256, addr 34068
 
-	short xyz_slew_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];
-	float xyz_slew_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];
+	short xyz_slew_dacval[max_channels][timing_ranges][timing_polarities][std_range_size];			// size 1024, addr 34324
+	float xyz_slew_pwl[max_channels][timing_ranges][timing_polarities][std_range_size];			// size 2048, addr 35348
 
-
-	char flash_end;
+	char flash_end;		// addr 37396
 
 } FlashStruct;
 #pragma pack(pop)
