@@ -484,16 +484,16 @@ typedef struct {
 	/* so that per-channel section starts at 256 */
 
 	/* [chan][range 0-4][polarity][interpolation point 0-9] */
-	short obs_ampl_dacval[max_channels][ampl_ranges][ampl_polarities][old_range_size_ten];
-	float obs_ampl_pwl[max_channels][ampl_ranges][ampl_polarities][old_range_size_ten];
+	short obs_ampl_dacval[max_channels][ampl_ranges][ampl_polarities][old_range_size_ten];	/* addr 256 */
+	float obs_ampl_pwl[max_channels][ampl_ranges][ampl_polarities][old_range_size_ten];	/* addr 656 */
 
-	float rcl_frequency[max_channels][max_stored_settings];
-	float rcl_delay[max_channels][max_stored_settings];
-	float rcl_pw[max_channels][max_stored_settings];
-	float rcl_amplitude[max_channels][max_stored_settings];
-	float rcl_offset[max_channels][max_stored_settings];
-	short rcl_misc[max_channels][max_stored_settings];	/* another misc is stored below */
-	short rcl_unused[max_stored_settings];
+	float rcl_frequency[max_channels][max_stored_settings];		/* addr 1456 */
+	float rcl_delay[max_channels][max_stored_settings];		/* addr 1488 */
+	float rcl_pw[max_channels][max_stored_settings];		/* addr 1520 */
+	float rcl_amplitude[max_channels][max_stored_settings];		/* addr 1552 */
+	float rcl_offset[max_channels][max_stored_settings];		/* addr 1584 */
+	short rcl_misc[max_channels][max_stored_settings];		/* addr 1616 - another misc is stored below */
+	short rcl_unused[max_stored_settings];				/* addr 1632 */
 
 	float mon_vi_ratio[max_channels][5][2];	/* addr 1640 */
 
