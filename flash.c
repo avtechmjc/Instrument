@@ -507,7 +507,7 @@ static void initFlashValues(FlashStruct *mem)
 	mem->ChanKey_Burst_Count=0;
 	mem->ChanKey_Burst_Time=0;
 
-	mem->vxi_enabled=0;
+	mem->vxi_enabled=1;
 	mem->self_cal=0;
 	mem->self_cal_interval=5;
 	mem->self_cal_startups=0;
