@@ -346,12 +346,13 @@ int main(int argc, char **argv)
 	g_timeout_add (20, (GSourceFunc) periodic_poll, NULL);
 	g_timeout_add (100, (GSourceFunc) finish_boot, NULL);
 
-	if (globals.Flash.vxi_enabled) {
+//	if (globals.Flash.vxi_enabled) {
+//	always enable vxi now
 		GThread *vxithread =g_thread_create(vxithreadfunc, NULL, FALSE, NULL);
 		if(vxithread == NULL) {
 			printf("Couldn't create vxi thread\n");
 		}
-	}
+//	}
 
 	g_main_loop_run (loop);
 
