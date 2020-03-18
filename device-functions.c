@@ -122,6 +122,9 @@ void Main_Rst (void)
 {
 	int i;
 
+	// the "alive" output - used to enable VCC2 in AVRQ, for example
+	set_shiftreg_bits(SR_3, POS_15, ONE_BIT, BIT_HIGH);
+
 	globals.Flags.extended_ampl_min_max=NO;
 
 	// go backwards, so channel 0 overrides everything
