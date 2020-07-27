@@ -53,6 +53,7 @@ void set_gpib_error_flags (int error_num)
 	case Overload_Detected:
 	case Overtemp_Detected:
 	case Overvolt_Detected:
+	case Jig_Open_Detected:
 	case Device_Specific_Aux_Error_Detected:
 	case queue_overflow:
 	case CalibrationPercentError:
@@ -452,6 +453,10 @@ void get_error_text(gchar **response, int error_num)
 
 	case Overload_Detected:
 		format_error_text(response,-300,"Power supply overload detected. Output disabled.");
+		break;
+
+	case Jig_Open_Detected:
+		format_error_text(response,-300,globals.Flash.jig_error_message);
 		break;
 
 	case Overtemp_Detected:
