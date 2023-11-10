@@ -895,6 +895,7 @@ static void initFlashValues(FlashStruct *mem)
 
 	mem->relay_delay_in_sec=0.5;
 	mem->extended_relay_delay_in_sec=0.5;
+	mem->amplitude_settling_time=0.3;
 
 	strcpy(mem->aux_error_message,"PRF too high! Output disabled.");
 	strcpy(mem->ot_error_message,"Over-heating problem. Output off.");
